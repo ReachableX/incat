@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">上线前是否做过A/B测试？压力测试？支持最高多少QPS？怎么做异步处理的？"</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '上线前是否做过A/B测试？压力测试？支持最高多少QPS？怎么做异步处理的？',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察候选人对系统上线前的质量保障和性能优化的实践经验。面试官想评估：
+- 你是否具备完整的测试方法论（A/B测试、压力测试）
+- 对系统性能指标（如QPS）的量化能力和优化意识
+- 对异步处理机制的理解和实际应用能力</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<ul>
+<li><strong>A/B测试</strong>：通过对比不同版本（A版和B版）在真实用户中的表现，验证功能/策略效果的科学方法</li>
+<li><strong>压力测试</strong>：通过模拟高并发请求，测试系统在极限负载下的表现和瓶颈</li>
+<li><strong>QPS</strong>：Queries Per Second，系统每秒能处理的请求量，是衡量吞吐量的关键指标</li>
+<li><strong>异步处理</strong>：将耗时操作从主流程剥离，通过消息队列/事件驱动等方式提升系统响应速度</li>
+</ul>
+
+<h3>底层原理</h3>
+
+<h4>A/B测试实施要点：</h4>
+
+<ol>
+<li><strong>流量分割</strong>：采用一致性哈希等手段确保用户固定分配到同一组</li>
+<li><strong>指标监控</strong>：核心指标（如转化率）需统计显著差异（p-value&lt;0.05）</li>
+<li><strong>灰度发布</strong>：通常先放量5%流量验证稳定性</li>
+</ol>
+
+<h4>压力测试关键步骤：</h4>
+
+<ol>
+<li><strong>基准测试</strong>：确定单机性能天花板（如Nginx可达5万QPS）</li>
+<li><strong>分布式压测</strong>：使用JMeter/Locust模拟真实场景</li>
+<li><strong>瓶颈分析</strong>：通过火焰图/pprof定位CPU/内存/IO问题</li>
+</ol>
+
+<h4>异步处理模式对比：</h4>
+
+<table>
+<thead>
+<tr>
+  <th>方案</th>
+  <th>适用场景</th>
+  <th>示例技术栈</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>消息队列</td>
+  <td>削峰填谷/解耦</td>
+  <td>Kafka/RabbitMQ</td>
+</tr>
+<tr>
+  <td>事件驱动</td>
+  <td>实时性要求高</td>
+  <td>Redis PubSub</td>
+</tr>
+<tr>
+  <td>定时任务</td>
+  <td>延迟执行</td>
+  <td>Celery/Airflow</td>
+</tr>
+</tbody>
+</table>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li><strong>QPS估算公式</strong>：总QPS = (日活用户 × 人均请求量) / (86400 × 峰值系数)</li>
+<li><strong>常见系统QPS参考</strong>：
+<ul>
+<li>单机Redis：10万+</li>
+<li>MySQL单表：2000-5000（需索引优化）</li>
+<li>普通API服务：3000-8000（4核8G配置）</li>
+</ul></li>
+<li><strong>异步处理注意事项</strong>：
+<ul>
+<li>消息幂等性设计</li>
+<li>死信队列处理</li>
+<li>补偿机制实现</li>
+</ul></li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 异步任务处理示例（Celery+Redis）</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">celery</span><span class="w"> </span><span class="kn">import</span> <span class="n">Celery</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+
+<span class="n">app</span> <span class="o">=</span> <span class="n">Celery</span><span class="p">(</span><span class="s1">&#39;tasks&#39;</span><span class="p">,</span> <span class="n">broker</span><span class="o">=</span><span class="s1">&#39;redis://localhost:6379/0&#39;</span><span class="p">)</span>
+
+<span class="nd">@app</span><span class="o">.</span><span class="n">task</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">process_order</span><span class="p">(</span><span class="n">order_id</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;模拟耗时订单处理&quot;&quot;&quot;</span>
+    <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>  <span class="c1"># 模拟业务处理</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;Order </span><span class="si">{</span><span class="n">order_id</span><span class="si">}</span><span class="s2"> processed&quot;</span>
+
+<span class="c1"># 调用示例（非阻塞）</span>
+<span class="n">result</span> <span class="o">=</span> <span class="n">process_order</span><span class="o">.</span><span class="n">delay</span><span class="p">(</span><span class="mi">123</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">get</span><span class="p">())</span>  <span class="c1"># 获取结果（可选）</span>
+
+<span class="c1"># 压力测试示例（Locust脚本）</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">locust</span><span class="w"> </span><span class="kn">import</span> <span class="n">HttpUser</span><span class="p">,</span> <span class="n">task</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">StressTest</span><span class="p">(</span><span class="n">HttpUser</span><span class="p">):</span>
+    <span class="nd">@task</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_api</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">client</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;/api/v1/products&quot;</span><span class="p">)</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>回答结构建议：
+<ol>
+<li>测试方法论（A/B测试设计要点）</li>
+<li>性能数据（给出具体QPS数字和测试条件）</li>
+<li>技术选型理由（如为什么用Kafka而不是RabbitMQ）</li>
+<li>故障处理经验（如压测时发现的OOM问题）</li>
+</ol></li>
+<li>注意事项：
+<ul>
+<li>QPS数据需说明测试环境配置</li>
+<li>异步处理要强调最终一致性保障</li>
+<li>准备具体案例（如某次压测调优过程）</li>
+</ul></li>
+</ul>
+
+<h2>5. 口语化总结</h2>
+
+<p>"在我们项目中，上线前会做完整的A/B测试和压力测试。比如通过分桶实验验证新算法效果，用JMeter模拟10万QPS压力。目前系统在8核机器上能支撑约5000 QPS，通过Redis集群和Kafka异步处理订单。具体来说，支付成功后会发消息到Kafka，由消费者服务异步更新库存，这样主流程响应时间能从2秒降到200毫秒。压测时我们发现MySQL连接池是瓶颈，调整后性能提升了40%。"
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

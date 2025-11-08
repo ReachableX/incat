@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">5.llm的上下文记忆机制
+6.MYSQL的CRUD"
+"1.RAG项目架构是什么？（比较细）</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '1.RAG项目架构是什么？（比较细）',
+'response': '## 1. 问题拆解与考察核心
+这道题考察对检索增强生成（Retrieval-Augmented Generation, RAG）系统设计的理解，重点评估：
+- 是否掌握RAG的核心组件及其协同工作原理
+- 能否解释与传统纯生成模型的区别
+- 对最新技术演进（如2023年后的优化方案）的了解深度</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>RAG是一种结合信息检索与文本生成的技术架构，通过实时检索外部知识库来增强LLM的生成准确性。其核心思想是"先检索相关证据，再基于证据生成"，解决传统LLM的幻觉问题和知识更新延迟缺陷。</p>
+
+<h3>详细架构（2024年典型实现）</h3>
+
+<ol>
+<li><p><strong>检索模块（Retriever）</strong>：</p>
+
+<ul>
+<li>向量检索引擎：采用FAISS/Annoy等近似最近邻算法，配合Contriever、ANCE等稠密检索模型</li>
+<li>混合检索：结合BM25稀疏检索与向量检索（如ElasticSearch + FAISS）</li>
+<li>最新优化：使用ColBERTv2等延迟感知模型，或FLASH-READER的级联过滤</li>
+</ul></li>
+<li><p><strong>知识库（Knowledge Base）</strong>：</p>
+
+<ul>
+<li>动态更新：支持增量索引（如Delta Indexing）</li>
+<li>多模态扩展：除文本外可包含结构化数据（通过Text2SQL转换）</li>
+<li>行业实践：采用分片存储，如Milvus 2.0的分布式部署</li>
+</ul></li>
+<li><p><strong>生成模块（Generator）</strong>：</p>
+
+<ul>
+<li>重排序（Reranker）：使用Cross-Encoder（如MiniLM-L12）对检索结果精排</li>
+<li>上下文压缩：LongLLMLingua等技术减少提示词长度</li>
+<li>生成控制：通过DoLa等解码策略降低幻觉</li>
+</ul></li>
+<li><p><strong>协同机制</strong>：</p>
+
+<ul>
+<li>自适应检索：根据生成中间状态动态触发二次检索（如Self-RAG）</li>
+<li>反馈循环：记录用户点击数据优化检索（在线学习）</li>
+<li>最新进展：微软提出的RA-DIT框架实现检索与生成联合微调</li>
+</ul></li>
+</ol>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>冷启动问题：使用DPR（Dense Passage Retrieval）预训练</li>
+<li>延迟优化：微软的TIGER采用检索-生成并行流水线</li>
+<li>评估指标：除BLEU外需关注知识准确性（如FactScore）</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 现代RAG系统示例（简化版）</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">transformers</span><span class="w"> </span><span class="kn">import</span> <span class="n">RagTokenizer</span><span class="p">,</span> <span class="n">RagRetriever</span><span class="p">,</span> <span class="n">RagSequenceForGeneration</span>
+
+<span class="c1"># 初始化组件</span>
+<span class="n">tokenizer</span> <span class="o">=</span> <span class="n">RagTokenizer</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span><span class="s2">&quot;facebook/rag-sequence-nq&quot;</span><span class="p">)</span>
+<span class="n">retriever</span> <span class="o">=</span> <span class="n">RagRetriever</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span>
+    <span class="s2">&quot;facebook/rag-sequence-nq&quot;</span><span class="p">,</span>
+    <span class="n">index_name</span><span class="o">=</span><span class="s2">&quot;exact&quot;</span><span class="p">,</span>
+    <span class="n">use_dummy_dataset</span><span class="o">=</span><span class="kc">True</span>  <span class="c1"># 生产环境替换为真实索引</span>
+<span class="p">)</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">RagSequenceForGeneration</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span><span class="s2">&quot;facebook/rag-sequence-nq&quot;</span><span class="p">,</span> <span class="n">retriever</span><span class="o">=</span><span class="n">retriever</span><span class="p">)</span>
+
+<span class="c1"># 运行流程</span>
+<span class="n">input_text</span> <span class="o">=</span> <span class="s2">&quot;爱因斯坦哪年获得诺贝尔奖？&quot;</span>
+<span class="n">input_ids</span> <span class="o">=</span> <span class="n">tokenizer</span><span class="p">(</span><span class="n">input_text</span><span class="p">,</span> <span class="n">return_tensors</span><span class="o">=</span><span class="s2">&quot;pt&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">input_ids</span>
+<span class="n">outputs</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">generate</span><span class="p">(</span><span class="n">input_ids</span><span class="p">)</span>
+<span class="n">answer</span> <span class="o">=</span> <span class="n">tokenizer</span><span class="o">.</span><span class="n">batch_decode</span><span class="p">(</span><span class="n">outputs</span><span class="p">,</span> <span class="n">skip_special_tokens</span><span class="o">=</span><span class="kc">True</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+</code></pre>
+</div>
+
+<p>工程注意事项：
+- 检索时效性：知识库需实现近实时更新（如5分钟级延迟）
+- 容灾设计：对LLM生成结果做事实性校验（如调用FactCC）
+- 成本控制：采用混合检索降低向量搜索开销</p>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>回答框架：按数据流讲解（查询→检索→增强生成→反馈）</li>
+<li>突出亮点：强调与传统LLM的对比优势</li>
+<li>技术选型：说明组件选择依据（如FAISS vs. ScaNN）</li>
+</ul>
+
+<h2>5. 口语化总结</h2>
+
+<p>"RAG系统就像给LLM装了个实时搜索引擎，工作流程分三步：首先用检索模块从知识库找相关文档，然后把这些文档和问题一起喂给生成模型，最后输出有据可查的答案。现在最先进的方案会动态调整检索策略，比如Self-RAG能自己判断什么时候需要重新搜索，微软的RA-DIT还能联合训练检索和生成模块。实际部署时要特别注意知识库的更新速度和检索精度之间的平衡。"'
+}</p>
+
+<p>{
+'question': '5.LLM的上下文记忆机制',
+'response': '## 1. 问题拆解与考察核心
+此题考察对大型语言模型记忆能力的理解，重点关注：
+- 短期上下文记忆的实现方式
+- 长期知识存储与检索机制
+- 最新技术如何突破上下文长度限制</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>LLM的记忆分为两个层面：
+1. <strong>短期记忆</strong>：通过注意力机制维护的对话上下文（即输入token序列）
+2. <strong>长期记忆</strong>：训练阶段学习到的参数化知识</p>
+
+<h3>底层原理</h3>
+
+<ol>
+<li><p><strong>上下文窗口机制</strong>：</p>
+
+<ul>
+<li>滑动窗口：传统Transformer的固定长度处理（如GPT-3的2048 tokens）</li>
+<li>位置编码改进：ALiBi（注意力线性偏置）允许外推更长序列</li>
+<li>最新方案：FlashAttention-2的IO优化实现32k+上下文</li>
+</ul></li>
+<li><p><strong>长期记忆实现</strong>：</p>
+
+<ul>
+<li>参数化知识：模型权重中存储的分布式表示</li>
+<li>外部知识库：通过RAG架构动态检索</li>
+<li>自适应机制：LIMA等方法的参数隔离技术</li>
+</ul></li>
+<li><p><strong>突破性技术</strong>：</p>
+
+<ul>
+<li>上下文压缩：GPT-4 Turbo的128k窗口采用层次化注意力</li>
+<li>记忆网络：如MemGPT的分页内存管理</li>
+<li>2024进展：Google的Infini-attention实现无限上下文理论方案</li>
+</ul></li>
+</ol>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>KV缓存优化：H2O的连续批处理减少重复计算</li>
+<li>遗忘问题：LoRA等微调方法实现知识编辑</li>
+<li>评估指标：Passage Retrieval Accuracy</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 使用MemGPT的示例</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">memgpt</span><span class="w"> </span><span class="kn">import</span> <span class="n">AutoMemeory</span>
+
+<span class="n">memory</span> <span class="o">=</span> <span class="n">AutoMemory</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="s2">&quot;gpt-4&quot;</span><span class="p">)</span>
+<span class="n">memory</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">&quot;用户偏好：喜欢Python胜过Java&quot;</span><span class="p">)</span>
+<span class="n">response</span> <span class="o">=</span> <span class="n">memory</span><span class="o">.</span><span class="n">chat</span><span class="p">(</span><span class="s2">&quot;建议我学习哪种编程语言？&quot;</span><span class="p">)</span>  <span class="c1"># 会优先推荐Python</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>区分记忆类型：明确参数记忆与运行时记忆</li>
+<li>技术演进线：从Transformer→稀疏注意力→无限上下文</li>
+<li>行业痛点：强调长文本处理的实际挑战</li>
+</ul>
+
+<h2>5. 口语化总结</h2>
+
+<p>"LLM的记忆分两种：一种是对话时临时记住你说的话，靠注意力机制实现；另一种是训练时学到的知识，存在模型参数里。现在最火的技术像MemGPT给模型加了'内存条'，Infini-attention甚至理论上能记无限长内容。不过实际使用时还要考虑显存限制，所以行业常用KV缓存优化这些技巧。"'
+}</p>
+
+<p>{
+'question': '6.MySQL的CRUD',
+'response': '## 1. 问题拆解与考察核心
+此题考察数据库基础操作能力，重点评估：
+- 对基本CRUD操作的语法掌握
+- 实际场景中的优化意识
+- 对ACID特性的理解深度</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>CRUD代表：
+- Create（INSERT）
+- Read（SELECT）
+- Update（UPDATE）
+- Delete（DELETE）</p>
+
+<h3>详细语法与优化</h3>
+
+<ol>
+<li><p><strong>INSERT</strong>：</p>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1">-- 基础</span>
+<span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">users</span><span class="w"> </span><span class="p">(</span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">age</span><span class="p">)</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="s1">&#39;Alice&#39;</span><span class="p">,</span><span class="w"> </span><span class="mi">25</span><span class="p">);</span>
+
+<span class="c1">-- 批量插入（性能关键）</span>
+<span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">users</span><span class="w"> </span><span class="p">(</span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">age</span><span class="p">)</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span>
+<span class="p">(</span><span class="s1">&#39;Bob&#39;</span><span class="p">,</span><span class="w"> </span><span class="mi">30</span><span class="p">),</span>
+<span class="p">(</span><span class="s1">&#39;Charlie&#39;</span><span class="p">,</span><span class="w"> </span><span class="mi">28</span><span class="p">);</span>
+
+<span class="c1">-- 最新MySQL 8.2特性</span>
+<span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">users</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="n">name</span><span class="o">=</span><span class="s1">&#39;Dave&#39;</span><span class="p">,</span><span class="w"> </span><span class="n">age</span><span class="o">=</span><span class="mi">32</span><span class="p">;</span>
+</code></pre>
+</div></li>
+<li><p><strong>SELECT</strong>：</p>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1">-- 基础查询</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">users</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">age</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">25</span><span class="p">;</span>
+
+<span class="c1">-- 性能优化</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">users</span><span class="w"> </span><span class="n">USE</span><span class="w"> </span><span class="k">INDEX</span><span class="p">(</span><span class="n">age_idx</span><span class="p">)</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">age</span><span class="w"> </span><span class="k">BETWEEN</span><span class="w"> </span><span class="mi">20</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="mi">30</span><span class="p">;</span>
+
+<span class="c1">-- 窗口函数（MySQL 8.0+）</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">RANK</span><span class="p">()</span><span class="w"> </span><span class="n">OVER</span><span class="w"> </span><span class="p">(</span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">age</span><span class="w"> </span><span class="k">DESC</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">users</span><span class="p">;</span>
+</code></pre>
+</div></li>
+<li><p><strong>UPDATE</strong>：</p>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1">-- 条件更新</span>
+<span class="k">UPDATE</span><span class="w"> </span><span class="n">users</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="n">age</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">26</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;Alice&#39;</span><span class="p">;</span>
+
+<span class="c1">-- 多表更新</span>
+<span class="k">UPDATE</span><span class="w"> </span><span class="n">users</span><span class="w"> </span><span class="n">u</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="n">departments</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">u</span><span class="p">.</span><span class="n">dept_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="n">id</span><span class="w"> </span>
+<span class="k">SET</span><span class="w"> </span><span class="n">u</span><span class="p">.</span><span class="n">salary</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">u</span><span class="p">.</span><span class="n">salary</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">1</span><span class="p">.</span><span class="mi">1</span><span class="w"> </span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;Engineering&#39;</span><span class="p">;</span>
+</code></pre>
+</div></li>
+<li><p><strong>DELETE</strong>：</p>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1">-- 软删除模式（实际常用）</span>
+<span class="k">UPDATE</span><span class="w"> </span><span class="n">users</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="n">is_deleted</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">100</span><span class="p">;</span>
+
+<span class="c1">-- 物理删除</span>
+<span class="k">DELETE</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">users</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">100</span><span class="p">;</span>
+
+<span class="c1">-- 大表删除优化</span>
+<span class="k">DELETE</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">logs</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">created_at</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="s1">&#39;2023-01-01&#39;</span><span class="w"> </span><span class="k">LIMIT</span><span class="w"> </span><span class="mi">1000</span><span class="p">;</span><span class="w"> </span><span class="c1">-- 分批执行</span>
+</code></pre>
+</div></li>
+</ol>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>事务控制：BEGIN/COMMIT/ROLLBACK</li>
+<li>执行计划分析：EXPLAIN FORMAT=JSON</li>
+<li>最新特性：MySQL 8.3的不可见列（INVISIBLE COLUMN）</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># Python操作MySQL最佳实践</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">mysql.connector</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">contextlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">closing</span>
+
+<span class="k">with</span> <span class="n">closing</span><span class="p">(</span><span class="n">mysql</span><span class="o">.</span><span class="n">connector</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span>
+    <span class="n">host</span><span class="o">=</span><span class="s2">&quot;localhost&quot;</span><span class="p">,</span>
+    <span class="n">user</span><span class="o">=</span><span class="s2">&quot;user&quot;</span><span class="p">,</span>
+    <span class="n">password</span><span class="o">=</span><span class="s2">&quot;pass&quot;</span><span class="p">,</span>
+    <span class="n">database</span><span class="o">=</span><span class="s2">&quot;test&quot;</span>
+<span class="p">))</span> <span class="k">as</span> <span class="n">conn</span><span class="p">:</span>
+    <span class="k">with</span> <span class="n">conn</span><span class="o">.</span><span class="n">cursor</span><span class="p">()</span> <span class="k">as</span> <span class="n">cursor</span><span class="p">:</span>
+        <span class="c1"># 参数化查询防止SQL注入</span>
+        <span class="n">cursor</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">&quot;INSERT INTO users (name, age) VALUES (</span><span class="si">%s</span><span class="s2">, </span><span class="si">%s</span><span class="s2">)&quot;</span><span class="p">,</span> 
+                      <span class="p">(</span><span class="s2">&quot;Eve&quot;</span><span class="p">,</span> <span class="mi">28</span><span class="p">))</span>
+        <span class="n">conn</span><span class="o">.</span><span class="n">commit</span><span class="p">()</span>  <span class="c1"># 显式提交事务</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>安全提示：必提参数化查询防注入</li>
+<li>性能意识：强调批量操作和索引使用</li>
+<li>版本特性：展示对新功能的了解</li>
+</ul>
+
+<h2>5. 口语化总结</h2>
+
+<p>"MySQL的CRUD就是增删改查四板斧：INSERT添数据，SELECT查数据，UPDATE改数据，DELETE删数据。实际工作中要特别注意性能，比如批量插入比单条快10倍以上，大表删除得分批来。现在MySQL 8.0以后还有很多高级功能，像窗口函数做数据分析就特别方便。"'
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

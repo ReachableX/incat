@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">
+六、明确遇到什么样的问题，如何解决，OCR识别出来一点问题都没有吗，会不会破坏层级关系，我觉得你直接O出来的话，应该是没有层级关系吧，只是把文本提出来了</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': 'OCR识别是否会破坏文本的层级关系？如何解决相关问题？',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察对OCR技术局限性的理解以及实际工程问题的解决能力。面试官想评估：
+- 你是否了解OCR处理复杂文档时的常见问题（如层级丢失、格式错乱）
+- 你能否分析问题根源并提出解决方案
+- 你对现代OCR技术（如结合NLP或布局分析）的掌握程度</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>OCR（光学字符识别）是将图片/PDF中的文字转换为可编辑文本的技术。传统OCR确实存在"只提取文本，丢失层级"的问题，例如：
+- 将标题和正文识别为连续文本
+- 忽略表格的单元格结构
+- 破坏项目符号列表的缩进关系</p>
+
+<h3>底层原理</h3>
+
+<h4>问题根源</h4>
+
+<ol>
+<li><p><strong>传统OCR的工作流程</strong>：</p>
+
+<ul>
+<li>图像预处理（去噪、二值化）</li>
+<li>文字检测（定位文本区域）</li>
+<li>文字识别（转文本）</li>
+<li>后处理（拼写校正）
+<em>整个过程不分析文档逻辑结构</em></li>
+</ul></li>
+<li><p><strong>层级丢失的具体表现</strong>：</p>
+
+<ul>
+<li>视觉层级：字体大小/颜色/加粗等样式信息丢失</li>
+<li>逻辑层级：章节标题->段落->列表的嵌套关系消失</li>
+<li>空间层级：多栏排版可能变成线性文本</li>
+</ul></li>
+</ol>
+
+<h4>现代解决方案</h4>
+
+<ol>
+<li><p><strong>文档布局分析（Document Layout Analysis）</strong>：</p>
+
+<ul>
+<li>使用目标检测技术（如YOLO）识别文本块、表格、图片等元素</li>
+<li>通过几何关系（相对位置、对齐方式）重建层级</li>
+<li>案例：阿里云OCR的"文档结构化"功能</li>
+</ul></li>
+<li><p><strong>结合NLP的语义分析</strong>：</p>
+
+<ul>
+<li>利用文本特征（如"第一章"、"•"）推断层级</li>
+<li>使用预训练模型（如LayoutLM）理解文档语义结构</li>
+</ul></li>
+<li><p><strong>混合方法</strong>：</p>
+
+<ul>
+<li>先提取原始文本和坐标信息</li>
+<li>后通过规则引擎+机器学习重建层级
+<em>最新技术：微软的FormRecognizer可保留表格合并单元格信息</em></li>
+</ul></li>
+</ol>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>评估指标：不仅看文字准确率（CER），还需评估结构保持率（如EDSC指标）</li>
+<li>复杂场景：手写笔记、倾斜拍摄的文档挑战更大</li>
+<li>行业方案：Adobe PDF SDK、ABBYY FineReader等商业软件效果较好</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 示例：使用PaddleOCR进行带布局分析的文本提取</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">paddleocr</span><span class="w"> </span><span class="kn">import</span> <span class="n">PaddleOCR</span>
+
+<span class="c1"># 初始化模型（启用版面分析）</span>
+<span class="n">ocr</span> <span class="o">=</span> <span class="n">PaddleOCR</span><span class="p">(</span><span class="n">use_angle_cls</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">&quot;ch&quot;</span><span class="p">,</span> <span class="n">layout</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="c1"># 处理图片</span>
+<span class="n">result</span> <span class="o">=</span> <span class="n">ocr</span><span class="o">.</span><span class="n">ocr</span><span class="p">(</span><span class="s2">&quot;document.jpg&quot;</span><span class="p">,</span> <span class="bp">cls</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="c1"># 输出带结构的结果</span>
+<span class="k">for</span> <span class="n">region</span> <span class="ow">in</span> <span class="n">result</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;类型：</span><span class="si">{</span><span class="n">region</span><span class="p">[</span><span class="s1">&#39;type&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>  <span class="c1"># 如&#39;title&#39;, &#39;text&#39;, &#39;table&#39;</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;坐标：</span><span class="si">{</span><span class="n">region</span><span class="p">[</span><span class="s1">&#39;points&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;内容：</span><span class="si">{</span><span class="n">region</span><span class="p">[</span><span class="s1">&#39;text&#39;</span><span class="p">]</span><span class="si">}</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+
+<span class="c1"># 商业API示例（伪代码）</span>
+<span class="c1"># response = amazon_textract.analyze_document(</span>
+<span class="c1">#    Document={&quot;Bytes&quot;: image_bytes},</span>
+<span class="c1">#    FeatureTypes=[&quot;TABLES&quot;, &quot;FORMS&quot;])</span>
+</code></pre>
+</div>
+
+<p>工程建议：
+1. 对关键文档建议使用商业API（如Google Document AI）
+2. 自建系统可组合：OCR + 目标检测 + 规则引擎
+3. 处理扫描件时务必保留原始坐标信息</p>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>答题框架：承认问题 → 分析原因 → 分层解决方案（传统→现代）</li>
+<li>加分点：提及具体技术指标（如CER&lt;3%）或知名产品效果对比</li>
+<li>避免：过度承诺OCR的完美识别，要强调"文本+结构"是不同层次的任务</li>
+</ul>
+
+<h2>5. 口语化总结</h2>
+
+<p>"您说得对，传统OCR确实会丢失层级关系——它本质是‘视觉到文字’的转换，不关心文档结构。比如从PDF提取时，可能把多栏新闻变成一长段文字。现在主流解决方案是结合AI做文档布局分析：先用目标检测找出标题、表格区域，再通过文字大小、位置等特征重建层级。像阿里云的OCR服务就能返回JSON结构，标明哪些是标题、段落。如果是复杂文档，建议用Adobe或ABBYY这些专门处理排版的工具。"
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">
+"介绍下rag和知识图谱，父子块的切割，选个bgm3向量化的理由，其他的向量化方法，ocr提取图片中的图标，识别pdf后就直接进行父子切割吗，命名实体识别的数据长什么样，流程。做过agent吗，agent理解。文本表示的方法；正则场景，解决拟合方案，相似度方法，动态规划题。父子切割优点。crf层讲解，多少转移矩阵，对比学习正负样本构建，rag评估，如何提高rag忠诚度，召回率，用户反馈机制怎么实现。回文数。场景题。lora怎么冻结参数。function call例子。</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '综合问题：RAG与知识图谱、父子块切割、向量化方法、OCR、NER、Agent、文本表示、正则化、相似度计算、动态规划、CRF、对比学习、RAG评估与优化、用户反馈、回文数、LoRA参数冻结、Function Calling等',
+'response': '## 1. 问题拆解与考察核心\n本题为综合性考察，主要评估以下能力：\n1. <strong>技术广度</strong>：对NLP多领域技术（RAG/知识图谱/向量化等）的理解\n2.工程实践：数据处理（OCR/PDF解析）、模型优化（LoRA/正则化）等\n3.算法基础：动态规划、相似度计算等经典问题\n4.系统设计：Agent架构、用户反馈机制等\n\n## 2. 分层讲解\n### 核心概念对比\n#### RAG vs 知识图谱\n- <strong>RAG（检索增强生成）</strong>：\n  - 通过检索外部知识库辅助生成，解决LLM幻觉问题\n  - 流程：Query向量化→检索相关文档→拼接上下文生成答案\n  - 优点：动态更新知识，无需重新训练模型\n- <strong>知识图谱</strong>：\n  - 结构化语义网络（实体-关系-实体三元组）\n  - 优点：显式关系推理，适合精准问答\n  - 案例：医疗领域用图谱判断药物相互作用\n\n#### 父子块切割（Chunking）\n- <strong>目的</strong>：解决长文本处理中的上下文窗口限制\n- <strong>方法</strong>：\n  - 按固定大小分割（512token）\n  - 语义分割（用句子边界/标题）\n  - 重叠切割（保留上下文连贯性）\n- <strong>评估指标</strong>：chunk召回率、信息完整性\n\n### 关键技术详解\n#### 向量化方法选择\n- <strong>BGE-M3</strong>选择理由：\n  - 支持多粒度编码（词/句/段落级）\n  - 混合检索能力（稠密+稀疏+多向量）\n  - 在MTEB中文榜表现SOTA\n- <strong>其他方法</strong>：\n  <code>python\n  # OpenAI Embedding\n  from openai import OpenAI\n  client = OpenAI()\n  embedding = client.embeddings.create(input="text", model="text-embedding-3-large")\n  \n  # 本地模型\n  from sentence_transformers import SentenceTransformer\n  model = SentenceTransformer(\'paraphrase-multilingual-MiniLM-L12-v2\')\n</code>\n\n#### OCR图标提取进阶方案\n1. 检测阶段：YOLOv8检测图标区域\n2. 分类阶段：CLIP模型判断图标语义\n3. 增强处理：\n   - 超分辨率重建（Real-ESRGAN）\n   - 矢量转换（Potrace）\n\n#### NER数据示例\n<code>json\n{\n  "text": "马云在杭州创立了阿里巴巴",\n  "entities": [\n    {"start":0, "end":2, "type":"PER"},\n    {"start":4, "end":6, "type":"LOC"},\n    {"start":9, "end":13, "type":"ORG"}\n  ]\n}\n</code>\n\n#### Agent设计要点\n- <strong>核心组件</strong>：\n  - 规划模块（Chain-of-Thought）\n  - 工具调用（Function Calling）\n  - 记忆机制（向量数据库+摘要）\n- <strong>案例</strong>：\n  <code>python\n  # Function Calling示例\n  tools = [{\n    "type": "function",\n    "function": {\n      "name": "get_weather",\n      "parameters": {"location": {"type": "string"}}\n    }\n  }]\n</code>\n\n### 优化策略\n#### 提高RAG指标\n- <strong>忠诚度（Faithfulness）</strong>：\n  - 添加引用验证（Attribution QA）\n  - 用LLM判断生成与检索内容一致性\n- <strong>召回率</strong>：\n  - 查询扩展（HyDE生成伪相关查询）\n  - 多向量检索（ColBERT）\n\n#### LoRA参数冻结\n<code>python\n# PyTorch实现示例\nfor name, param in model.named_parameters():\n    if "lora_" not in name:  # 仅训练LoRA层\n        param.requires_grad = False\n</code>\n\n## 3. 实践案例\n### 动态规划例题\n<strong>问题</strong>：最长回文子序列\n<code>python\ndef longestPalindromeSubseq(s: str) -&gt; int:\n    n = len(s)\n    dp = [[0]*n for _ in range(n)]\n    for i in range(n-1,-1,-1):\n        dp[i][i] = 1\n        for j in range(i+1,n):\n            if s[i] == s[j]:\n                dp[i][j] = dp[i+1][j-1] + 2\n            else:\n                dp[i][j] = max(dp[i+1][j], dp[i][j-1])\n    return dp[0][n-1]\n</code>\n\n## 4. 应试技巧\n- <strong>结构化回答</strong>：\n  1. 先定义核心概念（What）\n  2. 说明技术关联（Why）\n  3. 给出实现方案（How）\n- <strong>场景题框架</strong>：\n  - 明确需求→数据准备→模型选型→评估优化\n\n## 5. 口语化总结\n"面试官好，我理解您想考察综合能力。比如RAG是通过检索外部知识来增强生成质量，而知识图谱更适合结构化推理。实际项目中，我们会用BGE-M3做向量化因为它支持多粒度编码，处理PDF时要先做OCR和语义分析再切割。优化RAG时，可以通过查询扩展提高召回率，用LoRA冻结大部分参数来高效微调。需要我展开某个细节吗？"'
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

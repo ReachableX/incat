@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">（5）你说你用的bert，你用的具体是哪个bert？你了解bert这个大家族里，还有哪些</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '你说你用的bert，你用的具体是哪个bert？你了解bert这个大家族里，还有哪些',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察：
+- 对BERT模型变体的实际使用经验（如具体版本选择）
+- 对BERT生态系统的了解广度（如衍生模型、改进版本）
+- 对NLP领域最新进展的跟踪能力（截至2023年的技术实况）</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>BERT（Bidirectional Encoder Representations from Transformers）是Google 2018年提出的预训练语言模型，通过掩码语言建模（MLM）和下一句预测（NSP）任务进行训练，能生成上下文相关的词向量。</p>
+
+<h3>具体BERT变体</h3>
+
+<ol>
+<li><p><strong>经典版本</strong>：</p>
+
+<ul>
+<li><code>bert-base-uncased</code>：12层，768隐藏层，12头注意力（110M参数），不区分大小写</li>
+<li><code>bert-large-uncased</code>：24层，1024隐藏层，16头注意力（340M参数）</li>
+<li>对应多语言版本：<code>bert-base-multilingual-cased</code>（支持104种语言）</li>
+</ul></li>
+<li><p><strong>优化版本</strong>：</p>
+
+<ul>
+<li><strong>RoBERTa</strong>（Facebook）：移除NSP任务，更大batch size，更长时间训练</li>
+<li><strong>ALBERT</strong>：通过参数共享减少计算量（A Lite BERT）</li>
+<li><strong>DistilBERT</strong>：通过知识蒸馏压缩40%体积，保留97%性能</li>
+</ul></li>
+<li><p><strong>领域专用</strong>：</p>
+
+<ul>
+<li><strong>BioBERT</strong>：生物医学文本预训练</li>
+<li><strong>SciBERT</strong>：科学文献预训练</li>
+<li><strong>ClinicalBERT</strong>：临床医疗记录专用</li>
+</ul></li>
+<li><p><strong>最新进展（2023）</strong>：</p>
+
+<ul>
+<li><strong>DeBERTa</strong>（微软）：加入解耦注意力和增强掩码解码器，在SuperGLUE榜单位居前列</li>
+<li><strong>ELECTRA</strong>：用生成器-判别器架构替代MLM，训练效率更高</li>
+<li><strong>TinyBERT</strong>：专为移动端优化的超轻量级模型</li>
+</ul></li>
+</ol>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li><strong>模型选择标准</strong>：根据任务需求（精度/速度权衡）、硬件条件（GPU内存）、语言支持（是否多语言）选择</li>
+<li><strong>常见追问方向</strong>：为什么选择特定变体？如何评估不同BERT的性能差异？</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># Hugging Face调用不同BERT的示例</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">transformers</span><span class="w"> </span><span class="kn">import</span> <span class="n">AutoModel</span>
+
+<span class="c1"># 经典BERT</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">AutoModel</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span><span class="s1">&#39;bert-base-uncased&#39;</span><span class="p">)</span>
+
+<span class="c1"># 轻量级版本</span>
+<span class="n">distilbert</span> <span class="o">=</span> <span class="n">AutoModel</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span><span class="s1">&#39;distilbert-base-uncased&#39;</span><span class="p">)</span>
+
+<span class="c1"># 领域专用</span>
+<span class="n">biobert</span> <span class="o">=</span> <span class="n">AutoModel</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span><span class="s1">&#39;monologg/biobert-v1.1&#39;</span><span class="p">)</span>
+
+<span class="c1"># 最新DeBERTa</span>
+<span class="n">deberta</span> <span class="o">=</span> <span class="n">AutoModel</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span><span class="s1">&#39;microsoft/deberta-v3-base&#39;</span><span class="p">)</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>回答结构：先说明自己使用的具体版本+选择理由，再展示对BERT家族的体系化认知</li>
+<li>加分项：提及模型间的性能对比（如"RoBERTa在GLUE上比原始BERT高2-4个点"）</li>
+<li>注意：避免罗列所有变体，重点选择3-4个有代表性的深入说明</li>
+</ul>
+
+<h2>5. 口语化总结</h2>
+
+<p>"我项目中使用的是bert-base-uncased，主要考虑英文文本处理且不需要区分大小写。BERT家族现在有很多优化版本，比如更快的DistilBERT、参数更少的ALBERT，还有微软的DeBERTa在多项任务中表现更好。如果是医疗项目，可能会换用BioBERT这种领域专用版本。不同版本在精度和速度上需要权衡选择。"
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

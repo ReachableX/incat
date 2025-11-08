@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">#这里我刚说了一个背景就被他打断了，还没介绍到原理</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '面试官打断背景介绍，直接要求解释原理',
+'response': '## 1. 问题拆解与考察核心
+这种情况主要考察：
+- 快速抓取问题核心的能力
+- 技术原理的精准表达能力
+- 在压力下保持逻辑清晰的能力</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础应对策略</h3>
+
+<p>当面试官打断时：
+1. 立即停止当前陈述
+2. 快速理解对方关注点
+3. 用最简洁的方式切入核心</p>
+
+<h3>技术原理表达技巧</h3>
+
+<ol>
+<li>金字塔原理：结论先行</li>
+<li>使用技术术语+通俗解释的组合</li>
+<li>控制回答在3个关键点以内</li>
+</ol>
+
+<h3>延伸应对方案</h3>
+
+<ul>
+<li>准备技术要点的"电梯演讲"版本</li>
+<li>对核心概念建立多层级解释框架</li>
+<li>训练用一句话概括复杂原理</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<p>示例：当被要求直接解释Transformer原理时</p>
+
+<p>python</p>
+
+<h1>技术要点快速提取框架</h1>
+
+<p>def extract_core_concept(question):
+    """
+    输入: 被打断的问题
+    输出: 核心要点列表
+    """
+    if "Transformer" in question:
+        return ["自注意力机制", "并行计算", "位置编码"]
+    elif "CNN" in question:
+        return ["局部感受野", "权重共享", "池化"]
+    else:
+        return ["核心创新点", "解决什么问题", "关键组件"]</p>
+
+<h1>实际使用</h1>
+
+<p>core_points = extract_core_concept("Transformer原理")
+print(f"请直接说明：{', '.join(core_points[:2])}")  # 输出最关键的2个点</p>
+
+<h2>4. 应试技巧总结</h2>
+
+<ol>
+<li>被打断时保持微笑，快速调整</li>
+<li>使用"三点式"回答法：
+<ul>
+<li>第一句：最核心定义</li>
+<li>第二句：关键创新</li>
+<li>第三句：实际价值</li>
+</ul></li>
+<li>准备技术概念的"一句话版本"</li>
+</ol>
+
+<h2>5. 口语化总结</h2>
+
+<p>"好的，我直接说明核心。Transformer的关键是自注意力机制，它通过并行计算全局关系解决了RNN的顺序处理瓶颈。具体来说，每个输入位置都能直接关注所有其他位置，这种设计让模型能更高效地学习长距离依赖。"',
+'simple_answer': '"明白，我直接讲重点。Transformer的核心创新是自注意力机制，它让模型可以同时处理整个输入序列，通过计算每个位置与其他所有位置的关联权重来捕捉上下文关系。这种并行架构比RNN更高效，特别适合处理长文本。"'
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">3.高并发问题怎么解决
+4.RAG项目中 电商时效性活动，怎么解决
+5.介绍一下agent</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '高并发问题怎么解决',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察对高并发系统设计的理解，面试官想评估：
+- 你是否掌握高并发场景下的常见问题和解决方案
+- 你对系统架构、缓存、数据库优化等技术的实际应用能力
+- 你是否有处理真实高并发场景的经验</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>高并发指的是系统在短时间内处理大量请求的能力。常见场景如双11购物节、秒杀活动等。</p>
+
+<h3>底层原理</h3>
+
+<ol>
+<li><p>系统架构层面：</p>
+
+<ul>
+<li>负载均衡：使用Nginx、LVS等分发请求到多个服务器</li>
+<li>服务拆分：微服务架构，避免单点故障</li>
+<li>异步处理：消息队列（如Kafka、RabbitMQ）削峰填谷</li>
+</ul></li>
+<li><p>缓存层面：</p>
+
+<ul>
+<li>多级缓存：本地缓存+分布式缓存（Redis）</li>
+<li>缓存预热：提前加载热点数据</li>
+<li>缓存击穿/雪崩解决方案</li>
+</ul></li>
+<li><p>数据库层面：</p>
+
+<ul>
+<li>读写分离</li>
+<li>分库分表</li>
+<li>连接池优化</li>
+</ul></li>
+<li><p>其他优化：</p>
+
+<ul>
+<li>CDN加速静态资源</li>
+<li>限流熔断（如Sentinel）</li>
+<li>无状态设计，方便水平扩展</li>
+</ul></li>
+</ol>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>分布式锁实现</li>
+<li>一致性哈希算法</li>
+<li>服务降级策略</li>
+<li>压测方法和指标</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<p>python</p>
+
+<h1>示例：使用Redis实现分布式锁</h1>
+
+<p>import redis
+import time</p>
+
+<p>def acquire_lock(conn, lockname, acquire_timeout=10):
+    identifier = str(time.time())
+    end = time.time() + acquire_timeout
+    while time.time() &lt; end:
+        if conn.setnx('lock:' + lockname, identifier):
+            return identifier
+        time.sleep(0.001)
+    return False</p>
+
+<p>def release_lock(conn, lockname, identifier):
+    pipe = conn.pipeline(True)
+    while True:
+        try:
+            pipe.watch('lock:' + lockname)
+            if pipe.get('lock:' + lockname) == identifier:
+                pipe.multi()
+                pipe.delete('lock:' + lockname)
+                pipe.execute()
+                return True
+            pipe.unwatch()
+            break
+        except redis.exceptions.WatchError:
+            pass
+    return False</p>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>从架构设计到具体技术点分层回答</li>
+<li>结合实际案例说明</li>
+<li>强调系统思维和trade-off考量',
+'simple_answer': '"解决高并发问题需要多管齐下。首先在架构上要做负载均衡和服务拆分，然后用缓存减轻数据库压力，数据库层面要做读写分离和分库分表。具体到秒杀场景，我们会用Redis做库存预减和分布式锁，消息队列来异步处理订单，前端还要做限流。最重要的是提前做好压测和降级方案。"'
+}</li>
+</ul>
+
+<p>{
+'question': 'RAG项目中电商时效性活动，怎么解决',
+'response': '## 1. 问题拆解与考察核心
+这道题考察RAG（检索增强生成）在动态业务场景中的应用能力，面试官想评估：
+- 你对RAG技术栈的理解深度
+- 如何解决数据实时性问题
+- 电商场景下的特殊考量</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>RAG=检索(Retrieval)+生成(Generation)，通过实时检索外部知识来增强LLM的生成效果。</p>
+
+<h3>解决方案</h3>
+
+<ol>
+<li><p>数据更新机制：</p>
+
+<ul>
+<li>增量索引：活动数据实时写入向量数据库</li>
+<li>双缓冲策略：新旧索引无缝切换</li>
+<li>定时刷新：设置合理的刷新频率</li>
+</ul></li>
+<li><p>检索优化：</p>
+
+<ul>
+<li>多路召回：结合关键词和向量检索</li>
+<li>时效性权重：给新数据更高优先级</li>
+<li>过滤机制：按时间范围筛选</li>
+</ul></li>
+<li><p>生成优化：</p>
+
+<ul>
+<li>Prompt工程：明确时效性要求</li>
+<li>结果校验：后处理检查时间信息</li>
+<li>兜底策略：默认回复处理</li>
+</ul></li>
+</ol>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>向量数据库选型（Milvus/Pinecone）</li>
+<li>冷启动问题处理</li>
+<li>多模态检索（图片/视频活动）</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<p>python</p>
+
+<h1>示例：使用FAISS实现增量索引</h1>
+
+<p>import faiss
+import numpy as np</p>
+
+<p>class IncrementalIndex:
+    def __init__(self, dim=768):
+        self.index = faiss.IndexFlatIP(dim)
+        self.id_map = {}</p>
+
+<pre><code>def add_items(self, embeddings, ids, metadata):
+    """增量添加新数据"""
+    if len(embeddings) &gt; 0:
+        self.index.add(np.array(embeddings))
+        for i, id_ in enumerate(ids):
+            self.id_map[id_] = metadata[i]
+
+def search(self, query_embedding, k=5):
+    """检索时按时间过滤"""
+    D, I = self.index.search(np.array([query_embedding]), k)
+    return [(self.id_map[i], d) for i, d in zip(I[0], D[0])]
+</code></pre>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>强调数据管道设计</li>
+<li>区分不同时效性要求</li>
+<li>展示完整的解决方案思维',
+'simple_answer': '"对于电商时效性活动，我们会在RAG系统中实现增量索引机制，确保活动信息能实时进入向量数据库。检索时会优先召回最新数据，并在prompt中强调时间敏感性。比如双11期间，我们会每小时更新索引，并在生成答案时特别标注活动时间，避免用户得到过期信息。"'
+}</li>
+</ul>
+
+<p>{
+'question': '介绍一下agent',
+'response': '## 1. 问题拆解与考察核心
+这道题考察对AI Agent最新发展的理解，面试官想评估：
+- 你对Agent核心概念的理解
+- 对当前技术趋势的掌握
+- 实际应用场景的思考</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>AI Agent是具有自主性的智能体，能感知环境、做出决策并执行动作。2023年以来的技术突破包括：
+- 工具使用能力（Tool Use）
+- 记忆机制（Memory）
+- 多Agent协作</p>
+
+<h3>核心技术</h3>
+
+<ol>
+<li><p>架构组成：</p>
+
+<ul>
+<li>规划模块（Plan）</li>
+<li>记忆模块（Memory）</li>
+<li>工具调用（Tools）</li>
+<li>学习机制（Learning）</li>
+</ul></li>
+<li><p>最新进展：</p>
+
+<ul>
+<li>OpenAI的GPTs和Assistant API</li>
+<li>Meta的Cicero（外交游戏Agent）</li>
+<li>AutoGPT等开源项目</li>
+</ul></li>
+<li><p>应用场景：</p>
+
+<ul>
+<li>自动化工作流</li>
+<li>游戏NPC</li>
+<li>智能客服</li>
+</ul></li>
+</ol>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>ReAct框架</li>
+<li>多模态Agent</li>
+<li>Agent安全与对齐</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<p>python</p>
+
+<h1>示例：基于LangChain的简单Agent</h1>
+
+<p>from langchain.agents import AgentType, initialize_agent
+from langchain.llms import OpenAI
+from langchain.tools import Tool</p>
+
+<p>def search_api(query):
+    # 模拟工具调用
+    return "查询结果"</p>
+
+<p>llm = OpenAI(temperature=0)
+tools = [
+    Tool(
+        name="Search",
+        func=search_api,
+        description="用于搜索信息"
+    )
+]
+agent = initialize_agent(
+    tools, llm, agent=AgentType.ZERO_SHOT_REACT_DESCRIPTION, verbose=True
+)
+agent.run("查询最新的AI进展")</p>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>区分不同层级的Agent</li>
+<li>结合具体产品说明</li>
+<li>讨论技术挑战',
+'simple_answer': '"AI Agent是能自主完成任务的智能系统，比如OpenAI的Assistant。现在的Agent不仅能聊天，还能调用工具、记住对话历史，甚至多个Agent可以协作。比如电商客服Agent可以查订单、处理退货，全程不需要人工干预。关键技术包括规划、记忆和工具使用，LangChain等框架让开发变得更简单。"'
+}</li>
+</ul>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">transformer架构呢？有了解吗？</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': 'Transformer架构呢？有了解吗？',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察对Transformer架构的整体理解及其在深度学习中的应用。面试官想评估：
+- 你是否掌握Transformer的基本组成和工作原理。
+- 你能否解释Transformer如何解决传统序列模型的局限性。
+- 你对Transformer在实际应用（如BERT、GPT）中的表现是否了解。</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>Transformer是一种基于注意力机制的深度学习模型，最初由Vaswani等人在2017年提出，用于机器翻译任务。它完全摒弃了传统的循环神经网络（RNN）和卷积神经网络（CNN），仅依赖自注意力机制（Self-Attention）和前馈神经网络（Feed-Forward Network）来处理序列数据。通俗来说，Transformer让模型能够同时处理整个输入序列，而不是逐步处理，从而大大提高了训练效率和性能。</p>
+
+<h3>底层原理</h3>
+
+<p>Transformer的核心组件包括：
+1. <strong>自注意力机制（Self-Attention）</strong>：允许模型在处理每个词时，直接关注序列中的其他词，从而捕捉全局依赖关系。自注意力通过查询（Query）、键（Key）、值（Value）三个矩阵来计算权重，公式为：Attention(Q, K, V) = softmax(QK^T / √d_k) V。
+2. *<em>多头注意力（Multi-Head Attention）<strong>：将自注意力分成多个“头”，每个头学习不同的关注模式（如语法、语义），增强模型表达能力。
+3. *</em>位置编码（Positional Encoding）</strong>：由于Transformer没有循环结构，需要通过位置编码来注入序列的顺序信息。通常使用正弦和余弦函数来生成位置编码。
+4. <strong>编码器-解码器结构</strong>：Transformer由编码器（处理输入）和解码器（生成输出）组成，每个层包含自注意力、前馈网络和残差连接。</p>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li><strong>Transformer vs RNN/CNN</strong>：Transformer解决了RNN的长距离依赖问题和CNN的局部感受野限制，能够并行计算，更适合处理长序列数据。</li>
+<li><strong>BERT和GPT</strong>：BERT仅使用Transformer的编码器部分，适用于理解任务（如文本分类）；GPT仅使用解码器部分，适用于生成任务（如文本生成）。</li>
+<li><strong>常见追问</strong>：Transformer的计算复杂度（O(n^2)）、如何优化长序列处理（如稀疏注意力、局部注意力）、位置编码的实现方式（正弦/余弦函数或可学习参数）。</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 示例：Transformer的简化伪代码（基于PyTorch思路）</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch.nn</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nn</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Transformer</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">d_model</span><span class="p">,</span> <span class="n">nhead</span><span class="p">,</span> <span class="n">num_layers</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">encoder</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">TransformerEncoder</span><span class="p">(</span>
+            <span class="n">nn</span><span class="o">.</span><span class="n">TransformerEncoderLayer</span><span class="p">(</span><span class="n">d_model</span><span class="p">,</span> <span class="n">nhead</span><span class="p">),</span>
+            <span class="n">num_layers</span>
+        <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">decoder</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">TransformerDecoder</span><span class="p">(</span>
+            <span class="n">nn</span><span class="o">.</span><span class="n">TransformerDecoderLayer</span><span class="p">(</span><span class="n">d_model</span><span class="p">,</span> <span class="n">nhead</span><span class="p">),</span>
+            <span class="n">num_layers</span>
+        <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">src</span><span class="p">,</span> <span class="n">tgt</span><span class="p">):</span>
+        <span class="n">memory</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">encoder</span><span class="p">(</span><span class="n">src</span><span class="p">)</span>
+        <span class="n">output</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">decoder</span><span class="p">(</span><span class="n">tgt</span><span class="p">,</span> <span class="n">memory</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">output</span>
+
+<span class="c1"># 实际使用中，可通过Hugging Face库快速部署</span>
+<span class="c1"># from transformers import BertModel</span>
+<span class="c1"># model = BertModel.from_pretrained(&#39;bert-base-uncased&#39;)</span>
+</code></pre>
+</div>
+
+<p>工程场景：Transformer广泛应用于机器翻译、文本生成、语音识别和预训练模型（如ChatGPT）。在工业中，可通过Hugging Face等库快速部署。</p>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>答题框架：先定义Transformer（What），再解释其核心组件（如自注意力、多头注意力、位置编码），然后说明其优势（Why），最后举例实际应用（How）。</li>
+<li>注意事项：避免过度深入数学公式，重点强调设计思想；准备对比RNN/CNN的优缺点；了解最新的Transformer变体（如Vision Transformer）。',
+'simple_answer': '"面试官您好，Transformer是一种基于注意力机制的深度学习模型，完全摒弃了传统的RNN和CNN。它的核心是自注意力机制，让模型能同时处理整个序列，从而解决了RNN的长距离依赖问题。Transformer由编码器和解码器组成，每个层包含自注意力、前馈网络和残差连接。它还通过位置编码来保留序列的顺序信息。这种设计让Transformer在机器翻译、文本生成等任务中表现出色，并成为BERT和GPT的基础架构。"'
+}</li>
+</ul>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

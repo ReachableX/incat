@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">3、Milvus混合检索后怎么将稠密向量和稀疏向量结果融合</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': 'Milvus混合检索后怎么将稠密向量和稀疏向量结果融合',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察对向量数据库混合检索技术的理解，特别是Milvus在实际应用中如何处理多模态向量的结果融合。面试官想评估：
+- 你是否了解稠密向量和稀疏向量的特性差异
+- 你能否掌握混合检索结果融合的常见策略
+- 你对Milvus最新版本相关功能的熟悉程度</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>稠密向量（Dense Vector）：每个维度都有非零值，如BERT生成的768维向量
+稀疏向量（Sparse Vector）：大部分维度为零，如TF-IDF或BM25生成的向量</p>
+
+<h3>底层原理</h3>
+
+<p>Milvus 2.3+版本支持混合检索（Hybrid Search）的核心方法：
+1. <strong>归一化处理</strong>：将不同检索方式的分数统一到相同量纲
+   - 稠密检索：通常使用余弦相似度（0~1）
+   - 稀疏检索：使用BM25等算法（分值无固定范围）
+2. <strong>加权融合<em>*：通过权重参数平衡两种检索结果
+   - 公式：final_score = α</em>dense_score + (1-α)*sparse_score
+   - α∈[0,1]可调节，默认0.5
+3. **重排序</strong>：对融合后的分数进行统一排序</p>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li><strong>动态权重</strong>：可根据查询类型自动调整α值（如文本查询增大稀疏权重）</li>
+<li><strong>RRF（Reciprocal Rank Fusion）</strong>：另一种融合策略，不依赖分数归一化</li>
+<li><strong>性能优化</strong>：先分别进行ANN检索和稀疏检索，再合并结果减少计算量</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># Milvus混合检索示例（需2.3+版本）</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pymilvus</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">connections</span><span class="p">,</span>
+    <span class="n">utility</span><span class="p">,</span>
+    <span class="n">Collection</span><span class="p">,</span>
+    <span class="n">AnnSearchRequest</span><span class="p">,</span>
+    <span class="n">RRFRanker</span><span class="p">,</span>
+    <span class="n">WeightedRanker</span><span class="p">,</span>
+    <span class="n">HybridSearch</span>
+<span class="p">)</span>
+
+<span class="c1"># 连接Milvus</span>
+<span class="n">connections</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="s2">&quot;default&quot;</span><span class="p">,</span> <span class="n">host</span><span class="o">=</span><span class="s2">&quot;localhost&quot;</span><span class="p">,</span> <span class="n">port</span><span class="o">=</span><span class="s2">&quot;19530&quot;</span><span class="p">)</span>
+
+<span class="c1"># 获取已存在的集合</span>
+<span class="n">collection</span> <span class="o">=</span> <span class="n">Collection</span><span class="p">(</span><span class="s2">&quot;hybrid_collection&quot;</span><span class="p">)</span>
+
+<span class="c1"># 构建混合搜索请求</span>
+<span class="n">sparse_search</span> <span class="o">=</span> <span class="n">AnnSearchRequest</span><span class="p">(</span>
+    <span class="n">data</span><span class="o">=</span><span class="n">sparse_vectors</span><span class="p">,</span>  <span class="c1"># 稀疏向量</span>
+    <span class="n">anns_field</span><span class="o">=</span><span class="s2">&quot;sparse&quot;</span><span class="p">,</span>  <span class="c1"># 稀疏向量字段名</span>
+    <span class="n">param</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;metric_type&quot;</span><span class="p">:</span> <span class="s2">&quot;IP&quot;</span><span class="p">},</span>  <span class="c1"># 内积计算</span>
+    <span class="n">limit</span><span class="o">=</span><span class="mi">100</span>
+<span class="p">)</span>
+
+<span class="n">dense_search</span> <span class="o">=</span> <span class="n">AnnSearchRequest</span><span class="p">(</span>
+    <span class="n">data</span><span class="o">=</span><span class="n">dense_vectors</span><span class="p">,</span>  <span class="c1"># 稠密向量</span>
+    <span class="n">anns_field</span><span class="o">=</span><span class="s2">&quot;dense&quot;</span><span class="p">,</span>  <span class="c1"># 稠密向量字段名</span>
+    <span class="n">param</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;metric_type&quot;</span><span class="p">:</span> <span class="s2">&quot;L2&quot;</span><span class="p">},</span>  <span class="c1"># 欧式距离</span>
+    <span class="n">limit</span><span class="o">=</span><span class="mi">100</span>
+<span class="p">)</span>
+
+<span class="c1"># 方法1：加权融合（默认）</span>
+<span class="n">hybrid_search</span> <span class="o">=</span> <span class="n">HybridSearch</span><span class="p">(</span>
+    <span class="p">[</span><span class="n">sparse_search</span><span class="p">,</span> <span class="n">dense_search</span><span class="p">],</span>
+    <span class="n">rerank</span><span class="o">=</span><span class="n">WeightedRanker</span><span class="p">(</span><span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.7</span><span class="p">)</span>  <span class="c1"># 稀疏权重0.3，稠密权重0.7</span>
+<span class="p">)</span>
+
+<span class="c1"># 方法2：RRF融合</span>
+<span class="c1"># hybrid_search = HybridSearch(</span>
+<span class="c1">#     [sparse_search, dense_search],</span>
+<span class="c1">#     rerank=RRFRanker()</span>
+<span class="c1"># )</span>
+
+<span class="c1"># 执行搜索</span>
+<span class="n">results</span> <span class="o">=</span> <span class="n">collection</span><span class="o">.</span><span class="n">hybrid_search</span><span class="p">(</span><span class="n">hybrid_search</span><span class="p">)</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>答题框架：先说明两种向量区别 → 解释融合必要性 → 介绍具体方法 → 举例Milvus实现</li>
+<li>加分项：提及RRF等替代方案，讨论权重调优经验</li>
+<li>避坑点：注意Milvus版本差异（2.2及之前版本不支持原生混合检索）</li>
+</ul>
+
+<h2>5. 口语化总结</h2>
+
+<p>"在Milvus中做混合检索时，我们会分别用ANN算法查稠密向量，用倒排索引查稀疏向量。关键是要把两种不同量纲的分数统一处理：要么归一化后加权求和（比如给稠密结果70%权重），要么用RRF这种不考虑具体分值的融合方法。最新版Milvus直接提供了WeightedRanker和RRFRanker这两种方案，我们只需要设置好参数就行。实际业务中会根据查询类型动态调整权重，比如纯文本搜索时就给稀疏向量更高权重。"'
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

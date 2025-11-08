@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">6.Python里面的协程跟线程有什么区别呢？
+
+7.你平时最主要的开发语言是什么呢？</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '6.Python里面的协程跟线程有什么区别呢？',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察对Python并发编程的理解，面试官想评估：
+- 你是否清楚协程和线程在实现机制上的本质差异
+- 你能否分析两者在性能、适用场景上的优劣
+- 你对GIL（全局解释器锁）如何影响线程和协程的理解</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<ul>
+<li>线程：操作系统调度的最小单位，Python中的线程是原生线程（通过threading模块实现），受GIL限制。</li>
+<li>协程：用户态轻量级线程（通过asyncio等实现），由事件循环调度，不受GIL限制，通过await主动让出控制权。</li>
+</ul>
+
+<h3>底层原理</h3>
+
+<p>关键区别：
+1. <strong>调度方式</strong>：
+   - 线程：由操作系统内核调度，抢占式切换（可能在任何时刻被中断）
+   - 协程：由程序自身控制，协作式切换（必须显式yield才会切换）</p>
+
+<ol start="2">
+<li><p><strong>资源开销</strong>：</p>
+
+<ul>
+<li>线程：每个线程需要分配MB级栈内存，创建/切换涉及系统调用</li>
+<li>协程：通常只需KB级内存，切换不涉及系统调用</li>
+</ul></li>
+<li><p><strong>并发模型</strong>：</p>
+
+<ul>
+<li>线程：适合CPU密集型（虽然受GIL限制）和阻塞IO操作</li>
+<li>协程：特别适合高并发IO密集型任务（如网络请求）</li>
+</ul></li>
+<li><p><strong>GIL影响</strong>：</p>
+
+<ul>
+<li>线程：同一时刻只有一个线程能执行Python字节码</li>
+<li>协程：完全避开GIL，通过事件循环实现并发</li>
+</ul></li>
+</ol>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>常见追问：什么时候用多进程替代？如何选择asyncio/threading/multiprocessing？</li>
+<li>性能对比：协程在IO密集型任务中可轻松支持数万并发，而线程通常只能数百</li>
+<li>实际案例：Web服务器（FastAPI）、爬虫等高并发场景首选协程</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 线程示例</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">threading</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">thread_task</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Thread </span><span class="si">{</span><span class="n">threading</span><span class="o">.</span><span class="n">current_thread</span><span class="p">()</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> running&quot;</span><span class="p">)</span>
+
+<span class="n">threads</span> <span class="o">=</span> <span class="p">[</span><span class="n">threading</span><span class="o">.</span><span class="n">Thread</span><span class="p">(</span><span class="n">target</span><span class="o">=</span><span class="n">thread_task</span><span class="p">)</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">)]</span>
+<span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">threads</span><span class="p">:</span>
+    <span class="n">t</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
+<span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">threads</span><span class="p">:</span>
+    <span class="n">t</span><span class="o">.</span><span class="n">join</span><span class="p">()</span>
+
+<span class="c1"># 协程示例</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">asyncio</span>
+
+<span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">coroutine_task</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Coroutine running&quot;</span><span class="p">)</span>
+    <span class="k">await</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+
+<span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
+    <span class="k">await</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">gather</span><span class="p">(</span><span class="o">*</span><span class="p">(</span><span class="n">coroutine_task</span><span class="p">()</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">)))</span>
+
+<span class="n">asyncio</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">main</span><span class="p">())</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>对比维度：调度/开销/并发模型/GIL</li>
+<li>必提关键词：GIL、事件循环、用户态/内核态</li>
+<li>典型场景：IO密集型用协程，CPU密集型考虑多进程</li>
+</ul>
+
+<h2>5. 口语化总结</h2>
+
+<p>"协程和线程最大区别在于调度方式：线程是操作系统强制切换，协程需要主动让出控制权。Python线程受GIL限制，多线程其实还是单线程执行，适合阻塞IO操作；而协程通过事件循环实现高并发，特别适合网络请求这类IO密集型任务。比如用asyncio能轻松处理上万个连接，用线程可能几百个就卡死了。"'
+}</p>
+
+<p>{
+'question': '7.你平时最主要的开发语言是什么呢？',
+'response': '## 1. 问题拆解与考察核心
+这个问题看似简单，但考察点包括：
+- 技术栈与岗位的匹配度
+- 对主流语言的认知深度
+- 技术选型的思考过程</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>根据2023年StackOverflow调查，我的主要开发语言选择会考虑：
+1. <strong>Python</strong>：AI/数据分析领域绝对主流
+2. <strong>Go</strong>：云原生/高并发服务首选
+3. <strong>JavaScript/TypeScript</strong>：前端/全栈必备</p>
+
+<h3>技术选型原则</h3>
+
+<ul>
+<li>领域适配：AI用Python，Web用JS/TS，系统级用Rust/Go</li>
+<li>团队协作：大厂主流语言通常有完善的基础设施</li>
+<li>性能需求：关键服务可能需要混合编程（如Python调用C++）</li>
+</ul>
+
+<h3>延伸讨论</h3>
+
+<ul>
+<li>语言生态：Python的PyTorch/TensorFlow，Go的K8s/docker</li>
+<li>趋势观察：Rust在增长，Java在企业级仍稳定</li>
+</ul>
+
+<h2>3. 实践建议</h2>
+
+<ul>
+<li>避免说"精通所有语言"</li>
+<li>展示技术决策能力："在XX场景选YY语言因为..."</li>
+<li>准备语言对比的深度见解</li>
+</ul>
+
+<h2>4. 应试技巧</h2>
+
+<ul>
+<li>结合应聘岗位调整回答侧重</li>
+<li>提及辅助语言（如SQL、Shell）</li>
+<li>可补充学习新语言的方法论</li>
+</ul>
+
+<h2>5. 口语化总结</h2>
+
+<p>"我主要使用Python和Go，Python负责算法开发和数据分析，比如用PyTorch训练模型；Go用来写高并发微服务，像我们之前的推荐系统实时服务就是用Go实现的。其实语言是工具，我会根据场景选择——比如需要快速验证用Python，追求性能就用Go或Rust。最近也在关注Mojo这种Python超集的发展。"'
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

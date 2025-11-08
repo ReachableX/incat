@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">十九、召回时召回的是TOP几，重排后留几个</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '召回时召回的是TOP几，重排后留几个',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察推荐系统或搜索系统中召回（Recall）和重排（Re-ranking）两个阶段的工程实践。面试官想评估：
+- 你对推荐/搜索系统整体流程的理解。
+- 召回阶段和重排阶段的设计考量及参数选择。
+- 你对工业界最新实践的了解程度。</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<ul>
+<li>召回（Recall）：从海量候选集中快速筛选出几百到几千个相关候选，通常使用高效但精度较低的方法（如协同过滤、向量检索）。</li>
+<li>重排（Re-ranking）：对召回结果进行精细排序，通常使用复杂但计算量大的模型（如深度学习模型）。</li>
+</ul>
+
+<h3>底层原理</h3>
+
+<ul>
+<li>召回TOP几：工业界常见做法是召回1000-10000个候选（如YouTube召回100-200个，淘宝召回1000个）。这个数字是精度和效率的权衡：
+<ul>
+<li>召回太少可能漏掉优质候选。</li>
+<li>召回太多会增加重排计算负担。</li>
+</ul></li>
+<li>重排后留几个：通常保留最终展示给用户的TOP 10-100个（如信息流推荐保留10-20个，电商搜索可能保留100个）。这个数字取决于：
+<ul>
+<li>用户界面展示限制（如手机屏只能展示10个）。</li>
+<li>业务需求（如电商希望提供更多选择）。</li>
+</ul></li>
+</ul>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>多路召回：实际系统中常采用多路召回（如协同过滤+热门+个性化），每路召回几百个，合并去重后进入重排。</li>
+<li>最新趋势：
+<ul>
+<li>粗排（粗粒度排序）阶段：介于召回和精排之间，进一步筛选候选（如从1万到1千）。</li>
+<li>实时召回：基于用户实时行为动态调整召回策略。</li>
+</ul></li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<p>python</p>
+
+<h1>伪代码示例：召回和重排流程</h1>
+
+<p>def recall(user, items_pool):
+    # 多路召回
+    cf_items = collaborative_filtering(user, top_k=500)  # 协同过滤召回500个
+    vector_items = vector_search(user, top_k=500)  # 向量检索召回500个
+    hot_items = get_hot_items(top_k=200)  # 热门召回200个</p>
+
+<pre><code># 合并去重
+recalled_items = list(set(cf_items + vector_items + hot_items))
+return recalled_items[:1000]  # 最终召回1000个
+</code></pre>
+
+<p>def rerank(user, recalled_items):
+    # 使用精细模型排序
+    scores = complex_model.predict(user, recalled_items)
+    sorted_items = sorted(zip(recalled_items, scores), key=lambda x: x[1], reverse=True)
+    return [item for item, score in sorted_items[:20]]  # 重排后保留TOP20</p>
+
+<h1>实际系统中，这些步骤可能由不同服务实现</h1>
+
+<h1>召回服务通常要求高QPS，重排服务可以接受更高延迟</h1>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>答题框架：先解释召回和重排的定义，再说明典型参数选择，最后结合业务场景分析。</li>
+<li>注意事项：
+<ul>
+<li>强调参数选择是业务权衡的结果。</li>
+<li>可以提及A/B测试确定最佳参数。</li>
+<li>准备解释为什么不能直接对全量候选做精细排序（计算量太大）。',
+'simple_answer': '"在工业界实践中，召回阶段通常会从海量候选集中筛选出1000个左右的候选（具体数字会根据业务调整，比如YouTube用几百个，电商可能用上千个）。然后重排阶段会对这些召回结果进行精细排序，最终保留TOP 10-100个展示给用户，这个数字主要取决于产品形态，比如信息流推荐一般展示10-20条，而电商搜索可能会展示更多结果。这种设计既保证了召回覆盖率，又控制了重排的计算成本。"'
+}</li>
+</ul></li>
+</ul>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">3.（针对FastAPI项目）开发了一个什么内容，可以简单讲讲吗？</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '（针对FastAPI项目）开发了一个什么内容，可以简单讲讲吗？',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察候选人：
+- 实际工程经验：是否真正用FastAPI完成过项目开发
+- 技术选型能力：为何选择FastAPI而非其他框架（如Flask/Django）
+- 架构设计思维：如何组织代码、处理依赖和部署
+- 业务理解：项目是否解决实际需求，有无技术亮点</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>FastAPI是一个现代、快速（高性能）的Python Web框架，用于构建API。它基于：
+- Starlette（异步支持）
+- Pydantic（数据验证）
+- OpenAPI标准（自动生成文档）</p>
+
+<h3>典型开发内容</h3>
+
+<ol>
+<li><p><strong>RESTful API开发</strong>：</p>
+
+<ul>
+<li>用户认证（OAuth2/JWT）</li>
+<li>CRUD接口（数据库操作）</li>
+<li>文件上传/下载</li>
+<li>WebSocket实时通信</li>
+</ul></li>
+<li><p><strong>特色功能实现</strong>：</p>
+
+<ul>
+<li>自动交互式API文档（Swagger UI/ReDoc）</li>
+<li>依赖注入系统</li>
+<li>后台任务（Celery/APScheduler集成）</li>
+<li>测试覆盖率（Pytest）</li>
+</ul></li>
+<li><p><strong>部署相关</strong>：</p>
+
+<ul>
+<li>Docker容器化</li>
+<li>UVicorn/Gunicorn生产部署</li>
+<li>Prometheus监控集成</li>
+</ul></li>
+</ol>
+
+<h3>技术亮点（示例）</h3>
+
+<ul>
+<li>异步支持：用<code>async/await</code>处理高并发请求</li>
+<li>数据验证：通过Pydantic模型自动校验请求/响应</li>
+<li>性能优化：ORJSON响应解析（比标准JSON快3倍）</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 示例：一个用户管理的FastAPI端点</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fastapi</span><span class="w"> </span><span class="kn">import</span> <span class="n">FastAPI</span><span class="p">,</span> <span class="n">Depends</span><span class="p">,</span> <span class="n">HTTPException</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pydantic</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseModel</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">List</span>
+
+<span class="n">app</span> <span class="o">=</span> <span class="n">FastAPI</span><span class="p">()</span>
+
+<span class="c1"># Pydantic数据模型</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">User</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+    <span class="nb">id</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">name</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">email</span><span class="p">:</span> <span class="nb">str</span>
+
+<span class="c1"># 模拟数据库</span>
+<span class="n">fake_db</span> <span class="o">=</span> <span class="p">[{</span><span class="s2">&quot;id&quot;</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;Alice&quot;</span><span class="p">,</span> <span class="s2">&quot;email&quot;</span><span class="p">:</span> <span class="s2">&quot;alice@example.com&quot;</span><span class="p">}]</span>
+
+<span class="nd">@app</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;/users/&quot;</span><span class="p">,</span> <span class="n">response_model</span><span class="o">=</span><span class="n">List</span><span class="p">[</span><span class="n">User</span><span class="p">])</span>
+<span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">read_users</span><span class="p">():</span>
+    <span class="k">return</span> <span class="n">fake_db</span>
+
+<span class="nd">@app</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="s2">&quot;/users/&quot;</span><span class="p">,</span> <span class="n">response_model</span><span class="o">=</span><span class="n">User</span><span class="p">)</span>
+<span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">create_user</span><span class="p">(</span><span class="n">user</span><span class="p">:</span> <span class="n">User</span><span class="p">):</span>
+    <span class="n">fake_db</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">user</span><span class="o">.</span><span class="n">dict</span><span class="p">())</span>
+    <span class="k">return</span> <span class="n">user</span>
+
+<span class="c1"># 带JWT认证的端点</span>
+<span class="nd">@app</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;/secure/&quot;</span><span class="p">)</span>
+<span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">secure_endpoint</span><span class="p">(</span><span class="n">token</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">Depends</span><span class="p">(</span><span class="n">oauth2_scheme</span><span class="p">)):</span>
+    <span class="k">return</span> <span class="p">{</span><span class="s2">&quot;message&quot;</span><span class="p">:</span> <span class="s2">&quot;Secure data&quot;</span><span class="p">}</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li><p>回答结构：</p>
+
+<ol>
+<li>项目背景（解决什么问题）</li>
+<li>技术选型理由（为什么用FastAPI）</li>
+<li>核心功能模块</li>
+<li>遇到的挑战和解决方案</li>
+<li>量化成果（如QPS提升、延迟降低）</li>
+</ol></li>
+<li><p>加分项：</p>
+
+<ul>
+<li>提到性能优化（异步/缓存）</li>
+<li>自动化部署（CI/CD）</li>
+<li>监控告警系统</li>
+<li>安全防护（SQL注入/XSS防范）',
+'simple_answer': '"我最近用FastAPI开发了一个电商平台的订单管理系统API。选择FastAPI是因为它的异步特性可以支持高并发订单请求，而且自动生成的Swagger文档让前端团队能快速对接。主要实现了JWT认证、订单状态实时推送（WebSocket）、以及基于Redis的库存缓存。通过Pydantic模型校验，接口错误率降低了70%，用UVicorn部署后能稳定处理1000+ QPS。"'
+}</li>
+</ul></li>
+</ul>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

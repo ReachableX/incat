@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">14.剪枝的具体代码的实现(说伪代码)"
+"1.项目中遇到了哪些问题</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '剪枝的具体代码的实现(说伪代码)',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察对模型压缩技术中剪枝（Pruning）的理解和实现能力。面试官想评估：
+- 你是否掌握剪枝的基本概念和常见方法（如权重剪枝、结构化剪枝）。
+- 你能否用伪代码描述剪枝的核心流程。
+- 你对实际工程中的挑战（如精度恢复、稀疏计算）是否有解决方案。</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>剪枝是一种模型压缩技术，通过移除神经网络中不重要的参数（如权重接近零的神经元或通道），减少模型大小和计算量，同时尽量保持模型性能。通俗来说，就像修剪树木的枝叶，去掉冗余部分让主干更高效。</p>
+
+<h3>底层原理</h3>
+
+<p>剪枝的核心步骤：
+1. <strong>重要性评估</strong>：通过某种标准（如权重绝对值、梯度贡献）判断参数的重要性。
+2. <strong>剪枝执行</strong>：移除不重要的参数（置零或删除结构）。
+3. <strong>微调恢复</strong>：对剪枝后的模型进行微调，恢复精度。</p>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li><strong>非结构化剪枝</strong>：逐个权重剪枝，灵活性高但需要稀疏计算支持。</li>
+<li><strong>结构化剪枝</strong>：按通道/层剪枝，硬件友好但灵活性较低。</li>
+<li><strong>常见追问</strong>：如何平衡剪枝率和精度？剪枝后如何部署（如TensorRT支持）？</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 伪代码：基于权重大小的非结构化剪枝</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">prune_model</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">pruning_rate</span><span class="o">=</span><span class="mf">0.5</span><span class="p">):</span>
+    <span class="c1"># 1. 收集所有权重</span>
+    <span class="n">all_weights</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">param</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">parameters</span><span class="p">():</span>
+        <span class="k">if</span> <span class="n">param</span><span class="o">.</span><span class="n">dim</span><span class="p">()</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>  <span class="c1"># 只剪枝卷积/全连接层</span>
+            <span class="n">all_weights</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">param</span><span class="o">.</span><span class="n">abs</span><span class="p">()</span><span class="o">.</span><span class="n">flatten</span><span class="p">())</span>
+    <span class="n">all_weights</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">cat</span><span class="p">(</span><span class="n">all_weights</span><span class="p">)</span>
+
+    <span class="c1"># 2. 计算剪枝阈值（保留前pruning_rate%的权重）</span>
+    <span class="n">threshold</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">quantile</span><span class="p">(</span><span class="n">all_weights</span><span class="p">,</span> <span class="n">pruning_rate</span><span class="p">)</span>
+
+    <span class="c1"># 3. 应用剪枝（小于阈值的权重置零）</span>
+    <span class="k">for</span> <span class="n">param</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">parameters</span><span class="p">():</span>
+        <span class="k">if</span> <span class="n">param</span><span class="o">.</span><span class="n">dim</span><span class="p">()</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="n">mask</span> <span class="o">=</span> <span class="n">param</span><span class="o">.</span><span class="n">abs</span><span class="p">()</span> <span class="o">&gt;</span> <span class="n">threshold</span>
+            <span class="n">param</span><span class="o">.</span><span class="n">data</span> <span class="o">*=</span> <span class="n">mask</span><span class="o">.</span><span class="n">float</span><span class="p">()</span>
+
+    <span class="k">return</span> <span class="n">model</span>
+
+<span class="c1"># 伪代码：结构化剪枝（通道剪枝）</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">channel_prune</span><span class="p">(</span><span class="n">conv_layer</span><span class="p">,</span> <span class="n">pruning_rate</span><span class="p">):</span>
+    <span class="c1"># 1. 计算通道重要性（如L1范数）</span>
+    <span class="n">channel_importance</span> <span class="o">=</span> <span class="n">conv_layer</span><span class="o">.</span><span class="n">weight</span><span class="o">.</span><span class="n">abs</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">dim</span><span class="o">=</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+
+    <span class="c1"># 2. 选择保留的通道索引</span>
+    <span class="n">keep_indices</span> <span class="o">=</span> <span class="n">channel_importance</span><span class="o">.</span><span class="n">topk</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">channel_importance</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">pruning_rate</span><span class="p">)))</span><span class="o">.</span><span class="n">indices</span>
+
+    <span class="c1"># 3. 创建新层并复制保留的权重</span>
+    <span class="n">new_conv</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Conv2d</span><span class="p">(</span><span class="n">in_channels</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">keep_indices</span><span class="p">),</span> <span class="o">...</span><span class="p">)</span>
+    <span class="n">new_conv</span><span class="o">.</span><span class="n">weight</span><span class="o">.</span><span class="n">data</span> <span class="o">=</span> <span class="n">conv_layer</span><span class="o">.</span><span class="n">weight</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="n">keep_indices</span><span class="p">]</span>
+    <span class="n">new_conv</span><span class="o">.</span><span class="n">bias</span><span class="o">.</span><span class="n">data</span> <span class="o">=</span> <span class="n">conv_layer</span><span class="o">.</span><span class="n">bias</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="n">keep_indices</span><span class="p">]</span>
+
+    <span class="k">return</span> <span class="n">new_conv</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>答题框架：先说明剪枝目的（What），再分步骤解释流程（How），最后讨论实际挑战（如精度-效率权衡）。</li>
+<li>注意事项：区分非结构化与结构化剪枝；强调剪枝后必须微调。</li>
+</ul>
+
+<h2>5. 项目中可能遇到的问题</h2>
+
+<ol>
+<li><p><strong>精度损失过大</strong>：剪枝率过高或重要性评估标准不合理。</p>
+
+<ul>
+<li>解决方案：渐进式剪枝（逐步增加剪枝率）+ 分层剪枝（不同层设置不同率）。</li>
+</ul></li>
+<li><p><strong>硬件加速受限</strong>：非结构化剪枝的稀疏模式不被硬件支持。</p>
+
+<ul>
+<li>解决方案：改用结构化剪枝或使用专用库（如TensorRT的稀疏推理）。</li>
+</ul></li>
+<li><p><strong>微调效率低</strong>：剪枝后模型收敛慢。</p>
+
+<ul>
+<li>解决方案：知识蒸馏（用原模型指导剪枝模型训练）。</li>
+</ul></li>
+<li><p><strong>动态剪枝的稳定性</strong>：训练中动态剪枝可能引发震荡。</p>
+
+<ul>
+<li>解决方案：采用彩票假设（Lottery Ticket Hypothesis）方法，早期固定剪枝掩码。',
+'simple_answer': '"剪枝的实现主要分三步：首先评估权重重要性（比如按绝对值大小排序），然后按设定的剪枝比例移除不重要的权重（比如置零或删除整个通道），最后微调模型恢复精度。实际项目中要注意剪枝率和硬件的匹配——非结构化剪枝灵活但需要稀疏计算支持，结构化剪枝更适合通用硬件。我们通常会从少量剪枝开始逐步增加，同时配合知识蒸馏来保持精度。"'
+}</li>
+</ul></li>
+</ol>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

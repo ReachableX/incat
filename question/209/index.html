@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">8、有没有给最后生成的模型添加联网搜索或者工具调用的能力</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '有没有给最后生成的模型添加联网搜索或者工具调用的能力',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察对当前AI模型（尤其是大语言模型）扩展能力的理解。面试官想评估：
+- 你是否了解大模型在实际应用中的局限性（如知识更新滞后、无法执行外部操作）。
+- 你能否解释增强模型能力的常见方法（如工具调用、联网搜索）。
+- 你对行业最新技术动态（如ChatGPT插件、Claude联网）的掌握程度。</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>现代大语言模型（如GPT-4、Claude）本质上是基于静态训练数据的生成模型，存在两个主要限制：
+1. <strong>知识时效性</strong>：训练数据截止后，模型无法获取新信息（如GPT-4的知识截止到2023年10月）。
+2. <strong>功能局限性</strong>：无法直接执行计算、查询数据库等外部操作。</p>
+
+<p>为解决这些问题，业界普遍采用两种增强方案：
+- <strong>联网搜索</strong>：通过API连接搜索引擎（如Bing），实时获取最新信息。
+- <strong>工具调用（Tool Use）</strong>：模型可调用外部工具（如计算器、代码解释器）完成特定任务。</p>
+
+<h3>底层原理</h3>
+
+<h4>联网搜索实现方式</h4>
+
+<ol>
+<li><strong>查询生成</strong>：模型根据用户问题生成搜索关键词（如"2024年奥运会举办地"）。</li>
+<li><strong>API调用</strong>：通过搜索引擎API（如Serper、Bing Search）获取实时结果。</li>
+<li><strong>结果整合</strong>：模型将搜索结果与自身知识结合生成最终回复。</li>
+</ol>
+
+<p><em>技术难点</em>：需处理网络延迟、结果可信度评估、信息冗余过滤等问题。</p>
+
+<h4>工具调用实现方式</h4>
+
+<ol>
+<li><strong>工具描述</strong>：预先定义可用工具及其功能（如<code>calculator(expression)</code>）。</li>
+<li><strong>意图识别</strong>：模型判断是否需要调用工具（如遇到数学计算时）。</li>
+<li><strong>执行与返回</strong>：系统执行工具后将结果返回给模型继续处理。</li>
+</ol>
+
+<p><em>典型案例</em>：ChatGPT的代码解释器可执行Python代码，Wolfram插件能进行符号计算。</p>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li><strong>行业现状</strong>（截至2024年7月）：
+<ul>
+<li>OpenAI：ChatGPT支持联网搜索（需开启"Browse with Bing"）和插件系统（如Expedia订酒店）。</li>
+<li>Anthropic：Claude 3系列默认集成联网搜索能力。</li>
+<li>开源方案：LangChain框架提供工具调用标准化接口。</li>
+</ul></li>
+<li><strong>安全风险</strong>：需防范恶意工具调用（如执行危险命令）和虚假搜索结果误导。</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 伪代码示例：基于LangChain实现工具调用</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">langchain.agents</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_tools</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">langchain.llms</span><span class="w"> </span><span class="kn">import</span> <span class="n">OpenAI</span>
+
+<span class="c1"># 加载预定义工具（如搜索引擎、计算器）</span>
+<span class="n">tools</span> <span class="o">=</span> <span class="n">load_tools</span><span class="p">([</span><span class="s2">&quot;serpapi&quot;</span><span class="p">,</span> <span class="s2">&quot;llm-math&quot;</span><span class="p">],</span> <span class="n">llm</span><span class="o">=</span><span class="n">OpenAI</span><span class="p">())</span>
+
+<span class="c1"># 用户提问</span>
+<span class="n">question</span> <span class="o">=</span> <span class="s2">&quot;特斯拉当前股价是多少？换算成人民币是多少？&quot;</span>
+
+<span class="c1"># 模型自动决策：</span>
+<span class="c1"># 1. 调用SerpAPI查询股价</span>
+<span class="c1"># 2. 调用计算器进行货币换算</span>
+<span class="c1"># 3. 整合结果生成回复</span>
+</code></pre>
+</div>
+
+<p><strong>工程考量</strong>：
+- 工具调用需设计严格的权限控制
+- 网络请求需设置超时和重试机制
+- 结果需进行可信度验证（如交叉检查）</p>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>回答框架：
+<ol>
+<li>先说明模型原生限制</li>
+<li>再分述两种增强方案</li>
+<li>举例知名产品的实现</li>
+<li>提及安全注意事项</li>
+</ol></li>
+<li>加分项：提及ReAct（Reasoning+Acting）框架、Toolformer论文等前沿技术</li>
+</ul>
+
+<h2>5. 口语化总结</h2>
+
+<p>"目前主流大模型确实可以通过扩展实现联网和工具调用。比如ChatGPT能连接Bing搜索实时信息，也能用插件执行订票、计算等操作。技术上是通过API桥接实现的——模型先判断是否需要外部能力，生成规范请求，然后整合返回结果。不过这类功能需要特别注意安全控制，比如限制工具权限和验证信息真实性。现在像Claude 3甚至已经默认集成了联网能力。"'
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

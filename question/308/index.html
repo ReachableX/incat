@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">25.那这个是怎么去评估它们是一致的呢？或者说就是它们答案是准不准确的？</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '25.那这个是怎么去评估它们是一致的呢？或者说就是它们答案是准不准确的？',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察对模型评估和一致性检验的理解。面试官想评估：
+- 你是否掌握评估模型输出一致性和准确性的方法。
+- 你能否区分不同评估指标的应用场景。
+- 你对实际工程中如何保证模型可靠性的实践经验。</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>评估模型输出的一致性和准确性是确保AI系统可靠性的关键步骤。一致性指模型在相似输入下产生稳定输出的能力，准确性则指输出与真实情况的匹配程度。</p>
+
+<h3>底层原理</h3>
+
+<p>评估一致性的方法：
+1. <strong>重复测试</strong>：对相同或高度相似的输入多次运行模型，观察输出是否稳定。例如，在问答系统中，对同一问题多次提问，检查答案是否一致。
+2. <strong>扰动测试</strong>：对输入进行微小改动（如同义词替换），观察输出变化是否合理。这可以测试模型的鲁棒性。
+3. <strong>跨模型比较</strong>：用不同模型处理相同输入，比较输出的一致性。例如，比较GPT-4和Claude对同一问题的回答。</p>
+
+<p>评估准确性的方法：
+1. <strong>人工评估</strong>：由领域专家判断输出的正确性，这是最可靠但成本高的方法。
+2. <strong>基准测试</strong>：使用标准数据集（如SQuAD问答数据集）计算精确率、召回率等指标。
+3. <strong>自动化指标</strong>：
+   - 对于生成任务：使用BLEU、ROUGE等文本相似度指标
+   - 对于分类任务：使用准确率、F1分数等
+   - 对于回归任务：使用MSE、MAE等</p>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li><strong>一致性-准确性权衡</strong>：有时高一致性可能意味着模型过于保守，而高准确性可能需要牺牲一致性。</li>
+<li><strong>评估中的偏见</strong>：要注意评估数据是否具有代表性，避免偏见影响结果。</li>
+<li><strong>持续评估</strong>：在生产环境中需要建立持续监控机制，跟踪模型性能变化。</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<p>python</p>
+
+<h1>示例：简单的评估脚本</h1>
+
+<p>from sklearn.metrics import accuracy_score, f1_score
+import numpy as np</p>
+
+<h1>模拟真实标签和预测结果</h1>
+
+<p>true_labels = [1, 0, 1, 1, 0]
+predictions = [1, 0, 1, 0, 0]</p>
+
+<h1>计算准确率</h1>
+
+<p>accuracy = accuracy_score(true_labels, predictions)
+print(f"Accuracy: {accuracy:.2f}")</p>
+
+<h1>计算F1分数</h1>
+
+<p>f1 = f1_score(true_labels, predictions)
+print(f"F1 Score: {f1:.2f}")</p>
+
+<h1>一致性测试示例</h1>
+
+<p>def test_consistency(model, input_text, n_times=5):
+    """测试模型输出的稳定性"""
+    outputs = [model(input_text) for _ in range(n_times)]
+    consistent = all(o == outputs[0] for o in outputs)
+    return consistent, outputs</p>
+
+<h1>实际应用中可使用Hugging Face的evaluate库</h1>
+
+<h1>from evaluate import load</h1>
+
+<h1>bleu = load("bleu")</h1>
+
+<p>工程场景：在部署问答系统时，通常会建立自动化测试流水线，包含单元测试（单样本验证）、回归测试（历史案例验证）和A/B测试（新旧模型对比）。</p>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>答题框架：先区分一致性和准确性的概念，再分别介绍评估方法，最后讨论实际应用中的挑战。</li>
+<li>注意事项：强调评估方法的适用场景，避免绝对化；准备具体案例说明如何选择评估指标。</li>
+<li>加分点：提及评估中的常见陷阱（如数据泄露、评估偏差）及解决方案。',
+'simple_answer': '"评估模型输出主要看一致性和准确性两方面。一致性可以通过重复测试或微小改动输入来验证，比如多次问同一个问题看答案是否稳定。准确性则需要对比标准答案，可以用人工评估或自动化指标如BLEU、F1分数等。实际项目中，我们会建立测试流水线，结合多种方法综合评估。需要注意的是，高一致性不一定代表高准确性，两者需要平衡。"'
+}</li>
+</ul>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

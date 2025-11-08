@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">
+19-数据结构场景设计：我问你一个数据结构或者算法方面的小问题，假设说你玩个游戏，里面的玩家需要实现签到的功能，现在我需要你设计一个接口，这个接口是这个结果不考虑签到的数据采集，它只是说前端去调用，后端达到这个用户，他当前这个月签到了多少次，哪些天签到了，游戏可能打开的时候会显示你说一号二号签到哪一天没签到，像这种游戏或者很多App都会有这种功能，你可以直接看到你这个月哪些天有签到，哪些天没签到，这是一个产品功能，但是我的算法，我的要求你的接口的设计比较变态，给我的数据是越小越好，你怎么设计返回的数据数据，使占用的带宽或者说占用的存储是越小越好"</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '设计一个游戏签到功能的接口，要求返回数据尽可能小，以节省带宽和存储',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察数据结构优化和接口设计能力。面试官想评估：
+- 你是否能根据实际场景选择最紧凑的数据表示方式
+- 对位运算和压缩算法的理解
+- 在工程实践中平衡性能和资源消耗的能力</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>签到功能需要返回两种核心信息：
+1. 当月已签到的总天数（数字）
+2. 具体哪些日期签到了（需要标记每一天的状态）</p>
+
+<h3>底层原理</h3>
+
+<p>最优解决方案是使用位图（Bitmap）：
+- 一个月最多31天，可以用32位整数（4字节）表示
+- 每一位代表一天，1表示签到，0表示未签到
+- 例如：0b1011表示第1、2、4天签到（从右往左数）</p>
+
+<h3>延伸知识点</h3>
+
+<ol>
+<li><p>进阶优化：</p>
+
+<ul>
+<li>使用变长编码（如Varint）压缩数字</li>
+<li>如果跨月查询，可以用时间戳+位图</li>
+<li>极端情况下可以用游程编码（RLE）</li>
+</ul></li>
+<li><p>常见追问：</p>
+
+<ul>
+<li>如何处理闰月？</li>
+<li>如果历史记录需要保存多年怎么办？</li>
+<li>位图方案的读写性能如何？</li>
+</ul></li>
+</ol>
+
+<h2>3. 实践应用</h2>
+
+<p>python</p>
+
+<h1>接口设计示例</h1>
+
+<p>def get_checkin_status(user_id, year, month):
+    """
+    返回示例：{
+        "year": 2023,
+        "month": 7,
+        "total_days": 3,  # 当月签到总天数
+        "bitmap": 13      # 0b1101 表示1,3,4日签到
+    }
+    """
+    # 实际业务中从数据库获取用户签到记录
+    # 这里用伪代码表示位图生成过程
+    signed_days = [1, 3, 4]  # 示例数据
+    bitmap = 0
+    for day in signed_days:
+        bitmap |= 1 &lt;&lt; (day - 1)</p>
+
+<pre><code>return {
+    "year": year,
+    "month": month,
+    "total_days": len(signed_days),
+    "bitmap": bitmap
+}
+</code></pre>
+
+<h1>前端解码示例</h1>
+
+<p>def decode_bitmap(year, month, bitmap):
+    signed_dates = []
+    for day in range(1, 32):
+        if bitmap &amp; (1 &lt;&lt; (day - 1)):
+            signed_dates.append(f"{year}-{month}-{day}")
+    return signed_dates</p>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>答题框架：先明确需求（What），再解释为什么选择位图（Why），最后说明实现方式（How）</li>
+<li>注意事项：强调这种方案在空间复杂度上的优势（O(1)的存储空间）</li>
+<li>扩展思考：可以提到Redis等实际系统也使用类似方案存储签到数据</li>
+</ul>
+
+<h2>5. 口语化总结</h2>
+
+<p>"面试官您好，针对签到数据返回最小化的需求，我会采用位图方案。具体是用一个32位整数表示当月签到情况，每个bit位代表一天是否签到。比如数字13（二进制1101）表示1号、3号、4号签到了。这样整个接口返回数据只需要几十字节，前端收到后可以轻松解析出具体签到日期。这种方案在Redis等系统中也有广泛应用，是空间效率最高的方案之一。"'
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

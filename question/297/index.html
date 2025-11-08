@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">
+9.这个知识库的构建是怎么构建的？然后你们做了哪些工作是有效地提高了它的置信（度）？这块可以着重讲一下。</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '这个知识库的构建是怎么构建的？然后你们做了哪些工作是有效地提高了它的置信（度）？这块可以着重讲一下。',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察候选人对知识库构建全流程的理解，以及如何通过技术手段保证知识库质量。面试官想评估：
+- 知识库构建的完整流程（数据收集、清洗、存储、检索等）
+- 提升置信度的具体技术方案（数据验证、评估指标、迭代优化等）
+- 对实际业务场景中知识库应用的思考</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>知识库（Knowledge Base）是结构化的信息集合，通常包含实体、属性和关系。构建过程可分为：
+1. 数据采集：从结构化/非结构化数据源（数据库、文档、网页等）获取原始信息
+2. 知识提取：通过NLP技术识别实体、关系和属性
+3. 知识存储：使用图数据库（Neo4j）或向量数据库（Milvus）存储结构化知识
+4. 知识应用：支持问答、推荐等下游任务</p>
+
+<h3>底层原理</h3>
+
+<h4>置信度提升关键技术</h4>
+
+<ol>
+<li><p><strong>多源数据验证</strong>：</p>
+
+<ul>
+<li>交叉验证：对比不同来源的同一事实（如维基百科 vs 专业文献）</li>
+<li>时间敏感性检查：排除过时信息（通过时间戳过滤）</li>
+<li>来源权威性加权：权威来源（如学术论文）赋予更高权重</li>
+</ul></li>
+<li><p><strong>知识抽取优化</strong>：</p>
+
+<ul>
+<li>联合抽取模型：使用CasRel等模型同步抽取实体和关系，避免流水线误差累积</li>
+<li>少样本学习：针对低频知识采用Prompt-tuning增强识别</li>
+<li>冲突检测：基于逻辑规则（如"人物出生日期唯一性"）自动发现矛盾数据</li>
+</ul></li>
+<li><p><strong>动态评估体系</strong>：</p>
+
+<ul>
+<li>构建测试集：人工标注黄金标准（Golden Standard）数据</li>
+<li>在线反馈机制：记录用户对返回结果的修正行为</li>
+<li>置信度模型：训练二分类器预测每条知识的可靠性（特征包括来源质量、冲突次数等）</li>
+</ul></li>
+</ol>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>知识图谱vs向量知识库：图结构适合显式关系，向量适合隐式语义</li>
+<li>冷启动问题解决方案：基于已有知识库迁移学习（如DBpedia->垂直领域）</li>
+<li>常见追问：如何处理知识更新？如何评估知识库质量？</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 示例：基于规则和模型的知识验证流程</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">knowledge_validation</span><span class="p">(</span><span class="n">knowledge_triple</span><span class="p">,</span> <span class="n">kb</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    :param knowledge_triple: (head, relation, tail)</span>
+<span class="sd">    :param kb: 已有知识库</span>
+<span class="sd">    :return: 置信度分数[0,1]</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="c1"># 规则验证（示例）</span>
+    <span class="k">if</span> <span class="n">relation</span> <span class="o">==</span> <span class="s2">&quot;出生日期&quot;</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">valid_date</span><span class="p">(</span><span class="n">tail</span><span class="p">):</span>
+        <span class="k">return</span> <span class="mf">0.0</span>
+
+    <span class="c1"># 来源验证</span>
+    <span class="n">source_credibility</span> <span class="o">=</span> <span class="n">get_source_weight</span><span class="p">(</span><span class="n">knowledge_triple</span><span class="o">.</span><span class="n">source</span><span class="p">)</span>
+
+    <span class="c1"># 知识冲突检测</span>
+    <span class="n">conflict_score</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">-</span> <span class="nb">len</span><span class="p">(</span><span class="n">kb</span><span class="o">.</span><span class="n">query_same_head_relation</span><span class="p">(</span><span class="n">knowledge_triple</span><span class="p">))</span><span class="o">/</span><span class="mi">10</span>
+
+    <span class="c1"># 模型预测（需预先训练）</span>
+    <span class="n">ml_score</span> <span class="o">=</span> <span class="n">confidence_model</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">featurize</span><span class="p">(</span><span class="n">knowledge_triple</span><span class="p">))</span>
+
+    <span class="k">return</span> <span class="mf">0.3</span><span class="o">*</span><span class="n">source_credibility</span> <span class="o">+</span> <span class="mf">0.2</span><span class="o">*</span><span class="n">conflict_score</span> <span class="o">+</span> <span class="mf">0.5</span><span class="o">*</span><span class="n">ml_score</span>
+</code></pre>
+</div>
+
+<p>工程场景：
+- 医疗知识库会要求双医生标注关键药品相互作用
+- 电商知识库通过用户行为反馈修正商品属性（如"手机是否防水"）</p>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>答题框架：构建流程（数据->提取->存储）->置信度保障（验证->评估->迭代）</li>
+<li>突出技术深度：至少说明2种提升置信度的具体技术方案</li>
+<li>结合业务：说明不同场景下的置信度标准差异（如医疗vs娱乐）</li>
+</ul>
+
+<h2>5. 口语化总结</h2>
+
+<p>"我们构建知识库会经历数据采集、知识提取和存储三个主要阶段。为了提高置信度，首先会通过多源交叉验证确保数据准确性，比如对比权威来源；其次在知识抽取环节使用联合模型减少误差传递；最后建立动态评估体系，包括人工测试集和在线反馈。例如在医疗场景，我们会要求关键知识必须被多个文献支持，并通过医生抽查持续优化。"'
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

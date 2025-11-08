@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">20.那这个 Redis 缓存主要是怎么去匹配呢？
+
+21.用什么算法呢（计算相似度）？</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '20. Redis缓存主要是怎么去匹配呢？21. 用什么算法呢（计算相似度）？',
+'response': '## 1. 问题拆解与考察核心
+这两道题主要考察对Redis缓存匹配机制和相似度计算算法的理解。面试官想评估：
+- 你是否了解Redis缓存的键匹配策略（如精确匹配、模式匹配）。
+- 你能否解释Redis在缓存场景中如何高效检索数据。
+- 你对相似度计算算法的选择和应用场景是否熟悉。</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>Redis缓存的匹配主要通过键（Key）来实现。键是唯一的标识符，用于快速查找存储在Redis中的值（Value）。匹配方式主要有两种：
+1. <strong>精确匹配</strong>：直接通过完整的键名查找，如<code>GET user:1001</code>。
+2. <strong>模式匹配</strong>：使用通配符（如<code>*</code>、<code>?</code>、<code>[]</code>）匹配多个键，如<code>KEYS user:*</code>查找所有以<code>user:</code>开头的键。</p>
+
+<h3>底层原理</h3>
+
+<ul>
+<li><strong>精确匹配</strong>：Redis使用哈希表（Hash Table）存储键值对，通过哈希函数将键映射到特定位置，实现O(1)时间复杂度的查找。</li>
+<li><strong>模式匹配</strong>：Redis的<code>KEYS</code>命令会遍历所有键，匹配符合模式的键。但由于遍历操作是O(N)复杂度，在生产环境中应避免使用，推荐使用<code>SCAN</code>命令（增量式迭代，避免阻塞）。</li>
+<li><strong>相似度计算</strong>：在缓存匹配中，如果需要计算键的相似度（如推荐系统、模糊查询），常用算法包括：
+<ul>
+<li><strong>Levenshtein距离</strong>：计算两个字符串之间的编辑距离（插入、删除、替换操作的最小次数）。</li>
+<li><strong>Jaccard相似度</strong>：适用于集合，计算交集与并集的比值。</li>
+<li><strong>余弦相似度</strong>：将字符串转换为向量（如TF-IDF），计算向量夹角的余弦值。</li>
+<li><strong>SimHash</strong>：谷歌提出的局部敏感哈希算法，适合海量数据去重。</li>
+</ul></li>
+</ul>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li><strong>Redis模块</strong>：Redis支持通过模块扩展功能，如RediSearch（全文搜索）、RedisGraph（图数据库），这些模块内置了更复杂的匹配和相似度计算算法。</li>
+<li><strong>实际应用</strong>：在电商场景中，用户搜索“苹果手机”时，可以用相似度算法匹配“iPhone”、“苹果智能手机”等近似键，提升缓存命中率。</li>
+<li><strong>常见追问</strong>：如何优化<code>KEYS</code>命令的性能？答：用<code>SCAN</code>替代，或维护一个索引集合。</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 示例：使用Python计算字符串相似度（Levenshtein距离）</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">Levenshtein</span>
+
+<span class="c1"># 计算两个字符串的编辑距离</span>
+<span class="n">distance</span> <span class="o">=</span> <span class="n">Levenshtein</span><span class="o">.</span><span class="n">distance</span><span class="p">(</span><span class="s2">&quot;apple&quot;</span><span class="p">,</span> <span class="s2">&quot;appel&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;编辑距离: </span><span class="si">{</span><span class="n">distance</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>  <span class="c1"># 输出: 编辑距离: 1</span>
+
+<span class="c1"># 计算Jaccard相似度</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">jaccard_similarity</span><span class="p">(</span><span class="n">set1</span><span class="p">,</span> <span class="n">set2</span><span class="p">):</span>
+    <span class="n">intersection</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">set1</span> <span class="o">&amp;</span> <span class="n">set2</span><span class="p">)</span>
+    <span class="n">union</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">set1</span> <span class="o">|</span> <span class="n">set2</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">intersection</span> <span class="o">/</span> <span class="n">union</span>
+
+<span class="n">set1</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;apple&quot;</span><span class="p">,</span> <span class="s2">&quot;banana&quot;</span><span class="p">,</span> <span class="s2">&quot;orange&quot;</span><span class="p">}</span>
+<span class="n">set2</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;apple&quot;</span><span class="p">,</span> <span class="s2">&quot;pear&quot;</span><span class="p">,</span> <span class="s2">&quot;orange&quot;</span><span class="p">}</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Jaccard相似度: </span><span class="si">{</span><span class="n">jaccard_similarity</span><span class="p">(</span><span class="n">set1</span><span class="p">,</span><span class="w"> </span><span class="n">set2</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>  <span class="c1"># 输出: Jaccard相似度: 0.5</span>
+
+<span class="c1"># Redis模式匹配示例（使用redis-py库）</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">redis</span>
+<span class="n">r</span> <span class="o">=</span> <span class="n">redis</span><span class="o">.</span><span class="n">Redis</span><span class="p">()</span>
+<span class="c1"># 精确匹配</span>
+<span class="n">r</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="s2">&quot;user:1001&quot;</span><span class="p">,</span> <span class="s2">&quot;Alice&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;user:1001&quot;</span><span class="p">))</span>  <span class="c1"># 输出: b&#39;Alice&#39;</span>
+<span class="c1"># 模式匹配（生产环境用SCAN替代KEYS）</span>
+<span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">r</span><span class="o">.</span><span class="n">scan_iter</span><span class="p">(</span><span class="s2">&quot;user:*&quot;</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">key</span><span class="p">)</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li><strong>答题框架</strong>：先说明Redis的两种匹配方式（精确/模式），再解释底层数据结构和性能差异，最后补充相似度算法。</li>
+<li><strong>注意事项</strong>：强调<code>KEYS</code>命令的风险，推荐<code>SCAN</code>；相似度算法需结合场景选择（如文本用Levenshtein，集合用Jaccard）。</li>
+<li><strong>扩展准备</strong>：了解Redis模块（如RediSearch）和实际应用案例（如电商搜索、推荐系统）。',
+'simple_answer': '"Redis缓存主要通过键来匹配，分为精确匹配和模式匹配。精确匹配直接用完整键名查哈希表，速度极快；模式匹配用通配符，但要注意避免阻塞式的<code>KEYS</code>命令，改用<code>SCAN</code>。如果需要计算键的相似度（比如模糊搜索），可以用Levenshtein距离或Jaccard相似度这些算法。实际项目中，我们还会用Redis模块比如RediSearch来扩展功能。"'
+}</li>
+</ul>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

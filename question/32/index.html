@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">（6）lora微调，一般学习率和batch size一般设置为多少？</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': 'lora微调，一般学习率和batch size一般设置为多少？',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察对LoRA（Low-Rank Adaptation）微调技术的实践经验，面试官想评估：
+- 你是否了解LoRA微调的核心参数设置及其影响
+- 你是否有实际调参经验，能否根据任务需求合理配置参数
+- 你是否关注最新技术动态（如LoRA相关论文和社区实践）</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>LoRA是一种高效微调大模型的技术，通过低秩矩阵分解来减少可训练参数。相比全参数微调，LoRA只需训练少量参数（通常&lt;1%），大幅降低显存需求。</p>
+
+<h3>底层原理</h3>
+
+<ul>
+<li><strong>学习率（LR）</strong>：由于LoRA仅训练少量新增参数，通常需要比全参数微调更大的学习率（因为原始参数冻结，梯度仅来自新增的低秩矩阵）</li>
+<li><strong>Batch Size</strong>：受限于显存，LoRA的batch size通常较小，但具体取决于模型规模和硬件条件</li>
+</ul>
+
+<h3>延伸知识点（2023年最新实践）</h3>
+
+<p>根据LoRA原始论文和社区实践（如Hugging Face PEFT库）：
+1. <strong>学习率范围</strong>：
+   - 基础模型参数量≤10B：1e-4到3e-4
+   - 10B-100B模型：5e-5到1e-4
+   - &gt;100B模型：1e-5到5e-5
+   - 特殊案例：QLoRA（量化+LoRA）可能需要更高学习率（如1e-3）</p>
+
+<ol start="2">
+<li><p><strong>Batch Size建议</strong>：</p>
+
+<ul>
+<li>7B模型（单卡A100-40G）：8-32</li>
+<li>13B模型：4-16</li>
+<li>更大模型：需使用梯度累积（实际batch size=单卡batch×累积步数）</li>
+</ul></li>
+<li><p><strong>其他关键参数</strong>：</p>
+
+<ul>
+<li>Rank（r）：通常8-64，文本任务常用32</li>
+<li>Alpha（缩放系数）：常用r的1-2倍</li>
+<li>Dropout：0-0.1（LoRA对dropout较敏感）</li>
+</ul></li>
+</ol>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 使用Hugging Face PEFT库配置LoRA的典型参数</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">peft</span><span class="w"> </span><span class="kn">import</span> <span class="n">LoraConfig</span>
+
+<span class="n">lora_config</span> <span class="o">=</span> <span class="n">LoraConfig</span><span class="p">(</span>
+    <span class="n">r</span><span class="o">=</span><span class="mi">32</span><span class="p">,</span>                  <span class="c1"># Rank</span>
+    <span class="n">lora_alpha</span><span class="o">=</span><span class="mi">64</span><span class="p">,</span>         <span class="c1"># Scaling factor</span>
+    <span class="n">target_modules</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;q_proj&quot;</span><span class="p">,</span> <span class="s2">&quot;v_proj&quot;</span><span class="p">],</span>  <span class="c1"># 通常只适配注意力层的Q/V</span>
+    <span class="n">lora_dropout</span><span class="o">=</span><span class="mf">0.05</span><span class="p">,</span>     <span class="c1"># Dropout</span>
+    <span class="n">bias</span><span class="o">=</span><span class="s2">&quot;none&quot;</span><span class="p">,</span>           <span class="c1"># 不训练bias</span>
+    <span class="n">task_type</span><span class="o">=</span><span class="s2">&quot;CAUSAL_LM&quot;</span>  <span class="c1"># 任务类型</span>
+<span class="p">)</span>
+
+<span class="c1"># 训练配置示例（以LLaMA-7B为例）</span>
+<span class="n">training_args</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">&quot;learning_rate&quot;</span><span class="p">:</span> <span class="mf">3e-4</span><span class="p">,</span>
+    <span class="s2">&quot;per_device_train_batch_size&quot;</span><span class="p">:</span> <span class="mi">8</span><span class="p">,</span>
+    <span class="s2">&quot;gradient_accumulation_steps&quot;</span><span class="p">:</span> <span class="mi">4</span><span class="p">,</span>  <span class="c1"># 有效batch=32</span>
+    <span class="s2">&quot;max_steps&quot;</span><span class="p">:</span> <span class="mi">1000</span><span class="p">,</span>
+    <span class="s2">&quot;optim&quot;</span><span class="p">:</span> <span class="s2">&quot;adamw_torch&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;lr_scheduler_type&quot;</span><span class="p">:</span> <span class="s2">&quot;cosine&quot;</span>
+<span class="p">}</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>强调参数设置的<strong>动态调整</strong>：根据模型规模、任务复杂度、硬件条件灵活调整</li>
+<li>提及<strong>实验方法</strong>：建议从小学习率开始尝试，配合wandb等工具监控loss</li>
+<li>对比全参数微调：说明LoRA允许更大学习率的原因（参数冻结）</li>
+<li>最新技术：可提及QLoRA、DoRA等变体的参数差异</li>
+</ul>
+
+<h2>5. 口语化总结</h2>
+
+<p>"在LoRA微调中，学习率通常比全参数微调大些，比如7B模型常用3e-4左右，百亿级模型可能用1e-5。Batch size取决于显存，单卡A100跑7B模型一般设8-32，更大模型需要梯度累积。实际调参时，我会先用小batch测试稳定性，配合学习率扫描找到最佳值。最近QLoRA等新技术还会影响这些设置，需要根据具体场景调整。"'
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

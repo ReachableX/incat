@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">18.你知道什么是线性回归吗？
+19.讲一下线性回归中的拟合参数是什么？</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '18.你知道什么是线性回归吗？19.讲一下线性回归中的拟合参数是什么？',
+'response': '## 1. 问题拆解与考察核心
+这两道题考察机器学习基础能力，面试官想评估：
+- 对线性回归这一基础监督学习算法的理解（问题18）
+- 能否解释模型参数的含义及优化方法（问题19）
+- 是否了解线性回归的数学假设和实际应用场景</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念（问题18）</h3>
+
+<p>线性回归是一种用于预测连续值的监督学习算法，通过拟合输入特征（X）与目标变量（y）之间的线性关系进行预测。通俗来说，就是找一条最佳直线（或超平面）来描述数据趋势。例如：
+- 预测房价（y）基于房屋面积（X₁）、卧室数量（X₂）等特征
+- 预测销售额（y）基于广告投入（X₁）、促销力度（X₂）</p>
+
+<h3>底层原理（问题19）</h3>
+
+<p>拟合参数指模型需要学习的权重（coefficients）和偏置（bias）：
+1. <strong>数学形式</strong>：ŷ = w₁X₁ + w₂X₂ + ... + wₙXₙ + b
+   - w₁...wₙ：特征权重，表示每个特征对预测的贡献度
+   - b：偏置项，表示所有特征为0时的基准值
+2. <strong>优化目标</strong>：最小化预测值ŷ与真实值y的差距（损失函数），常用均方误差（MSE）：
+   MSE = (1/n)Σ(y - ŷ)²
+3. <strong>求解方法</strong>：
+   - <strong>解析解（正规方程）</strong>：直接计算w = (XᵀX)⁻¹Xᵀy（当XᵀX可逆时）
+   - <strong>数值解（梯度下降）</strong>：迭代调整参数，沿梯度反方向更新：
+     w := w - α(∂MSE/∂w)（α为学习率）</p>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li><strong>假设条件</strong>：线性性、特征独立性、误差项正态分布等</li>
+<li><strong>正则化</strong>：L1（Lasso）和L2（Ridge）正则化防止过拟合</li>
+<li><strong>常见追问</strong>：
+<ul>
+<li>如何评估线性回归效果？（R²、调整R²、残差分析）</li>
+<li>特征共线性如何处理？（方差膨胀因子VIF、PCA降维）</li>
+<li>线性回归与逻辑回归的区别？（连续vs分类问题）</li>
+</ul></li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 示例：用scikit-learn实现线性回归</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.linear_model</span><span class="w"> </span><span class="kn">import</span> <span class="n">LinearRegression</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="c1"># 生成示例数据（面积-&gt;房价）</span>
+<span class="n">X</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">50</span><span class="p">],</span> <span class="p">[</span><span class="mi">80</span><span class="p">],</span> <span class="p">[</span><span class="mi">120</span><span class="p">]])</span>  <span class="c1"># 特征矩阵</span>
+<span class="n">y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">150</span><span class="p">,</span> <span class="mi">220</span><span class="p">,</span> <span class="mi">320</span><span class="p">])</span>      <span class="c1"># 目标值</span>
+
+<span class="c1"># 训练模型</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">LinearRegression</span><span class="p">()</span>
+<span class="n">model</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+
+<span class="c1"># 查看拟合参数</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;权重w: </span><span class="si">{</span><span class="n">model</span><span class="o">.</span><span class="n">coef_</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>  <span class="c1"># 输出例如 2.50</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;偏置b: </span><span class="si">{</span><span class="n">model</span><span class="o">.</span><span class="n">intercept_</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span> <span class="c1"># 输出例如 25.00</span>
+
+<span class="c1"># 预测新数据</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">predict</span><span class="p">([[</span><span class="mi">100</span><span class="p">]]))</span>  <span class="c1"># 输出例如 [275.00]</span>
+</code></pre>
+</div>
+
+<p>工程场景：
+- 金融领域：信用评分、风险预测
+- 电商：用户生命周期价值预测
+- 工业：设备故障间隔时间预测</p>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>答题框架：
+<ol>
+<li>定义算法目标（建立线性关系）</li>
+<li>说明参数含义（权重和偏置）</li>
+<li>解释优化方法（最小化MSE）</li>
+<li>补充实际限制（如对非线性数据效果差）</li>
+</ol></li>
+<li>注意事项：
+<ul>
+<li>区分参数（模型学习）和超参数（人工设定）</li>
+<li>准备简单数学推导（如梯度计算）</li>
+</ul></li>
+</ul>
+
+<h2>5. 口语化总结</h2>
+
+<p>"线性回归是通过找最佳拟合直线来预测连续值的方法，比如用面积预测房价。它的核心参数是每个特征的权重（比如面积每增加1平米，房价涨多少）和偏置（基础价格）。这些参数通过最小化预测误差来学习，可以用数学公式直接算，也能用梯度下降逐步优化。实际使用时要注意数据是否满足线性假设，必要时需做特征工程。"',
+'simple_answer': '"线性回归就是用一条直线拟合数据关系的算法，比如根据面积预测房价。它的参数包括每个特征的权重（表示重要性）和偏置项（基准值），通过最小化预测误差来学习。比如房价模型可能学到‘面积权重是2.5万/平米，偏置是25万’，意味着房价=2.5×面积+25。优化方法可以直接解方程，也可以用梯度下降迭代更新参数。"'
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

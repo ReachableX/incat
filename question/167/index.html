@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">怎么解决幻觉问题
+讲解一下langchain
+你是怎么对数据分类的
+往期工作中的优势和劣势
+"</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '怎么解决幻觉问题',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察对大模型生成内容可靠性的理解。面试官想评估：
+- 你是否了解大模型产生幻觉（Hallucination）的原因和类型
+- 你掌握哪些缓解幻觉的技术方案
+- 你对实际工程落地的思考深度</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>幻觉指大模型生成与事实不符或缺乏依据的内容，常见类型包括：
+- 事实性错误（如虚构历史事件）
+- 逻辑矛盾（如同时肯定和否定某个观点）
+- 过度泛化（将特定情况说成普遍规律）</p>
+
+<h3>底层原理</h3>
+
+<p>产生原因：
+1. 训练数据噪声：模型学习到错误知识
+2. 概率生成机制：基于统计概率而非事实判断
+3. 提示工程缺陷：模糊或错误的引导提示</p>
+
+<p>解决方案：
+1. 知识增强：
+   - RAG（检索增强生成）：实时检索外部知识库
+   - 知识图谱：结构化事实约束生成
+2. 模型层面：
+   - 微调对齐：通过RLHF优化输出可靠性
+   - 置信度校准：让模型学会说"不知道"
+3. 系统设计：
+   - 多步验证：生成→验证→修正流程
+   - 混合系统：结合规则引擎过滤明显错误</p>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>评估指标：FactScore、HaluEval等专门评估幻觉的基准</li>
+<li>最新进展：Google的SHELF框架、Meta的Search-Augmented等方案</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<p>python</p>
+
+<h1>RAG示例伪代码</h1>
+
+<p>from langchain.retrievers import BM25Retriever
+from langchain.llms import OpenAI</p>
+
+<p>retriever = BM25Retriever.load("knowledge_base")  # 加载知识库
+llm = OpenAI()</p>
+
+<p>def safe_generate(query):
+    docs = retriever.get_relevant_documents(query)  # 检索相关文档
+    context = "\n".join([d.text for d in docs[:3]])
+    prompt = f"""基于以下证据回答：
+    {context}
+    问题：{query}
+    如果信息不足请回答'不确定'"""
+    return llm(prompt)</p>
+
+<p>工程建议：
+1. 关键领域（如医疗）建议采用双校验机制
+2. 用户界面明确区分事实陈述和推测内容</p>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>回答框架：定义→原因→解决方案→案例</li>
+<li>强调工程思维：没有完美方案，要权衡准确率和成本</li>
+</ul>
+
+<p>'simple_answer': '"解决幻觉问题需要多管齐下：首先用RAG实时检索确保事实基础，其次通过RLHF微调让模型更谨慎，最后在系统层面设计验证流程。比如在医疗问答场景，我们会先检索最新论文，再让模型基于检索结果生成，并对关键数据做二次校验。"'
+}</p>
+
+<p>{
+'question': '讲解一下langchain',
+'response': '## 1. 问题拆解与考察核心
+考察对当前主流AI开发框架的理解：
+- 是否掌握LangChain的核心价值和应用场景
+- 能否说明关键组件的设计思想
+- 是否有实际项目经验</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>LangChain是用于构建大语言模型(LLM)应用的框架，主要解决：
+1. 上下文管理（超过模型token限制时）
+2. 工具集成（搜索/计算器等）
+3. 复杂工作流编排</p>
+
+<h3>核心组件</h3>
+
+<ol>
+<li>Chains：将多个步骤串联（如检索→生成→校验）</li>
+<li>Agents：让LLM自主选择工具使用</li>
+<li>Memory：维护对话历史状态</li>
+<li>Retrievers：对接外部知识源</li>
+</ol>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>与LlamaIndex的区别：后者专注检索增强</li>
+<li>最新特性：LangGraph支持更复杂的工作流</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<p>python
+from langchain.chains import LLMChain
+from langchain.prompts import PromptTemplate</p>
+
+<p>prompt = PromptTemplate(
+    input_variables=["product"],
+    template="给{product}写个30字的广告文案"
+)
+chain = LLMChain(llm=OpenAI(), prompt=prompt)
+print(chain.run("智能手表"))</p>
+
+<p>典型场景：
+- 客服机器人（结合知识库）
+- 数据分析（LLM+SQL工具）
+- 自动化报告生成</p>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>结合具体场景说明价值</li>
+<li>展示对局限性的认知（如调试复杂度）</li>
+</ul>
+
+<p>'simple_answer': '"LangChain就像大模型应用的乐高积木，帮我们快速搭建包含检索、记忆、工具调用的智能系统。比如做智能客服时，可以用它的Chain组合知识检索和生成，用Memory维持对话上下文，比直接调用API更高效。"'
+}</p>
+
+<p>{
+'question': '你是怎么对数据分类的',
+'response': '## 1. 问题拆解与考察核心
+考察数据处理方法论：
+- 分类框架的科学性
+- 对业务场景的理解
+- 技术方案的合理性</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础流程</h3>
+
+<ol>
+<li>需求分析：明确分类目的（如用户分群/内容审核）</li>
+<li>特征工程：
+<ul>
+<li>结构化数据：离散/连续值处理</li>
+<li>非结构化数据：嵌入表示</li>
+</ul></li>
+<li>方法选择：
+<ul>
+<li>规则分类：明确边界时使用</li>
+<li>机器学习：复杂模式识别</li>
+</ul></li>
+</ol>
+
+<h3>关键技术</h3>
+
+<ol>
+<li>文本分类：
+<ul>
+<li>传统方法：TF-IDF + SVM</li>
+<li>深度方法：BERT微调</li>
+</ul></li>
+<li>图像分类：
+<ul>
+<li>CNN基础模型迁移学习</li>
+</ul></li>
+<li>多模态分类：
+<ul>
+<li>CLIP等跨模态模型</li>
+</ul></li>
+</ol>
+
+<h2>3. 实践应用</h2>
+
+<p>python</p>
+
+<h1>文本分类示例</h1>
+
+<p>from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.ensemble import RandomForestClassifier</p>
+
+<p>vectorizer = TfidfVectorizer(max_features=1000)
+X = vectorizer.fit_transform(texts)
+clf = RandomForestClassifier().fit(X, labels)</p>
+
+<p>工程要点：
+- 数据不平衡处理（过采样/代价敏感）
+- 可解释性要求高的场景用SHAP分析</p>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>强调业务对齐</li>
+<li>展示技术选型思考过程</li>
+</ul>
+
+<p>'simple_answer': '"我会先明确分类的业务目标，比如电商评论分类需要区分评价维度。对文本数据，先用BERT提取特征，再根据数据量选择微调或简单分类器。关键是要持续验证分类结果是否真的解决了业务问题。"'
+}</p>
+
+<p>{
+'question': '往期工作中的优势和劣势',
+'response': '## 1. 问题拆解与考察核心
+考察自我认知与岗位匹配度：
+- 优势是否契合岗位需求
+- 对劣势的改进意识
+- 表达的真实性</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>优势示例</h3>
+
+<ol>
+<li>技术深度：
+<ul>
+<li>在NLP领域有3个完整项目经验</li>
+<li>对BERT到GPT的技术演进有系统理解</li>
+</ul></li>
+<li>工程能力：
+<ul>
+<li>擅长将论文方案工程化落地</li>
+<li>熟悉大模型服务部署优化</li>
+</ul></li>
+</ol>
+
+<h3>劣势示例</h3>
+
+<ol>
+<li>初期过度追求技术新颖性，忽视ROI</li>
+<li>跨部门沟通效率待提升</li>
+</ol>
+
+<h3>改进方法</h3>
+
+<ol>
+<li>建立技术评估矩阵（效果/成本/风险）</li>
+<li>参加非暴力沟通培训</li>
+</ol>
+
+<h2>3. 实践应用</h2>
+
+<p>案例说明：
+"在推荐系统项目中，我主导的BERT微调方案将CTR提升15%，但初期忽略了线上推理成本，后来通过知识蒸馏将响应时间优化到300ms内"</p>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>优势要有数据支撑</li>
+<li>劣势要展现成长性</li>
+</ul>
+
+<p>'simple_answer': '"我的优势在于能快速掌握新技术并落地，比如去年将LangChain应用到客服系统，3周就上线了原型。不足是有时过于专注技术细节，现在会先用MVP验证价值再深度优化。我正在通过时间管理课程改善这点。"'
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

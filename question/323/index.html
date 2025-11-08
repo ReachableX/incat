@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">4.pandas当场出题目，数据类题目，需要说出技术名（可以请求思考2分钟）"</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '请使用pandas处理以下数据任务：给定一个包含用户购买记录的DataFrame，如何统计每个用户的购买频次和总金额，并按总金额降序排列？',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察对pandas数据处理核心操作的掌握程度。面试官想评估：
+- 是否熟练使用<code>groupby</code>进行分组聚合
+- 能否正确组合<code>agg</code>函数实现多指标计算
+- 是否掌握<code>sort_values</code>排序方法
+- 对数据透视(pivot)等延伸知识的了解</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>这是一个典型的分组聚合统计问题，涉及：
+- <strong>分组(groupby)</strong>：按指定列（用户ID）将数据分组
+- <strong>聚合(aggregation)</strong>：对每个组计算统计量（频次、总和）
+- <strong>排序(sorting)</strong>：按特定列排序结果</p>
+
+<h3>底层原理</h3>
+
+<p>pandas处理流程：
+1. 通过<code>groupby</code>创建分组对象（实际生成的是中间对象，不立即计算）
+2. 使用<code>agg</code>指定聚合函数（<code>count</code>统计频次，<code>sum</code>计算总和）
+3. 通过<code>sort_values</code>对结果排序（<code>ascending=False</code>实现降序）</p>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>多级分组：可以传入多个列名到<code>groupby</code></li>
+<li>自定义聚合：<code>agg</code>可以接收函数字典，如<code>{"amount": ["sum", "mean"]}</code></li>
+<li>重置索引：聚合后可用<code>reset_index()</code>将分组列还原为普通列</li>
+<li>性能优化：大数据量时<code>transform</code>比<code>apply</code>更高效</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="c1"># 假设原始数据</span>
+<span class="n">data</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">&quot;user_id&quot;</span><span class="p">:</span> <span class="p">[</span><span class="mi">101</span><span class="p">,</span> <span class="mi">102</span><span class="p">,</span> <span class="mi">101</span><span class="p">,</span> <span class="mi">103</span><span class="p">,</span> <span class="mi">102</span><span class="p">,</span> <span class="mi">101</span><span class="p">],</span>
+    <span class="s2">&quot;amount&quot;</span><span class="p">:</span> <span class="p">[</span><span class="mi">100</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">150</span><span class="p">,</span> <span class="mi">300</span><span class="p">,</span> <span class="mi">250</span><span class="p">,</span> <span class="mi">120</span><span class="p">]</span>
+<span class="p">}</span>
+<span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+
+<span class="c1"># 解决方案</span>
+<span class="n">result</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">&quot;user_id&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">agg</span><span class="p">(</span>
+    <span class="n">purchase_count</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;amount&quot;</span><span class="p">,</span> <span class="s2">&quot;count&quot;</span><span class="p">),</span>  <span class="c1"># 计算购买次数</span>
+    <span class="n">total_amount</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;amount&quot;</span><span class="p">,</span> <span class="s2">&quot;sum&quot;</span><span class="p">)</span>      <span class="c1"># 计算总金额</span>
+<span class="p">)</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">&quot;total_amount&quot;</span><span class="p">,</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="p">)</span>
+</code></pre>
+</div>
+
+<p>输出示例：</p>
+
+<pre><code>        purchase_count  total_amount
+user_id                            
+103                 1           300
+102                 2           450
+101                 3           370
+</code></pre>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>明确说出技术名称：分组聚合(groupby+agg)</li>
+<li>注意命名聚合（pandas 0.25+特性）的语法</li>
+<li>可以提及替代方案（如<code>df.pivot_table</code>）</li>
+<li>准备解释groupby的split-apply-combine机制</li>
+</ul>
+
+<h2>5. 口语化总结</h2>
+
+<p>"这个需求可以用pandas的分组聚合技术实现。首先用groupby按用户ID分组，然后用agg同时计算购买次数（count）和总金额（sum），最后用sort_values按金额降序排列。这种方法是pandas处理这类统计问题的标准做法，效率很高。"'
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

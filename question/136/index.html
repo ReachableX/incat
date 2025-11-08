@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">6.期望薪资，住址这些"
+"问的不难，1.着重介绍一下项目</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '6.期望薪资，住址这些"问的不难，1.着重介绍一下项目',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察候选人的项目经验、技术深度以及沟通能力。面试官想评估：
+- 你是否能清晰、有条理地介绍项目背景、技术难点和个人贡献。
+- 你对项目中使用的技术是否有深入理解，能否结合最新技术趋势进行分析。
+- 你的表达是否简洁明了，能否突出与岗位相关的核心能力。</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>介绍项目时，需要包含以下关键点：
+- 项目背景：项目的目标、应用场景和业务价值。
+- 技术栈：使用的编程语言、框架、工具等。
+- 个人职责：你在项目中的具体角色和贡献。
+- 技术难点：项目中遇到的技术挑战及解决方案。
+- 项目成果：项目的最终效果、性能提升或业务收益。</p>
+
+<h3>底层原理</h3>
+
+<p>在介绍技术难点时，可以深入讲解：
+- 技术选型的原因：为什么选择特定的技术或框架，与其他方案相比的优势。
+- 优化策略：如何解决性能瓶颈、提高系统稳定性或用户体验。
+- 最新技术应用：是否结合了行业内的最新技术或趋势（如AI、大数据、云计算等）。</p>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>常见追问：项目中的团队协作、遇到的失败案例及反思、如何应对技术债务等。</li>
+<li>技术趋势：可以提及当前热门技术（如大模型、边缘计算、低代码等）在项目中的应用或潜在可能性。</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<h3>项目介绍示例（以AI项目为例）</h3>
+
+<p><strong>项目背景</strong>：<br />
+开发一个基于深度学习的图像分类系统，用于医疗影像中的疾病识别。项目目标是提高诊断准确率，减少医生工作量。</p>
+
+<p><strong>技术栈</strong>：<br />
+- 编程语言：Python<br />
+- 框架：PyTorch、OpenCV<br />
+- 工具：Docker、Kubernetes<br />
+- 数据：公开医疗影像数据集（如CheXpert）</p>
+
+<p><strong>个人职责</strong>：<br />
+- 负责数据预处理和增强，解决数据不平衡问题。<br />
+- 设计并优化卷积神经网络（CNN）模型，引入注意力机制提升分类准确率。<br />
+- 部署模型到云端，实现高并发推理服务。</p>
+
+<p><strong>技术难点</strong>：<br />
+- 数据量小且不平衡：采用迁移学习（预训练ResNet）和数据增强（旋转、翻转、色彩调整）。<br />
+- 模型泛化能力差：引入注意力机制（CBAM）和标签平滑（Label Smoothing）。<br />
+- 部署延迟高：使用模型量化（Quantization）和TensorRT加速。</p>
+
+<p><strong>项目成果</strong>：<br />
+- 准确率从85%提升到92%，达到临床可用水平。<br />
+- 推理延迟从200ms降低到50ms，支持每秒100+并发请求。<br />
+- 项目已在一家三甲医院试点应用。</p>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li><strong>STAR法则</strong>：按照Situation（背景）、Task（任务）、Action（行动）、Result（结果）的结构介绍项目。  </li>
+<li><strong>突出技术深度</strong>：避免泛泛而谈，重点讲解技术难点和解决方案。  </li>
+<li><strong>关联岗位需求</strong>：根据应聘岗位的要求，调整项目介绍的重点（如算法岗突出模型优化，工程岗突出系统设计）。  </li>
+<li><strong>准备追问</strong>：提前思考可能被问到的技术细节或团队协作问题。</li>
+</ul>
+
+<h2>5. 口语化总结（simple_answer）</h2>
+
+<p>"面试官您好，我最近参与了一个医疗影像分类项目，目标是帮助医生快速识别疾病。我主要负责数据预处理和模型优化，比如用迁移学习解决数据不足的问题，还引入了注意力机制提升准确率。最终我们将准确率提高到92%，并优化了部署性能。这个项目让我对深度学习在实际场景中的应用有了更深的理解，比如如何平衡模型精度和推理速度。"'
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

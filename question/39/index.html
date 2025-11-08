@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">Redis数据库的匹配方式？</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': 'Redis数据库的匹配方式？',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察对Redis数据查询和模式匹配的理解。面试官想评估：
+- 你是否熟悉Redis的键匹配机制及其底层实现。
+- 你能否区分不同匹配方式的适用场景和性能差异。
+- 你对Redis实际应用中的查询优化是否有经验。</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>Redis的匹配方式主要指通过键（key）的模式匹配来查找数据。Redis支持两种主要匹配方式：
+1. <strong>精确匹配</strong>：直接通过完整的key名称查找（如<code>GET user:1001</code>）。
+2. <strong>模式匹配</strong>：使用通配符模糊查找（如<code>KEYS user:*</code>）。</p>
+
+<h3>底层原理</h3>
+
+<ol>
+<li><p><strong>精确匹配</strong>：</p>
+
+<ul>
+<li>基于哈希表实现，时间复杂度O(1)。</li>
+<li>Redis的所有键都存储在一个全局哈希表中，通过哈希算法快速定位。</li>
+</ul></li>
+<li><p><strong>模式匹配</strong>：</p>
+
+<ul>
+<li>使用<code>KEYS</code>命令时，Redis会遍历所有键（O(n)复杂度），通过以下通配符匹配：
+<ul>
+<li><code>*</code>：匹配任意数量字符（如<code>user:*</code>匹配所有以<code>user:</code>开头的键）</li>
+<li><code>?</code>：匹配单个字符（如<code>user:?00</code>匹配<code>user:100</code>、<code>user:200</code>等）</li>
+<li><code>[]</code>：匹配指定范围内的字符（如<code>user:[1-3]00</code>匹配<code>user:100</code>、<code>user:200</code>、<code>user:300</code>）</li>
+</ul></li>
+<li><strong>注意</strong>：<code>KEYS</code>命令在生产环境慎用，因为全量遍历会阻塞Redis单线程。</li>
+</ul></li>
+<li><p><strong>替代方案</strong>：</p>
+
+<ul>
+<li><code>SCAN</code>命令：增量式迭代键空间，避免阻塞（语法：<code>SCAN cursor [MATCH pattern] [COUNT count]</code>）。</li>
+<li>使用有序集合（ZSET）或哈希（HASH）维护索引关系。</li>
+</ul></li>
+</ol>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li><strong>性能对比</strong>：
+<ul>
+<li>精确匹配：极快，适合高频访问。</li>
+<li><code>KEYS</code>：全量扫描，键数量多时性能差。</li>
+<li><code>SCAN</code>：非阻塞但需要多次请求，适合大数据量场景。</li>
+</ul></li>
+<li><strong>常见追问</strong>：
+<ul>
+<li>如何设计键名以优化查询？（如使用冒号分隔的层次结构<code>type:id:field</code>）</li>
+<li><code>SCAN</code>的游标原理和一致性保证（迭代期间数据修改可能重复或遗漏）。</li>
+</ul></li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">redis</span>
+
+<span class="c1"># 连接Redis</span>
+<span class="n">r</span> <span class="o">=</span> <span class="n">redis</span><span class="o">.</span><span class="n">Redis</span><span class="p">(</span><span class="n">host</span><span class="o">=</span><span class="s1">&#39;localhost&#39;</span><span class="p">,</span> <span class="n">port</span><span class="o">=</span><span class="mi">6379</span><span class="p">)</span>
+
+<span class="c1"># 精确匹配</span>
+<span class="n">user_data</span> <span class="o">=</span> <span class="n">r</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;user:1001&quot;</span><span class="p">)</span>  <span class="c1"># 直接获取键值</span>
+
+<span class="c1"># 模式匹配（不推荐生产使用）</span>
+<span class="n">all_users</span> <span class="o">=</span> <span class="n">r</span><span class="o">.</span><span class="n">keys</span><span class="p">(</span><span class="s2">&quot;user:*&quot;</span><span class="p">)</span>     <span class="c1"># 阻塞式匹配所有user键</span>
+
+<span class="c1"># 安全替代方案：SCAN</span>
+<span class="n">cursor</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="n">user_keys</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+    <span class="n">cursor</span><span class="p">,</span> <span class="n">keys</span> <span class="o">=</span> <span class="n">r</span><span class="o">.</span><span class="n">scan</span><span class="p">(</span><span class="n">cursor</span><span class="p">,</span> <span class="n">match</span><span class="o">=</span><span class="s2">&quot;user:*&quot;</span><span class="p">,</span> <span class="n">count</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>
+    <span class="n">user_keys</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">keys</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">cursor</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>  <span class="c1"># 迭代结束</span>
+        <span class="k">break</span>
+</code></pre>
+</div>
+
+<p><strong>工程建议</strong>：
+- 生产环境避免使用<code>KEYS</code>，优先用<code>SCAN</code>或维护索引。
+- 对于高频查询，可通过多级哈希或有序集合建立关系（如用<code>users:index</code>存储所有用户ID）。</p>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>答题框架：先说明两种匹配方式（精确/模糊），再强调<code>KEYS</code>的风险和<code>SCAN</code>的解决方案。</li>
+<li>加分点：提到Redis单线程模型对阻塞操作的敏感性，或结合业务场景谈设计（如电商系统中商品分类的键设计）。',
+'simple_answer': '"Redis的匹配主要有两种：一是精确匹配，比如直接用<code>GET user:1001</code>，速度极快；二是模式匹配，比如<code>KEYS user:*</code>能模糊查找，但因为要遍历所有键，性能较差，生产环境建议用<code>SCAN</code>命令分批获取。实际开发中，我们一般会避免大范围模糊查询，而是通过设计合理的键结构或维护索引来优化性能。"'
+}</li>
+</ul>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

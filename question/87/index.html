@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">十六、指代词，即使交给大模型，它都不知道这个指代词是什么，它的上下文都丢失了，你说是吧</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '指代词，即使交给大模型，它都不知道这个指代词是什么，它的上下文都丢失了，你说是吧',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察对自然语言处理（NLP）中指代消解（Coreference Resolution）的理解，以及大模型处理上下文依赖的能力。面试官想评估：
+- 你是否理解指代词在文本中的挑战。
+- 你能否解释大模型（如GPT、BERT）如何处理上下文信息。
+- 你对当前技术的局限性是否有清晰认识。</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>指代词（如“他”、“它”、“这个”）是语言中用于指代前文提到的实体或概念的词语。指代消解是确定指代词具体指代对象的过程。例如：
+- 原文：“小明迟到了，他看起来很着急。” → “他”指代“小明”。
+- 大模型需要理解上下文才能正确解析指代词。</p>
+
+<h3>底层原理</h3>
+
+<p>大模型（如Transformer-based模型）处理指代词的机制：
+- 上下文窗口：模型通过自注意力机制处理一定长度的上下文（如GPT-3的2048个token），在窗口内的信息可以被有效利用。
+- 位置编码：Transformer使用位置编码保留词序信息，帮助模型理解指代词与候选指代对象的相对位置。
+- 注意力权重：自注意力机制让模型能够动态关注上下文中的相关部分，从而推断指代关系。</p>
+
+<p>局限性：
+- 长文本丢失：如果指代对象超出模型的上下文窗口，模型确实无法获取必要信息（如超长文档中前半部分提到的实体）。
+- 多轮对话：在对话系统中，若未正确维护对话历史，指代词可能无法解析。
+- 歧义性：当多个候选对象存在时，模型可能选择错误（如“李雷和韩梅梅去了公园，他买了冰淇淋”中的“他”）。</p>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>指代消解技术：传统方法基于规则或机器学习，现代方法多用端到端神经网络（如SpanBERT）。</li>
+<li>模型改进方向：
+<ul>
+<li>扩展上下文窗口（如GPT-4的32k tokens）。</li>
+<li>外部记忆机制（如FAISS向量数据库存储历史信息）。</li>
+<li>显式指代标注（在训练数据中标记指代关系）。</li>
+</ul></li>
+<li>常见追问：如何评估指代消解性能（常用指标如MUC、BCUBED）、对话系统中的状态管理。</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 示例：使用Hugging Face的BERT模型进行指代消解（需配合指代消解任务头）</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">transformers</span><span class="w"> </span><span class="kn">import</span> <span class="n">BertTokenizer</span><span class="p">,</span> <span class="n">BertForCoreferenceResolution</span>
+
+<span class="n">tokenizer</span> <span class="o">=</span> <span class="n">BertTokenizer</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span><span class="s1">&#39;bert-base-uncased&#39;</span><span class="p">)</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">BertForCoreferenceResolution</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span><span class="s1">&#39;coref-bert&#39;</span><span class="p">)</span>
+
+<span class="n">text</span> <span class="o">=</span> <span class="s2">&quot;The cat sat on the mat. It looked happy.&quot;</span>
+<span class="n">inputs</span> <span class="o">=</span> <span class="n">tokenizer</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">return_tensors</span><span class="o">=</span><span class="s1">&#39;pt&#39;</span><span class="p">)</span>
+<span class="n">outputs</span> <span class="o">=</span> <span class="n">model</span><span class="p">(</span><span class="o">**</span><span class="n">inputs</span><span class="p">)</span>
+
+<span class="c1"># 输出会标注指代关系（实际任务需额外后处理）</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">outputs</span><span class="o">.</span><span class="n">coref_clusters</span><span class="p">)</span>  <span class="c1"># 例如：[[(0, 1), (6, 6)]] 表示&quot;cat&quot;和&quot;It&quot;指代同一实体</span>
+</code></pre>
+</div>
+
+<p>工程场景：
+- 对话系统：需维护对话状态以解析“你刚才说的那个”等指代。
+- 长文档处理：拆分文档时需保留关键实体信息（如摘要生成）。</p>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>答题框架：先说明指代词的定义和挑战（What），再分析模型处理机制（How），最后讨论局限性（Why）。</li>
+<li>注意事项：
+<ul>
+<li>承认技术限制，但强调现有解决方案（如扩大上下文窗口）。</li>
+<li>举例说明（如“它”在长文档中的丢失问题）。</li>
+<li>提及相关技术（如检索增强生成RAG）。',
+'simple_answer': '"是的，指代词解析高度依赖上下文。比如大模型如果只能看到‘它很可爱’这句话，确实无法知道‘它’指代什么。不过现代模型通过长上下文窗口（如GPT-4的32k tokens）和注意力机制，已经能较好处理一定范围内的指代。当然，如果指代对象超出上下文或存在歧义，模型仍会出错——这是当前NLP正在攻克的难题之一。"'
+}</li>
+</ul></li>
+</ul>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

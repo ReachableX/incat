@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">4.问上家公司的工作细节（人员、设备、分工、日常工作这些）</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '问上家公司的工作细节（人员、设备、分工、日常工作这些）',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察候选人的实际工作经验和团队协作能力。面试官想评估：
+- 你在团队中的角色和贡献，是否具备清晰的自我定位。
+- 对技术栈和工程流程的熟悉程度，能否快速适应新环境。
+- 沟通能力和结构化表达，能否简洁说明复杂工作场景。</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>回答时应包含以下核心要素（以AI团队为例）：
+- <strong>人员结构</strong>：团队规模、角色构成（如算法/开发/产品比例）
+- <strong>设备资源</strong>：算力配置（如GPU型号/数量）、数据存储方案
+- <strong>分工模式</strong>：敏捷开发流程（如Scrum）、跨职能协作方式
+- <strong>日常工作</strong>：典型任务闭环（如需求分析→实验→部署→监控）</p>
+
+<h3>底层原理</h3>
+
+<ul>
+<li><strong>为什么问这个问题</strong>：大厂需要验证简历真实性，同时评估候选人是否具备规模化协作经验。例如：
+<ul>
+<li>使用Kubernetes管理训练任务可能体现工程化能力</li>
+<li>参与Code Review或设计评审反映代码规范意识</li>
+</ul></li>
+<li><strong>差异化重点</strong>：根据岗位调整描述侧重：
+<ul>
+<li>算法岗：强调实验设计、模型迭代、AB测试</li>
+<li>工程岗：突出系统架构、性能优化、CI/CD</li>
+</ul></li>
+</ul>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>可能追问方向：
+<ul>
+<li>团队遇到的最大技术挑战及你的解决方式</li>
+<li>如何与产品经理或其他非技术角色协作</li>
+<li>使用的项目管理工具（如Jira/飞书）</li>
+</ul></li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<h3>示例回答框架（以推荐算法团队为例）</h3>
+
+<div class="codehilite">
+<pre><span></span><code><span class="k">1.</span> <span class="gs">**团队构成**</span>：
+<span class="w">   </span><span class="k">-</span><span class="w"> </span>12人团队（5算法/4后端/2数据/1PM），分模型组和工程组
+<span class="w">   </span><span class="k">-</span><span class="w"> </span>我属于模型组，负责排序模型优化和特征工程
+
+<span class="k">2.</span> <span class="gs">**硬件资源**</span>：
+<span class="w">   </span><span class="k">-</span><span class="w"> </span>训练集群：20台A100服务器（Kubernetes调度）
+<span class="w">   </span><span class="k">-</span><span class="w"> </span>线上服务：Docker容器化部署，QPS峰值5w+
+
+<span class="k">3.</span> <span class="gs">**协作流程**</span>：
+<span class="w">   </span><span class="k">-</span><span class="w"> </span>双周迭代：周一需求评审→周三技术方案确认→周五模型验收
+<span class="w">   </span><span class="k">-</span><span class="w"> </span>每日站会同步实验进度，使用MLflow跟踪指标
+
+<span class="k">4.</span> <span class="gs">**典型工作**</span>：
+<span class="w">   </span><span class="k">-</span><span class="w"> </span>上午：监控线上AUC波动，分析Bad Case
+<span class="w">   </span><span class="k">-</span><span class="w"> </span>下午：特征抽取（使用Flink实时管道）+ 新模型训练
+<span class="w">   </span><span class="k">-</span><span class="w"> </span>晚间：性能压测（Locust模拟流量）
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li><strong>STAR法则</strong>：描述情境(Situation)→任务(Task)→行动(Action)→结果(Result)</li>
+<li><strong>量化成果</strong>：如"通过模型压缩将推理耗时降低40%"</li>
+<li><strong>避免雷区</strong>：
+<ul>
+<li>不透露敏感信息（如具体数据量级）</li>
+<li>不抱怨前团队，聚焦技术成长</li>
+</ul></li>
+</ul>
+
+<h2>5. 口语化总结</h2>
+
+<p>"我们团队有10多人，算法和工程同学对半开。我主要负责视频推荐模型的优化，日常会用A100集群做训练，通过AB测试验证效果。典型的一天可能上午分析日志数据，下午跑实验调参，晚上和工程同学对齐上线方案。比较深的印象是去年通过多目标模型改造，把用户观看时长提升了15%。"'
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">"1.最近做的项目
+2.项目中数据的读取策略是什么，按什么分 段落，章节？</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '1. 最近做的项目 2. 项目中数据的读取策略是什么，按什么分段落/章节？',
+'response': '## 1. 问题拆解与考察核心
+这两个问题主要考察：
+1. <strong>项目经验真实性</strong>：通过具体项目细节验证候选人的实际工程经验
+2. <strong>数据处理能力</strong>：重点评估对大规模数据处理的策略设计能力
+3. <strong>技术选型合理性</strong>：考察对现代数据存储/读取技术的掌握程度</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<ul>
+<li><p><strong>数据读取策略</strong>：指从存储系统（数据库/文件系统等）高效加载数据的方案设计，需考虑：</p>
+
+<ul>
+<li>数据规模（GB/TB/PB级）</li>
+<li>访问模式（随机/顺序读取）</li>
+<li>延迟要求（实时/离线处理）</li>
+</ul></li>
+<li><p><strong>分段逻辑</strong>：根据业务场景划分数据单元的方式，常见维度：</p>
+
+<ul>
+<li>自然语义（段落/章节）</li>
+<li>时间窗口（按小时/天分割）</li>
+<li>物理存储（文件块/数据库分片）</li>
+</ul></li>
+</ul>
+
+<h3>底层原理（2023年主流方案）</h3>
+
+<h4>数据读取策略</h4>
+
+<ol>
+<li><p><strong>批处理 vs 流式处理</strong>：</p>
+
+<ul>
+<li>批处理：适合离线场景（如Spark），按固定大小（如128MB）分块读取</li>
+<li>流处理：Kafka/Pulsar等消息队列实现实时读取</li>
+</ul></li>
+<li><p><strong>缓存策略</strong>：</p>
+
+<ul>
+<li>内存缓存：Redis/Memcached缓存热点数据</li>
+<li>分层存储：热数据SSD + 冷数据HDD（如AWS S3 Intelligent-Tiering）</li>
+</ul></li>
+<li><p><strong>索引优化</strong>：</p>
+
+<ul>
+<li>列式存储（Parquet/ORC）配合谓词下推</li>
+<li>向量化查询（Arrow格式）</li>
+</ul></li>
+</ol>
+
+<h4>分段逻辑设计</h4>
+
+<ol>
+<li><p><strong>NLP场景</strong>：</p>
+
+<ul>
+<li>按语义单元分割（BERT等模型的512 token限制）</li>
+<li>使用TextTiling/LDA等算法自动划分章节</li>
+</ul></li>
+<li><p><strong>时序数据</strong>：</p>
+
+<ul>
+<li>按时间分片（如Prometheus的2小时块存储）</li>
+<li>混合分区（时间+业务维度）</li>
+</ul></li>
+</ol>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>最新技术趋势：
+<ul>
+<li>存算分离架构（如Delta Lake + Databricks）</li>
+<li>智能预取（基于ML预测读取模式）</li>
+<li>持久化内存（Intel Optane技术应用）</li>
+</ul></li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 示例：基于PySpark的智能数据读取策略</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pyspark.sql</span><span class="w"> </span><span class="kn">import</span> <span class="n">SparkSession</span>
+
+<span class="n">spark</span> <span class="o">=</span> <span class="n">SparkSession</span><span class="o">.</span><span class="n">builder</span> \
+    <span class="o">.</span><span class="n">config</span><span class="p">(</span><span class="s2">&quot;spark.sql.adaptive.enabled&quot;</span><span class="p">,</span> <span class="s2">&quot;true&quot;</span><span class="p">)</span> \  <span class="c1"># 自适应查询</span>
+    <span class="o">.</span><span class="n">config</span><span class="p">(</span><span class="s2">&quot;spark.sql.files.maxPartitionBytes&quot;</span><span class="p">,</span> <span class="s2">&quot;128MB&quot;</span><span class="p">)</span> \  <span class="c1"># 动态分区大小</span>
+    <span class="o">.</span><span class="n">getOrCreate</span><span class="p">()</span>
+
+<span class="c1"># 智能分段读取（含自动合并小文件）</span>
+<span class="n">df</span> <span class="o">=</span> <span class="n">spark</span><span class="o">.</span><span class="n">read</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="s2">&quot;parquet&quot;</span><span class="p">)</span> \
+    <span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">&quot;mergeSchema&quot;</span><span class="p">,</span> <span class="s2">&quot;true&quot;</span><span class="p">)</span> \
+    <span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">&quot;s3://data-lake/&quot;</span><span class="p">)</span>
+
+<span class="c1"># 按时间+业务维度过滤</span>
+<span class="n">df</span><span class="o">.</span><span class="n">createOrReplaceTempView</span><span class="p">(</span><span class="s2">&quot;logs&quot;</span><span class="p">)</span>
+<span class="n">spark</span><span class="o">.</span><span class="n">sql</span><span class="p">(</span><span class="s2">&quot;&quot;&quot;</span>
+<span class="s2">  SELECT * FROM logs </span>
+<span class="s2">  WHERE dt=&#39;2023-08-01&#39; </span>
+<span class="s2">  AND chapter_id IN (</span>
+<span class="s2">    SELECT chapter_id FROM chapter_metadata </span>
+<span class="s2">    WHERE category=&#39;AI&#39;</span>
+<span class="s2">  )</span>
+<span class="s2">&quot;&quot;&quot;</span><span class="p">)</span>
+</code></pre>
+</div>
+
+<p>工程场景：
+- 电商场景：用户行为日志按userId分片+按天分区
+- 知识图谱：文档按实体关系自动分章节存储</p>
+
+<h2>4. 应试技巧总结</h2>
+
+<ol>
+<li><p>项目描述框架：</p>
+
+<ul>
+<li>STAR法则（Situation-Task-Action-Result）</li>
+<li>突出技术难点和量化指标</li>
+</ul></li>
+<li><p>数据策略回答要点：</p>
+
+<ul>
+<li>说明业务场景约束</li>
+<li>对比不同方案的取舍</li>
+<li>提及监控和调优方法</li>
+</ul></li>
+<li><p>分段逻辑建议：</p>
+
+<ul>
+<li>区分物理存储逻辑 vs 业务逻辑</li>
+<li>说明分片大小的计算依据',</li>
+</ul></li>
+</ol>
+
+<p>'simple_answer': '"最近在做知识图谱构建项目，需要处理百万级PDF文档。数据读取采用混合策略：热文档存Elasticsearch实现毫秒级检索，冷文档放S3通过Spark批量处理。分段上，先用PDFMiner提取原始结构，再结合NLP模型按语义划分章节——对技术文档采用Heading检测算法，对论文则按章节标题+参考文献自动分块。实际运行中通过监控发现，128KB~1MB的分块大小在GPU推理时吞吐量最优。"'
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

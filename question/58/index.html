@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">"1.在项目中主要负责什么内容
+2.召回和重排用的是什么
+3.向量数据库用的是什么(简单介绍一下)</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '1.在项目中主要负责什么内容\n2.召回和重排用的是什么\n3.向量数据库用的是什么(简单介绍一下)',
+'response': '## 1. 问题拆解与考察核心
+这三个问题分别考察：
+1. <strong>项目角色与贡献</strong>：评估你在团队中的定位、技术深度和解决问题的能力。
+2. <strong>推荐系统技术栈</strong>：考察对工业级推荐系统核心模块（召回/排序）的理解。
+3. <strong>基础设施选型</strong>：测试对向量数据库这一新兴技术的掌握程度和工程敏感度。</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>问题1：项目职责</h3>
+
+<h4>基础概念</h4>
+
+<p>需清晰说明：
+- 项目类型（如电商推荐、广告系统、搜索等）
+- 你在其中的具体角色（算法设计/工程实现/AB实验等）
+- 关键贡献（如优化了某个指标、解决了技术难点）</p>
+
+<h4>底层原理（示例）</h4>
+
+<p>假设是推荐系统项目：
+- 若负责召回模块：可能涉及双塔模型、图神经网络等设计
+- 若负责排序模块：可能包括特征工程、模型结构优化（如DeepFM）
+- 工程角度：需说明是否参与特征管道搭建、模型部署等</p>
+
+<h4>延伸知识点</h4>
+
+<ul>
+<li>常用指标：CTR、GMV、停留时长等业务指标</li>
+<li>技术难点：数据稀疏性、冷启动、实时性要求等</li>
+</ul>
+
+<h3>问题2：召回与重排技术</h3>
+
+<h4>基础概念</h4>
+
+<ul>
+<li><strong>召回（Recall）</strong>：从海量内容中快速筛选出千级别候选集，常用方法：
+<ul>
+<li>协同过滤（ItemCF/UserCF）</li>
+<li>向量化召回（双塔模型、Graph Embedding）</li>
+<li>规则召回（热门、地域等）</li>
+</ul></li>
+<li><strong>重排（Re-ranking）</strong>：对召回结果进行精细排序，常用方法：
+<ul>
+<li>点击率预估模型（LR/GBDT/DeepFM）</li>
+<li>多目标排序（CTR+CVR+时长）</li>
+<li>多样性控制（MMR、DPP）</li>
+</ul></li>
+</ul>
+
+<h4>底层原理（以双塔模型为例）</h4>
+
+<ol>
+<li>用户塔：聚合用户历史行为序列（通过Attention/Pooling）</li>
+<li>物品塔：编码物品特征（ID类+统计类）</li>
+<li>在线服务：通过ANN（近似最近邻）检索实现毫秒级响应</li>
+</ol>
+
+<h4>延伸知识点</h4>
+
+<ul>
+<li>工业级工具：Faiss/Annoy（向量检索）、TF Serving（模型部署）</li>
+<li>评估指标：召回率@K、NDCG等</li>
+</ul>
+
+<h3>问题3：向量数据库</h3>
+
+<h4>基础概念</h4>
+
+<p>向量数据库是专为高维向量优化的存储检索系统，核心能力：
+- 高效相似度搜索（余弦/欧式距离）
+- 支持增量更新
+- 分布式扩展能力</p>
+
+<h4>技术选型（2023年主流方案）</h4>
+
+<ol>
+<li><p><strong>Milvus</strong>：</p>
+
+<ul>
+<li>开源向量数据库，支持多种索引（IVF_FLAT、HNSW）</li>
+<li>特性：数据分片、动态扩容、多租户隔离</li>
+<li>适用场景：大规模向量检索（数亿级别）</li>
+</ul></li>
+<li><p><strong>Pinecone</strong>：</p>
+
+<ul>
+<li>全托管服务，简化运维</li>
+<li>优势：自动版本管理、低延迟搜索</li>
+<li>典型用户：初创企业/快速迭代场景</li>
+</ul></li>
+<li><p><strong>Weaviate</strong>：</p>
+
+<ul>
+<li>支持混合搜索（向量+关键词）</li>
+<li>内置机器学习模块，可实时生成向量</li>
+</ul></li>
+</ol>
+
+<h4>延伸知识点</h4>
+
+<ul>
+<li>性能对比：HNSW索引适合高召回率，IVF适合低延迟</li>
+<li>新兴趋势：云厂商推出托管服务（如AWS OpenSearch Vector）</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 示例：用Milvus实现向量检索</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pymilvus</span><span class="w"> </span><span class="kn">import</span> <span class="n">connections</span><span class="p">,</span> <span class="n">Collection</span>
+
+<span class="c1"># 连接数据库</span>
+<span class="n">connections</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="s2">&quot;default&quot;</span><span class="p">,</span> <span class="n">host</span><span class="o">=</span><span class="s2">&quot;localhost&quot;</span><span class="p">,</span> <span class="n">port</span><span class="o">=</span><span class="s2">&quot;19530&quot;</span><span class="p">)</span>
+
+<span class="c1"># 加载集合</span>
+<span class="n">collection</span> <span class="o">=</span> <span class="n">Collection</span><span class="p">(</span><span class="s2">&quot;recommend_vectors&quot;</span><span class="p">)</span>  
+<span class="n">collection</span><span class="o">.</span><span class="n">load</span><span class="p">()</span>
+
+<span class="c1"># 向量搜索</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="n">query_vector</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="mi">768</span><span class="p">)</span>  <span class="c1"># 假设是768维BERT向量</span>
+<span class="n">search_params</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;metric_type&quot;</span><span class="p">:</span> <span class="s2">&quot;IP&quot;</span><span class="p">,</span> <span class="s2">&quot;params&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;nprobe&quot;</span><span class="p">:</span> <span class="mi">10</span><span class="p">}}</span>
+<span class="n">results</span> <span class="o">=</span> <span class="n">collection</span><span class="o">.</span><span class="n">search</span><span class="p">(</span>
+    <span class="n">data</span><span class="o">=</span><span class="p">[</span><span class="n">query_vector</span><span class="p">],</span>
+    <span class="n">anns_field</span><span class="o">=</span><span class="s2">&quot;embedding&quot;</span><span class="p">,</span>
+    <span class="n">param</span><span class="o">=</span><span class="n">search_params</span><span class="p">,</span>
+    <span class="n">limit</span><span class="o">=</span><span class="mi">10</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">results</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">ids</span><span class="p">)</span>  <span class="c1"># 输出相似物品ID</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ol>
+<li><strong>项目描述</strong>：用STAR法则（情境-任务-行动-结果）突出技术价值</li>
+<li><strong>技术选型</strong>：说明对比过程（如选Faiss因支持GPU加速）</li>
+<li><strong>向量数据库</strong>：强调实际应用场景（如解决原有ES无法处理向量的问题）</li>
+</ol>
+
+<h2>5. 口语化总结</h2>
+
+<ol>
+<li>项目职责："我在XX推荐系统中主要负责召回模块优化，通过改进双塔模型的结构，使召回多样性提升15%，同时使用Faiss加速检索，将响应时间压到50ms内。"</li>
+<li>召回/重排："我们采用多路召回策略，包括双塔模型处理长尾兴趣、Graph Embedding捕捉协同信号，排序层则用多任务学习同时优化点击率和停留时长。"</li>
+<li>向量数据库："目前用的是Milvus，主要看中它的分布式扩展能力。比如我们存储了2亿商品向量，通过HNSW索引实现毫秒级搜索，比原来用ES省了60%成本。"'
+}</li>
+</ol>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

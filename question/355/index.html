@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">15. 为什么加入伪token可以实现微调效果？"</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '为什么加入伪token可以实现微调效果？',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察对模型微调技术的深入理解，特别是如何通过数据层面的技巧提升模型性能。面试官想评估：
+- 你是否理解伪token（pseudo-token）在微调中的作用机制
+- 你对模型参数更新和梯度传播的理解深度
+- 是否了解相关前沿技术（如prompt tuning、prefix tuning等）</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>伪token（也称为虚拟token或软token）是在输入序列中插入的特殊标记，它们没有对应的自然语言含义，但可以通过训练学习到有意义的向量表示。在微调阶段加入这些token，相当于为模型提供了额外的可训练参数空间。</p>
+
+<h3>底层原理</h3>
+
+<p>伪token实现微调效果的机制：
+1. 参数隔离：伪token对应的embedding向量是新增的可训练参数，原始模型的大部分参数保持冻结（或少量更新），实现参数高效微调（Parameter-Efficient Fine-Tuning, PEFT）
+2. 梯度引导：伪token在训练时会产生梯度，这些梯度会通过注意力机制影响模型对原始输入的表示方式
+3. 表示增强：学习到的伪token向量可以看作是一种"任务特定"的提示（prompt），能引导模型关注对下游任务有用的特征</p>
+
+<p>技术优势：
+- 相比全参数微调，显存占用更低
+- 避免灾难性遗忘（catastrophic forgetting）
+- 在少样本场景下表现更好</p>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>相关技术对比：
+<ul>
+<li>Prompt Tuning：只在输入层添加可训练伪token</li>
+<li>Prefix Tuning：在每层Transformer的key/value前添加可训练向量</li>
+<li>Adapter：在FFN层后插入小型可训练模块</li>
+</ul></li>
+<li>最新进展：2023年提出的LORA（Low-Rank Adaptation）等技术进一步优化了伪token的参数效率</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<p>python</p>
+
+<h1>伪代码示例：在HuggingFace模型中添加伪token</h1>
+
+<p>from transformers import AutoModelForSequenceClassification</p>
+
+<p>model = AutoModelForSequenceClassification.from_pretrained("bert-base-uncased")</p>
+
+<h1>添加5个伪token（实际实现会更复杂）</h1>
+
+<p>num_pseudo_tokens = 5
+pseudo_embeddings = torch.randn(num_pseudo_tokens, model.config.hidden_size) 
+pseudo_embeddings.requires_grad = True  # 设为可训练参数</p>
+
+<h1>在forward时拼接伪token</h1>
+
+<p>def forward_with_pseudo_tokens(input_ids, attention_mask):
+    # 获取原始embedding
+    embeddings = model.bert.embeddings(input_ids)</p>
+
+<pre><code># 拼接伪token（扩展到batch维度）
+batch_size = embeddings.size(0)
+pseudo_tokens = pseudo_embeddings.unsqueeze(0).expand(batch_size, -1, -1)
+extended_embeddings = torch.cat([pseudo_tokens, embeddings], dim=1)
+
+# 调整attention_mask
+extended_mask = torch.cat([
+    torch.ones(batch_size, num_pseudo_tokens).to(attention_mask.device),
+    attention_mask
+], dim=1)
+
+return model(inputs_embeds=extended_embeddings, attention_mask=extended_mask)
+</code></pre>
+
+<p>工程应用：这种方法在few-shot学习、多任务学习等场景特别有用，例如医疗领域的小样本病历分类。</p>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>答题框架：先解释伪token是什么（What），再说明其作用机制（Why），最后给出应用场景（How）</li>
+<li>注意事项：可以对比全参数微调和其他参数高效微调方法</li>
+<li>加分点：提及最新的PEFT技术发展（如2023年发布的论文）',
+'simple_answer': '"面试官您好，加入伪token是一种参数高效的微调方法。这些虚拟token会作为额外的可训练参数插入输入中，它们通过学习到的向量表示来引导模型关注任务相关的特征。相比全参数微调，这种方法只需要更新很少的参数，既能节省计算资源，又能防止预训练知识的遗忘。现在很多前沿技术如Prompt Tuning都是基于这个思路的变体。"'
+}</li>
+</ul>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">12.（在数据处理中）这里面有没有遇到过什么坑啊或者遇到过什么难点？</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '（在数据处理中）这里面有没有遇到过什么坑啊或者遇到过什么难点？',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察候选人在实际数据处理项目中的经验与问题解决能力。面试官想评估：
+- 你是否遇到过真实的数据处理挑战，并能够清晰描述问题场景。
+- 你解决问题的思路是否系统化，能否从技术角度分析原因。
+- 你是否有总结教训和优化方案的能力。</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>数据处理中的常见难点通常围绕数据质量、规模、时效性和技术选型展开。例如：
+- <strong>脏数据问题</strong>：缺失值、异常值、格式不一致等。
+- <strong>规模挑战</strong>：海量数据下的计算效率与存储成本。
+- <strong>实时性要求</strong>：流式数据的低延迟处理。
+- <strong>技术适配</strong>：工具/框架选择与业务场景的匹配度。</p>
+
+<h3>底层原理与典型案例</h3>
+
+<h4>难点1：数据质量陷阱</h4>
+
+<ul>
+<li><strong>问题场景</strong>：用户行为日志中因客户端埋点不规范导致字段缺失（如30%的<code>user_id</code>为空）。</li>
+<li><strong>根本原因</strong>：未建立数据采集规范，缺乏数据校验机制。</li>
+<li><strong>解决方案</strong>：
+<ul>
+<li>建立埋点SDK的强制校验规则（如关键字段非空）。</li>
+<li>通过数据血缘追踪问题源头，修复历史数据。</li>
+</ul></li>
+</ul>
+
+<h4>难点2：大数据量下的性能瓶颈</h4>
+
+<ul>
+<li><strong>问题场景</strong>：用Pandas处理100GB的CSV文件时内存溢出。</li>
+<li><strong>根本原因</strong>：单机工具无法应对超出内存的数据规模。</li>
+<li><strong>解决方案</strong>：
+<ul>
+<li>改用分块处理（<code>chunksize</code>参数）或Dask等分布式框架。</li>
+<li>优化数据格式（如Parquet比CSV节省50%空间）。</li>
+</ul></li>
+</ul>
+
+<h4>难点3：实时与离线数据一致性</h4>
+
+<ul>
+<li><strong>问题场景</strong>：实时计算的UV与T+1离线结果差异达15%。</li>
+<li><strong>根本原因</strong>：实时处理未考虑去重逻辑，而离线使用精确去重。</li>
+<li><strong>解决方案</strong>：
+<ul>
+<li>在实时链路引入Bloom Filter等近似去重方案。</li>
+<li>建立数据一致性校验监控。</li>
+</ul></li>
+</ul>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li><strong>数据版本控制</strong>：如何管理迭代中的数据集（如Delta Lake）。</li>
+<li><strong>隐私合规</strong>：GDPR等法规下的数据脱敏处理。</li>
+<li><strong>新兴挑战</strong>：多模态数据（文本/图像）的联合处理。</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 示例：处理缺失值的工业级方案</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.impute</span><span class="w"> </span><span class="kn">import</span> <span class="n">KNNImputer</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">handle_missing_data</span><span class="p">(</span><span class="n">df</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    自动化处理缺失值的工作流</span>
+<span class="sd">    1. 识别缺失模式</span>
+<span class="sd">    2. 数值型：KNN插补</span>
+<span class="sd">    3. 类别型：高频填充</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="c1"># 检测缺失率</span>
+    <span class="n">missing_ratio</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">isnull</span><span class="p">()</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+
+    <span class="c1"># 高缺失率字段报警</span>
+    <span class="k">if</span> <span class="p">(</span><span class="n">missing_ratio</span> <span class="o">&gt;</span> <span class="mf">0.3</span><span class="p">)</span><span class="o">.</span><span class="n">any</span><span class="p">():</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;警告：字段</span><span class="si">{</span><span class="n">missing_ratio</span><span class="o">.</span><span class="n">idxmax</span><span class="p">()</span><span class="si">}</span><span class="s2">缺失率达</span><span class="si">{</span><span class="n">missing_ratio</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="si">:</span><span class="s2">.0%</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+    <span class="c1"># 分类型处理</span>
+    <span class="k">for</span> <span class="n">col</span> <span class="ow">in</span> <span class="n">df</span><span class="o">.</span><span class="n">select_dtypes</span><span class="p">(</span><span class="s1">&#39;object&#39;</span><span class="p">):</span>
+        <span class="n">df</span><span class="p">[</span><span class="n">col</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">col</span><span class="p">]</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="n">col</span><span class="p">]</span><span class="o">.</span><span class="n">mode</span><span class="p">()[</span><span class="mi">0</span><span class="p">])</span>
+
+    <span class="c1"># 数值型处理</span>
+    <span class="n">num_cols</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">select_dtypes</span><span class="p">(</span><span class="s1">&#39;number&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">columns</span>
+    <span class="n">imputer</span> <span class="o">=</span> <span class="n">KNNImputer</span><span class="p">(</span><span class="n">n_neighbors</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
+    <span class="n">df</span><span class="p">[</span><span class="n">num_cols</span><span class="p">]</span> <span class="o">=</span> <span class="n">imputer</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="n">num_cols</span><span class="p">])</span>
+
+    <span class="k">return</span> <span class="n">df</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li><strong>STAR法则</strong>：描述具体情境(Situation)、任务(Task)、采取的行动(Action)、结果(Result)。</li>
+<li><strong>量化影响</strong>：用百分比/绝对值说明问题的严重性。</li>
+<li><strong>突出技术深度</strong>：避免泛泛而谈，展示底层原理理解（如解释为什么选择KNN而非均值填充）。</li>
+</ul>
+
+<h2>5. 口语化总结</h2>
+
+<p>"在实际项目中，我遇到的主要难点有三类：首先是数据质量问题，比如某次分析发现30%的用户ID缺失，后来通过规范埋点SDK和添加实时校验解决；其次是性能问题，曾用Pandas处理大文件时内存爆炸，最终改用分块处理和Parquet格式；还有就是实时与离线数据对不齐，我们通过引入布隆过滤器缩小了差距。这些经历让我深刻体会到数据治理需要从采集到处理的全程把控。"'
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">知识图谱中用过CRF吗？
+
+用过图数据库吗？</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '知识图谱中用过CRF吗？用过图数据库吗？',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察候选人在知识图谱构建和应用中的技术栈掌握情况，重点评估：
+- 对CRF（条件随机场）在知识图谱中典型应用场景的理解（如实体识别、关系抽取）
+- 对图数据库在知识图谱存储和查询中作用的认知
+- 是否具备实际工程经验（如技术选型、性能优化等）</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<ol>
+<li><p><strong>CRF（条件随机场）</strong>：</p>
+
+<ul>
+<li>一种概率图模型，常用于序列标注任务（如命名实体识别/NER）</li>
+<li>在知识图谱构建中，CRF常用于从文本中提取实体和关系（如将"北京是中国的首都"中的"北京"识别为地点实体）</li>
+</ul></li>
+<li><p><strong>图数据库</strong>：</p>
+
+<ul>
+<li>专门为处理图结构数据优化的数据库系统</li>
+<li>知识图谱的本质是语义网络（节点表示实体，边表示关系），天然适合用图数据库存储</li>
+<li>主流图数据库：Neo4j（最流行）、Nebula Graph（国产开源）、Amazon Neptune等</li>
+</ul></li>
+</ol>
+
+<h3>底层原理</h3>
+
+<ol>
+<li><p><strong>CRF在知识图谱中的应用</strong>：</p>
+
+<ul>
+<li>建模优势：相比HMM或MEMM，CRF能建模全局特征依赖，避免标注偏置问题</li>
+<li>典型流程：文本分词 → 特征提取（如词性、上下文）→ CRF模型推理 → 实体/关系标注</li>
+<li>案例：在医疗知识图谱构建中，用CRF识别病历中的疾病名、药品名等实体</li>
+</ul></li>
+<li><p><strong>图数据库的技术特点</strong>：</p>
+
+<ul>
+<li>存储结构：原生图存储（如Neo4j的Property Graph）比关系型数据库的邻接表更高效</li>
+<li>查询语言：Cypher（Neo4j）或Gremlin，支持直观的图模式匹配</li>
+<li>性能优势：对于多跳查询（如"查找朋友的朋友"），比SQL快数个数量级</li>
+</ul></li>
+</ol>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>CRF的替代方案：现在更多使用深度学习模型（如BiLSTM-CRF、BERT）</li>
+<li>图数据库扩展能力：分布式图数据库（如Nebula Graph）解决海量数据存储问题</li>
+<li>混合架构：常见组合是CRF用于信息抽取 + 图数据库用于存储和推理</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 示例：使用CRF++进行实体识别的训练数据格式（简化版）</span>
+<span class="c1"># 每一行格式：单词 词性标签 实体标签</span>
+<span class="n">中国</span>  <span class="n">NR</span>  <span class="n">B</span><span class="o">-</span><span class="n">COUNTRY</span>
+<span class="n">北京</span>  <span class="n">NR</span>  <span class="n">B</span><span class="o">-</span><span class="n">CITY</span>
+<span class="n">是</span>   <span class="n">VC</span>  <span class="n">O</span>
+<span class="n">首都</span> <span class="n">NN</span>  <span class="n">O</span>
+
+<span class="c1"># Neo4j Cypher查询示例：查找某实体的所有关联</span>
+<span class="n">MATCH</span> <span class="p">(</span><span class="n">p</span><span class="p">:</span><span class="n">Person</span><span class="p">)</span><span class="o">-</span><span class="p">[</span><span class="n">r</span><span class="p">:</span><span class="n">WORK_AT</span><span class="p">]</span><span class="o">-&gt;</span><span class="p">(</span><span class="n">c</span><span class="p">:</span><span class="n">Company</span><span class="p">)</span>
+<span class="n">WHERE</span> <span class="n">p</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="s2">&quot;张三&quot;</span>
+<span class="n">RETURN</span> <span class="n">c</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">r</span><span class="o">.</span><span class="n">position</span>
+</code></pre>
+</div>
+
+<p>工程场景：
+- 电商知识图谱：用CRF识别商品评论中的属性（如"电池续航很好"中"续航"是属性），存入Neo4j实现智能推荐
+- 金融风控：通过图数据库快速识别担保圈、资金环路等复杂关系</p>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>回答框架：
+<ol>
+<li>先明确CRF和图数据库在知识图谱中的不同作用（前者用于构建，后者用于存储/查询）</li>
+<li>结合实际案例说明技术选型理由</li>
+<li>可对比传统方案（如CRF vs BERT、图数据库 vs 关系型数据库）</li>
+</ol></li>
+<li>注意事项：
+<ul>
+<li>如果只有理论经验，需明确说明</li>
+<li>提及最新技术趋势（如图神经网络与知识图谱的结合）</li>
+</ul></li>
+</ul>
+
+<h2>5. 口语化总结</h2>
+
+<p>"在知识图谱项目中，CRF通常用于从文本中抽取实体和关系，比如用CRF++工具识别医疗报告中的疾病和症状。而图数据库（如Neo4j）则是存储和查询知识图谱的首选，它能高效处理像'查找所有与肺癌相关的药物及其副作用'这样的复杂查询。实际项目中，我们经常先用CRF或深度学习模型构建图谱，再导入图数据库供业务系统使用。"'
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

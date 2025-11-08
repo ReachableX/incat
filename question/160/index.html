@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">2.残差连接作用
+3.项目中出现高并发问题怎么解决
+4.怎么从100万条数据选取高质量数据</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '残差连接作用',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察对深度学习模型设计的理解，特别是残差连接（Residual Connection）的作用。面试官想评估：
+- 你是否理解残差连接的基本概念及其在深度网络中的重要性。
+- 你能否解释残差连接如何解决深度网络训练中的常见问题。
+- 你是否了解残差连接在实际模型（如ResNet）中的应用。</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>残差连接是一种神经网络设计技巧，最早由ResNet（残差网络）提出。它的核心思想是在网络中引入“跳跃连接”（Skip Connection），将输入直接传递到后面的层，与经过非线性变换的输出相加。通俗来说，就是让网络可以“绕过”某些层，直接传递信息。</p>
+
+<h3>底层原理</h3>
+
+<p>残差连接的工作原理：
+- 数学表达：假设某一层的输入为x，非线性变换为F(x)，则残差连接的输出为F(x) + x。
+- 解决梯度消失/爆炸：在深度网络中，反向传播时梯度可能因连续乘法而变得极小（消失）或极大（爆炸）。残差连接通过加法操作（而非乘法）传递梯度，缓解这一问题。
+- 网络退化问题：实验表明，单纯增加网络深度可能导致性能下降（退化）。残差连接允许网络学习恒等映射（即F(x)=0），从而至少保持与浅层网络相同的性能。
+- 案例说明：在ResNet中，残差块（Residual Block）通过跳跃连接将输入直接加到输出上，使得网络可以轻松学习到残差F(x) = H(x) - x，而非直接学习H(x)。</p>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>残差连接的变体：如Pre-activation ResNet（将激活函数移到卷积层前）、DenseNet（密集连接，将所有前面层的输出拼接）。</li>
+<li>常见追问：残差连接与普通网络的区别、为什么残差连接能训练更深的网络、残差连接在Transformer中的应用（如BERT中的Add &amp; Norm层）。</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 示例：残差块的简化实现（基于PyTorch）</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch.nn</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nn</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">ResidualBlock</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">in_channels</span><span class="p">,</span> <span class="n">out_channels</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">conv1</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Conv2d</span><span class="p">(</span><span class="n">in_channels</span><span class="p">,</span> <span class="n">out_channels</span><span class="p">,</span> <span class="n">kernel_size</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">conv2</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Conv2d</span><span class="p">(</span><span class="n">out_channels</span><span class="p">,</span> <span class="n">out_channels</span><span class="p">,</span> <span class="n">kernel_size</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">relu</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">ReLU</span><span class="p">()</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">):</span>
+        <span class="n">residual</span> <span class="o">=</span> <span class="n">x</span>  <span class="c1"># 保存输入</span>
+        <span class="n">out</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">relu</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">conv1</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
+        <span class="n">out</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">conv2</span><span class="p">(</span><span class="n">out</span><span class="p">)</span>
+        <span class="n">out</span> <span class="o">+=</span> <span class="n">residual</span>  <span class="c1"># 残差连接</span>
+        <span class="n">out</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">relu</span><span class="p">(</span><span class="n">out</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">out</span>
+
+<span class="c1"># 实际使用中，残差连接广泛应用于ResNet、Transformer等模型</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>答题框架：先定义残差连接（What），再解释其解决的问题（Why），然后说明实现方式（How），最后举例。</li>
+<li>注意事项：强调残差连接的实用价值（如训练更深网络），避免过度数学化。</li>
+</ul>
+
+<p>'simple_answer': '"残差连接是一种让网络可以跳过某些层的设计，比如在ResNet中，输入会直接加到输出上。这样做的好处是能缓解梯度消失问题，让网络更容易训练，尤其是深度网络。简单说，它让网络可以选择‘抄近路’，避免信息在多层传递后丢失或变形。"'
+}</p>
+
+<p>{
+'question': '项目中出现高并发问题怎么解决',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察对高并发场景的系统设计能力。面试官想评估：
+- 你是否理解高并发的常见问题（如性能瓶颈、资源竞争）。
+- 你能否针对不同层次（前端、后端、数据库）提出解决方案。
+- 你是否了解现代技术栈（如缓存、消息队列、分布式系统）的应用。</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>高并发指系统在短时间内处理大量请求的能力。常见问题包括响应延迟、服务崩溃、数据不一致等。</p>
+
+<h3>底层原理</h3>
+
+<p>分层解决方案：
+1. <strong>前端优化</strong>：
+   - 静态资源CDN加速：将CSS/JS/图片等分发到边缘节点。
+   - 请求合并与懒加载：减少请求次数（如Webpack打包、图片懒加载）。
+2. <strong>后端优化</strong>：
+   - 负载均衡：通过Nginx、Kubernetes等分散流量到多台服务器。
+   - 异步处理：使用消息队列（如Kafka、RabbitMQ）解耦耗时操作。
+   - 限流熔断：通过令牌桶/漏桶算法（如Redis + Lua）限制请求速率。
+3. <strong>数据库优化</strong>：
+   - 读写分离：主库写，从库读（如MySQL主从复制）。
+   - 分库分表：按业务或哈希拆分数据（如ShardingSphere）。
+   - 缓存层：Redis缓存热点数据，减少数据库压力。</p>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>无状态设计：便于水平扩展（如JWT替代Session）。</li>
+<li>分布式锁：解决资源竞争（如Redis SETNX或Zookeeper）。</li>
+<li>常见追问：如何保证缓存与数据库一致性（先更新DB再删缓存）、CAP理论的选择。</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 示例：Redis + Lua实现限流</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">redis</span>
+
+<span class="n">r</span> <span class="o">=</span> <span class="n">redis</span><span class="o">.</span><span class="n">StrictRedis</span><span class="p">()</span>
+
+<span class="n">lua_script</span> <span class="o">=</span> <span class="s2">&quot;&quot;&quot;</span>
+<span class="s2">local key = KEYS[1]</span>
+<span class="s2">local limit = tonumber(ARGV[1])</span>
+<span class="s2">local current = tonumber(redis.call(&#39;get&#39;, key) or &quot;0&quot;)</span>
+<span class="s2">if current + 1 &gt; limit then</span>
+<span class="s2">    return 0</span>
+<span class="s2">else</span>
+<span class="s2">    redis.call(&#39;INCR&#39;, key)</span>
+<span class="s2">    redis.call(&#39;EXPIRE&#39;, key, ARGV[2])</span>
+<span class="s2">    return 1</span>
+<span class="s2">end</span>
+<span class="s2">&quot;&quot;&quot;</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">is_allowed</span><span class="p">(</span><span class="n">user_id</span><span class="p">,</span> <span class="n">limit</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">expire</span><span class="o">=</span><span class="mi">60</span><span class="p">):</span>
+    <span class="n">key</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;rate_limit:</span><span class="si">{</span><span class="n">user_id</span><span class="si">}</span><span class="s2">&quot;</span>
+    <span class="k">return</span> <span class="n">r</span><span class="o">.</span><span class="n">eval</span><span class="p">(</span><span class="n">lua_script</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">limit</span><span class="p">,</span> <span class="n">expire</span><span class="p">)</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>答题框架：按系统层次（前端→后端→数据）逐层分析，结合具体技术。</li>
+<li>注意事项：避免空谈理论，需举例实际工具（如Nginx、Redis）。</li>
+</ul>
+
+<p>'simple_answer': '"解决高并发要从系统设计入手。比如前端用CDN和懒加载减少请求；后端加负载均衡和消息队列分流；数据库做读写分离和缓存。我们之前用Redis限流和MySQL分表，把QPS从1k提升到10k。核心思路就是分层优化加横向扩展。"'
+}</p>
+
+<p>{
+'question': '怎么从100万条数据选取高质量数据',
+'response': '## 1. 问题拆解与考察核心
+这道题考察数据清洗和特征工程的实战能力。面试官想评估：
+- 你对数据质量问题的敏感度（如缺失值、噪声、偏差）。
+- 你能否结合业务场景定义“高质量”标准。
+- 你是否掌握现代数据处理工具（如Spark、Pandas）和算法（如主动学习）。</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>高质量数据通常指具有代表性、准确性、一致性的数据。筛选方法需结合具体任务（如分类、推荐）。</p>
+
+<h3>底层原理</h3>
+
+<ol>
+<li><strong>自动化筛选</strong>：
+<ul>
+<li>规则过滤：基于业务逻辑（如去除价格异常的商品）。</li>
+<li>模型打分：用简单模型（如Isolation Forest）检测异常值。</li>
+<li>嵌入聚类：通过BERT等模型提取特征后聚类，选取类心附近样本。</li>
+</ul></li>
+<li><strong>半自动化方法</strong>：
+<ul>
+<li>主动学习：让模型优先学习不确定性高的样本（如用PyTorch的Bayesian网络）。</li>
+<li>众包标注：对争议数据人工复核（如Amazon Mechanical Turk）。</li>
+</ul></li>
+<li><strong>最新技术</strong>：
+<ul>
+<li>数据蒸馏：用少量高质量数据生成合成数据（如Diffusion Model）。</li>
+<li>联邦学习：跨源数据质量评估（如Google的TensorFlow Federated）。</li>
+</ul></li>
+</ol>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>数据版本控制（如DVC）：追踪数据变更。</li>
+<li>常见追问：如何处理类别不平衡、冷启动问题。</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 示例：用PySpark筛选高质量电商评论</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pyspark.sql</span><span class="w"> </span><span class="kn">import</span> <span class="n">functions</span> <span class="k">as</span> <span class="n">F</span>
+
+<span class="n">df</span> <span class="o">=</span> <span class="n">spark</span><span class="o">.</span><span class="n">read</span><span class="o">.</span><span class="n">parquet</span><span class="p">(</span><span class="s2">&quot;reviews.parquet&quot;</span><span class="p">)</span>
+
+<span class="c1"># 规则筛选：长度&gt;10且非垃圾内容</span>
+<span class="n">high_quality</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span>
+    <span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">length</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">&quot;text&quot;</span><span class="p">))</span> <span class="o">&gt;</span> <span class="mi">10</span><span class="p">)</span> <span class="o">&amp;</span>
+    <span class="p">(</span><span class="o">~</span><span class="n">F</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">&quot;text&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">contains</span><span class="p">(</span><span class="s2">&quot;广告&quot;</span><span class="p">))</span> <span class="o">&amp;</span>
+    <span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">&quot;rating&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">between</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
+<span class="p">)</span>
+
+<span class="c1"># 模型筛选：用预训练模型计算文本质量分</span>
+<span class="c1"># （需部署NLP模型为UDF，此处简化为伪代码）</span>
+<span class="c1"># df.withColumn(&quot;quality_score&quot;, model_udf(&quot;text&quot;)) \</span>
+<span class="c1">#   .filter(F.col(&quot;quality_score&quot;) &gt; 0.8)</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>答题框架：先定义质量指标（如准确率、覆盖率），再分步骤说明技术方案。</li>
+<li>注意事项：强调业务适配性（如医疗数据需严格校验）。</li>
+</ul>
+
+<p>'simple_answer': '"我们会分三步走：先用业务规则粗筛（比如去掉缺失关键字段的数据）；然后用模型打分，比如用BERT判断文本质量；最后对边界case人工抽查。最近我们还尝试用聚类找代表性样本，效果不错。关键是要根据任务目标定义什么是‘高质量’。"'
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

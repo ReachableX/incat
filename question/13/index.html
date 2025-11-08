@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">（2）数据处理：你的pdf文档里面的化学公式或者分子式怎么解析</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '如何解析PDF文档中的化学公式或分子式？',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察对文档解析和化学信息提取技术的理解。面试官想评估：
+- 你是否了解PDF文档的结构特点和解析难点
+- 你能否掌握化学公式/分子式的特殊表示方法
+- 你对当前主流解析工具和AI解决方案的熟悉程度</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>PDF文档中的化学内容通常以两种形式存在：
+1. 文本形式：如简单的分子式"H2O"
+2. 图像形式：复杂的结构式/反应方程式（通过LaTeX或化学绘图软件生成）</p>
+
+<h3>底层原理</h3>
+
+<p>解析技术路线：
+1. <strong>文本提取</strong>：
+   - 使用PDF解析库（如PyPDF2、pdfminer）提取文本内容
+   - 通过正则表达式匹配化学式模式（如"C[0-9]+H[0-9]+"）
+   - 局限性：无法处理排版复杂的公式或图形化结构</p>
+
+<ol start="2">
+<li><p><strong>图像识别</strong>：</p>
+
+<ul>
+<li>使用OCR技术（如Tesseract）处理PDF渲染的图像</li>
+<li>化学专用工具：
+<ul>
+<li>OSRA（光学结构识别软件）：将化学结构图像转为SMILES表达式</li>
+<li>ChemSpot：从文本中识别化学实体</li>
+</ul></li>
+<li>深度学习方案：
+<ul>
+<li>使用CNN+Transformer模型识别化学结构图（最新研究如2023年《Journal of Cheminformatics》提出的ChemGrapher）</li>
+</ul></li>
+</ul></li>
+<li><p><strong>混合解析</strong>：</p>
+
+<ul>
+<li>结合PDFMiner（文本）和OpenCV（图像检测）</li>
+<li>对文本区域使用化学命名实体识别（NER）</li>
+<li>对图像区域使用化学结构识别模型</li>
+</ul></li>
+</ol>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>化学标记语言：SMILES/InChI等标准表示法</li>
+<li>最新进展：Google DeepMind的AlphaFold3已展示对化学结构的强大解析能力</li>
+<li>常见追问：如何处理手性分子等复杂结构的识别</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 示例：使用PyPDF2和RDKit的混合解析方案</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">PyPDF2</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">rdkit</span><span class="w"> </span><span class="kn">import</span> <span class="n">Chem</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">rdkit.Chem</span><span class="w"> </span><span class="kn">import</span> <span class="n">Draw</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">extract_chemicals</span><span class="p">(</span><span class="n">pdf_path</span><span class="p">):</span>
+    <span class="n">chemicals</span> <span class="o">=</span> <span class="p">[]</span>
+
+    <span class="c1"># 文本提取</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">pdf_path</span><span class="p">,</span> <span class="s1">&#39;rb&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="n">reader</span> <span class="o">=</span> <span class="n">PyPDF2</span><span class="o">.</span><span class="n">PdfReader</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">page</span> <span class="ow">in</span> <span class="n">reader</span><span class="o">.</span><span class="n">pages</span><span class="p">:</span>
+            <span class="n">text</span> <span class="o">=</span> <span class="n">page</span><span class="o">.</span><span class="n">extract_text</span><span class="p">()</span>
+            <span class="c1"># 匹配简单分子式</span>
+            <span class="n">matches</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">finditer</span><span class="p">(</span><span class="sa">r</span><span class="s1">&#39;([A-Z][a-z]?\d*)+&#39;</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">match</span> <span class="ow">in</span> <span class="n">matches</span><span class="p">:</span>
+                <span class="k">try</span><span class="p">:</span>
+                    <span class="n">mol</span> <span class="o">=</span> <span class="n">Chem</span><span class="o">.</span><span class="n">MolFromSmiles</span><span class="p">(</span><span class="n">match</span><span class="o">.</span><span class="n">group</span><span class="p">())</span>
+                    <span class="k">if</span> <span class="n">mol</span><span class="p">:</span> <span class="n">chemicals</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">match</span><span class="o">.</span><span class="n">group</span><span class="p">())</span>
+                <span class="k">except</span><span class="p">:</span>
+                    <span class="k">continue</span>
+
+    <span class="c1"># 图像处理（伪代码）</span>
+    <span class="c1"># 需配合OpenCV和OSRA等工具实现</span>
+    <span class="c1"># imgs = extract_images_from_pdf(pdf_path)</span>
+    <span class="c1"># for img in imgs:</span>
+    <span class="c1">#     smiles = osra_recognize(img)</span>
+    <span class="c1">#     chemicals.append(smiles)</span>
+
+    <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">chemicals</span><span class="p">))</span>
+
+<span class="c1"># 实际工程中建议使用专业工具如ChemDataExtractor</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>答题框架：先说PDF解析难点→分文本/图像两种方案→介绍专业工具→强调混合方法优势</li>
+<li>注意事项：要区分学术论文解析（LaTeX公式多）和工业文档（扫描件多）的不同处理方式</li>
+<li>加分点：提及最新的AI解决方案（如使用Diffusion模型生成分子结构）',</li>
+</ul>
+
+<p>'simple_answer': '"解析PDF中的化学内容主要分两种情况：对于文本形式的简单分子式，可以用PyPDF2提取文本后正则匹配；对于复杂的结构式图像，需要OSRA这类化学专用OCR或深度学习模型。现在最先进的方案是结合文本解析和图像识别，比如先用PDFMiner提取文本区域，再用OpenCV检测图像区域分别处理。如果是学术论文，还可以关注LaTeX源码中的化学宏包信息。"'
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

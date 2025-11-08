@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">"1.介绍一下最近的项目
+2.怎么解决大模型幻觉问题
+3.高并发问题怎么解决</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '1.介绍一下最近的项目',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察你的项目经验和技术能力。面试官想了解：
+- 你实际参与的项目背景、目标和成果
+- 你在项目中的具体职责和技术贡献
+- 你解决问题的思路和方法论
+- 项目中的技术难点和你的解决方案</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>介绍项目时应该包含以下要素：
+1. 项目背景：为什么做这个项目，解决什么问题
+2. 你的角色：在项目中承担什么职责
+3. 技术方案：使用了哪些关键技术
+4. 项目成果：取得了什么效果
+5. 个人贡献：你的具体工作和技术亮点</p>
+
+<h3>底层原理</h3>
+
+<p>建议采用STAR法则：
+- Situation：项目背景
+- Task：你的任务
+- Action：采取的行动
+- Result：取得的结果</p>
+
+<h3>延伸知识点</h3>
+
+<p>常见追问方向：
+- 项目中最具挑战性的部分
+- 如果重做项目会改进哪些地方
+- 团队协作中的角色和沟通方式</p>
+
+<h2>3. 实践应用</h2>
+
+<p>示例回答框架：
+"我最近参与的是基于LLM的智能客服系统开发。项目目标是提升客服响应速度和准确率。我负责对话理解模块，使用BERT+BiLSTM模型实现意图识别，准确率达到92%。主要挑战是处理用户口语化表达，我们通过数据增强和对抗训练提升了模型鲁棒性。最终系统上线后客服效率提升40%。"</p>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>重点突出技术难点和解决方案</li>
+<li>用量化数据说明成果</li>
+<li>展示技术深度和思考过程</li>
+<li>准备1-2个具体的技术细节供追问',
+'simple_answer': '"我最近负责一个基于大模型的智能客服项目，主要解决传统客服响应慢的问题。我主导开发了意图识别模块，通过改进BERT模型和增加数据增强策略，将准确率从85%提升到92%。项目上线后客户满意度提高了30%。过程中最大的挑战是处理用户的各种口语化表达，我们通过设计特定的数据清洗流程解决了这个问题。"'
+}</li>
+</ul>
+
+<p>{
+'question': '2.怎么解决大模型幻觉问题',
+'response': '## 1. 问题拆解与考察核心
+这道题考察对大模型局限性的理解和解决能力。面试官想评估：
+- 你是否理解幻觉问题的本质和成因
+- 你掌握哪些实际可行的解决方案
+- 你对前沿技术动态的了解程度</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>大模型幻觉(Hallucination)指模型生成与事实不符或毫无根据的内容。主要表现为：
+1. 事实性错误
+2. 逻辑矛盾
+3. 虚构不存在的信息</p>
+
+<h3>底层原理</h3>
+
+<p>产生原因：
+1. 训练数据噪声
+2. 概率生成机制
+3. 缺乏事实核查能力</p>
+
+<p>解决方案：
+1. 数据层面：
+   - 高质量数据清洗
+   - 知识图谱增强
+2. 模型层面：
+   - 检索增强生成(RAG)
+   - 约束解码
+3. 后处理层面：
+   - 事实核查
+   - 可信度评分</p>
+
+<h3>延伸知识点</h3>
+
+<p>前沿技术：
+1. OpenAI的WebGPT
+2. Anthropic的Constitutional AI
+3. Google的LaMDA事实核查机制</p>
+
+<h2>3. 实践应用</h2>
+
+<p>python</p>
+
+<h1>伪代码示例：检索增强生成</h1>
+
+<p>from transformers import pipeline
+from retrieval_system import search_knowledge_base</p>
+
+<p>rag_pipeline = pipeline("text-generation", model="gpt-3")</p>
+
+<p>def generate_with_retrieval(prompt):
+    relevant_info = search_knowledge_base(prompt)  # 检索相关知识
+    augmented_prompt = f"{prompt}\n参考信息:{relevant_info}"
+    return rag_pipeline(augmented_prompt)</p>
+
+<p>工程实践：
+1. 部署实时检索系统
+2. 构建可信知识库
+3. 实现多轮验证机制</p>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>从数据、模型、系统多维度回答</li>
+<li>提及具体技术如RAG</li>
+<li>展示对行业解决方案的了解</li>
+<li>强调工程落地可行性',
+'simple_answer': '"解决大模型幻觉问题需要多管齐下。首先可以通过检索增强生成(RAG)技术，在回答时实时检索可信知识库；其次在训练阶段加入知识图谱增强；最后部署后处理校验模块。比如我们项目就结合了ElasticSearch检索和BERT校验器，将事实错误率降低了60%。目前行业前沿的WebGPT等方案也值得借鉴。"'
+}</li>
+</ul>
+
+<p>{
+'question': '3.高并发问题怎么解决',
+'response': '## 1. 问题拆解与考察核心
+这道题考察分布式系统设计能力。面试官想评估：
+- 你对高并发场景的理解
+- 你掌握的解决方案和技术栈
+- 对新技术趋势的把握</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>高并发指系统同时处理大量请求的能力。关键指标：
+1. QPS(每秒查询数)
+2. 响应时间
+3. 系统吞吐量</p>
+
+<h3>底层原理</h3>
+
+<p>解决方案分层：
+1. 前端：
+   - CDN加速
+   - 请求合并
+2. 后端：
+   - 微服务架构
+   - 异步处理
+3. 数据层：
+   - 读写分离
+   - 分库分表
+4. 缓存：
+   - 多级缓存
+   - 热点探测</p>
+
+<h3>延伸知识点</h3>
+
+<p>2023年新技术：
+1. 服务网格(Service Mesh)
+2. 云原生弹性伸缩
+3. Rust高性能中间件
+4. 边缘计算</p>
+
+<h2>3. 实践应用</h2>
+
+<p>架构示例：
+1. 接入层：Nginx+LB
+2. 服务层：K8s自动扩缩容
+3. 缓存层：Redis集群+本地缓存
+4. 数据层：TiDB分布式数据库</p>
+
+<p>python</p>
+
+<h1>伪代码：限流实现</h1>
+
+<p>from fastapi import FastAPI
+from fastapi.middleware import Middleware
+from slowapi import Limiter
+from slowapi.util import get_remote_address</p>
+
+<p>app = FastAPI()
+limiter = Limiter(key_func=get_remote_address)
+app.state.limiter = limiter</p>
+
+<p>@app.get("/api")
+@limiter.limit("100/minute")  # 每分钟100次限流
+async def api_endpoint():
+    return {"message": "success"}</p>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>分层讲解解决方案</li>
+<li>结合具体技术栈</li>
+<li>展示系统思维</li>
+<li>提及新技术趋势',
+'simple_answer': '"解决高并发需要全链路优化。前端用CDN和静态化减少请求；服务层采用K8s自动扩缩容和熔断降级；数据层用Redis集群+分库分表。比如我们最近的项目通过引入Service Mesh和Rust编写的网关，QPS从1万提升到10万。同时要关注云原生和边缘计算等新趋势。"'
+}</li>
+</ul>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

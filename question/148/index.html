@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">9-检索到的上下文与用户问题拼接以后交给上下文有没有遇到超出大模型的窗口大小范围的情况？</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '检索到的上下文与用户问题拼接以后交给上下文有没有遇到超出大模型的窗口大小范围的情况？',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察对大模型（如GPT-4、Claude等）上下文窗口限制的理解，以及实际应用中如何处理超长文本。面试官想评估：
+- 你是否了解主流大模型的上下文窗口限制及其影响
+- 你对长文本处理技术的掌握程度（如分块、摘要、滑动窗口等）
+- 你是否有实际工程经验解决这类问题</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>上下文窗口（Context Window）是指大模型单次处理的最大token数量限制。例如：
+- GPT-4 Turbo：128K tokens
+- Claude 3：200K tokens
+- LLaMA 2：4K tokens
+当输入文本超过这个限制时，模型无法完整处理所有信息。</p>
+
+<h3>底层原理</h3>
+
+<ol>
+<li><p>技术限制原因：</p>
+
+<ul>
+<li>计算复杂度：注意力机制的计算量随序列长度平方级增长（O(n²)）</li>
+<li>显存限制：长序列需要更多GPU显存存储中间状态</li>
+<li>训练数据：大多数模型在固定长度文本上训练</li>
+</ul></li>
+<li><p>最新解决方案（2024年）：</p>
+
+<ul>
+<li>滑动窗口注意力（如Longformer）</li>
+<li>内存压缩技术（如Memorizing Transformers）</li>
+<li>分块处理+摘要递归（如GPT-4 Turbo处理长文档）</li>
+</ul></li>
+</ol>
+
+<h3>延伸知识点</h3>
+
+<p>常见处理超长文本的方法：
+1. 文本分块（Chunking）：
+   - 按固定大小分割文本
+   - 保留重叠部分维持上下文连贯性</p>
+
+<ol start="2">
+<li><p>层次化处理：</p>
+
+<ul>
+<li>先对每块生成摘要</li>
+<li>再对摘要进行最终处理</li>
+</ul></li>
+<li><p>向量检索：</p>
+
+<ul>
+<li>将文本存入向量数据库</li>
+<li>只检索相关片段输入模型</li>
+</ul></li>
+</ol>
+
+<h2>3. 实践应用</h2>
+
+<p>python</p>
+
+<h1>示例：处理超长文本的分块策略</h1>
+
+<p>from transformers import AutoTokenizer</p>
+
+<p>tokenizer = AutoTokenizer.from_pretrained("gpt-4")</p>
+
+<p>def process_long_text(text, max_tokens=128000):
+    """
+    处理超长文本的分块示例
+    """
+    chunks = []
+    current_chunk = []
+    current_length = 0</p>
+
+<pre><code># 按句子分割（实际工程中可能用更复杂的分割逻辑）
+sentences = text.split('. ')
+
+for sentence in sentences:
+    sentence_tokens = len(tokenizer.tokenize(sentence))
+    if current_length + sentence_tokens &gt; max_tokens:
+        chunks.append('. '.join(current_chunk))
+        current_chunk = [sentence]
+        current_length = sentence_tokens
+    else:
+        current_chunk.append(sentence)
+        current_length += sentence_tokens
+
+if current_chunk:
+    chunks.append('. '.join(current_chunk))
+
+return chunks
+</code></pre>
+
+<h1>实际工程中可能结合向量检索</h1>
+
+<h1>from langchain.text_splitter import RecursiveCharacterTextSplitter</h1>
+
+<h1>splitter = RecursiveCharacterTextSplitter(chunk_size=4000, chunk_overlap=200)</h1>
+
+<p>工程场景：在构建RAG（检索增强生成）系统时，这是常见挑战。需要根据具体模型选择分块策略，并可能结合摘要和元数据存储。</p>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>答题框架：先说明窗口限制的存在，再解释原因，最后给出解决方案</li>
+<li>注意事项：提及具体模型的token限制（如GPT-4 Turbo的128K），展示对行业动态的了解</li>
+<li>加分项：讨论不同场景下的选择（如法律文档需要更大重叠，对话系统可能需要记忆机制）',
+'simple_answer': '"是的，在实际应用中经常会遇到超出模型上下文窗口的情况。比如GPT-4 Turbo最多处理128K tokens，更长的文档就需要特殊处理。我们通常的做法是：1）把文本分割成适当大小的块；2）处理每块时保留部分重叠内容维持上下文；3）对特别长的文档可能先做摘要再处理。现在也有一些新技术像滑动窗口注意力可以部分解决这个问题，但在工程实现上分块处理仍然是最常用的方法。"'
+}</li>
+</ul>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

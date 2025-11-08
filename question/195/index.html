@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">你们用的是什么模型，怎么进行本地部署的？用的是什么方式？</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '你们用的是什么模型，怎么进行本地部署的？用的是什么方式？',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察候选人对当前主流AI模型及部署实践的了解，面试官关注：
+- 对工业界常用模型（如LLaMA、ChatGLM、GPT等）的熟悉程度
+- 本地部署的技术选型能力（框架、硬件适配等）
+- 工程化落地的具体方案（量化、服务化等）</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>当前主流本地部署的模型主要分为两类：
+1. <strong>开源模型</strong>：如Meta的LLaMA系列（需申请许可）、清华ChatGLM3、Mistral等，支持商用或研究使用
+2. <strong>API轻量化模型</strong>：如OpenAI的GPT-3.5-turbo可部署为本地API代理</p>
+
+<h3>底层原理</h3>
+
+<p>本地部署关键技术：
+- <strong>模型格式</strong>：常用GGUF（GPT-Generated Unified Format）或Hugging Face的safetensors格式
+- <strong>推理框架</strong>：
+  - llama.cpp：专为CPU优化的轻量级推理框架
+  - vLLM：支持GPU的高吞吐量服务框架
+  - TensorRT-LLM：NVIDIA官方高性能推理库
+- <strong>量化技术</strong>：将FP32模型转为INT4/INT8降低显存占用（如AWQ、GPTQ算法）</p>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li><strong>硬件适配</strong>：CPU部署推荐使用AVX2指令集优化，GPU需注意CUDA版本兼容性</li>
+<li><strong>服务化方案</strong>：可通过FastAPI封装REST接口或使用WebSocket实现流式响应</li>
+<li><strong>常见问题</strong>：OOM（显存不足）处理方案包括模型切片、动态加载等</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<p>以部署ChatGLM3-6B为例的典型流程：</p>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 1. 安装基础环境（推荐使用conda）</span>
+<span class="n">conda</span> <span class="n">create</span> <span class="o">-</span><span class="n">n</span> <span class="n">glm</span> <span class="n">python</span><span class="o">=</span><span class="mf">3.10</span>
+<span class="n">conda</span> <span class="n">activate</span> <span class="n">glm</span>
+<span class="n">pip</span> <span class="n">install</span> <span class="n">torch</span><span class="o">==</span><span class="mf">2.1.1</span> <span class="n">transformers</span><span class="o">==</span><span class="mf">4.33.3</span>
+
+<span class="c1"># 2. 模型下载与转换</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">transformers</span><span class="w"> </span><span class="kn">import</span> <span class="n">AutoModelForCausalLM</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">AutoModelForCausalLM</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span>
+    <span class="s2">&quot;THUDM/chatglm3-6b&quot;</span><span class="p">,</span>
+    <span class="n">trust_remote_code</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">device_map</span><span class="o">=</span><span class="s2">&quot;auto&quot;</span>  <span class="c1"># 自动分配GPU/CPU</span>
+<span class="p">)</span>
+
+<span class="c1"># 3. 量化部署（4bit量化示例）</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">quantize</span><span class="p">(</span><span class="n">bits</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">kernel_file</span><span class="o">=</span><span class="s2">&quot;quant_kernel.so&quot;</span><span class="p">)</span>
+
+<span class="c1"># 4. 启动推理服务</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fastapi</span><span class="w"> </span><span class="kn">import</span> <span class="n">FastAPI</span>
+<span class="n">app</span> <span class="o">=</span> <span class="n">FastAPI</span><span class="p">()</span>
+<span class="nd">@app</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="s2">&quot;/chat&quot;</span><span class="p">)</span>
+<span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">chat</span><span class="p">(</span><span class="n">prompt</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
+    <span class="n">response</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">chat</span><span class="p">(</span><span class="n">prompt</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">{</span><span class="s2">&quot;response&quot;</span><span class="p">:</span> <span class="n">response</span><span class="p">}</span>
+</code></pre>
+</div>
+
+<p>工业级部署建议：
+- 使用vLLM实现高并发：<code>python -m vllm.entrypoints.api_server --model THUDM/chatglm3-6b</code>
+- 通过Docker容器化：制作包含CUDA和模型权重的镜像</p>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>回答框架：先说明模型类型 -> 部署方式 -> 优化手段</li>
+<li>技术选型依据：根据硬件条件（有无GPU）、延迟要求、预算等因素说明</li>
+<li>安全提示：注意模型许可证（如LLaMA2需申请）、数据隐私保护</li>
+</ul>
+
+<h2>5. 口语化总结</h2>
+
+<p>"我们主要根据场景需求选择模型，比如对中文任务会优先考虑ChatGLM3，英文任务可能用Mistral。本地部署时通常先做4bit量化减小体积，再用vLLM或llama.cpp框架部署。比如在GPU服务器上，我们会用vLLM启动API服务；在边缘设备则转为GGUF格式用CPU推理。整个过程会特别注意模型许可证和显存优化问题。"'
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

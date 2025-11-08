@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">2.说下在整个rag项目中自己负责哪些内容
+3.详细解释一下其中用到的模型具体作用</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '说下在整个RAG项目中自己负责哪些内容，并详细解释其中用到的模型具体作用',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察：
+- <strong>项目经验真实性</strong>：是否实际参与过RAG（Retrieval-Augmented Generation）项目，角色分工是否合理
+- <strong>技术深度</strong>：对RAG核心组件的理解（检索器、生成模型、数据流设计）
+- <strong>工程能力</strong>：是否具备端到端落地经验（数据处理、模型优化、部署等）</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>RAG（检索增强生成）结合了信息检索和文本生成技术，通过检索相关文档来辅助生成更准确的回答。典型流程：
+1. <strong>检索阶段</strong>：用查询（query）从知识库中检索相关文档
+2. <strong>生成阶段</strong>：将检索结果和查询一起输入生成模型得到最终回答</p>
+
+<h3>典型职责与模型作用（示例回答）</h3>
+
+<h4>2.1 负责内容（根据实际调整）</h4>
+
+<ul>
+<li><strong>数据工程</strong>：
+<ul>
+<li>构建知识库：清洗/分块处理PDF/HTML等非结构化数据（使用LangChain、Unstructured等工具）</li>
+<li>设计embedding策略：测试不同分块大小/重叠窗口对检索效果的影响</li>
+</ul></li>
+<li><strong>检索系统</strong>：
+<ul>
+<li>实现双编码器架构：用Contriever或BGE模型生成文档/查询向量</li>
+<li>优化ANN检索：测试FAISS/HNSW等索引的召回率与延迟平衡</li>
+</ul></li>
+<li><strong>生成模型</strong>：
+<ul>
+<li>微调LLM：使用LLaMA-3或Mistral作为基座，用LoRA适配器注入检索内容</li>
+<li>设计提示模板：控制生成结果与检索片段的相关性（如"基于以下证据回答..."）</li>
+</ul></li>
+<li><strong>系统集成</strong>：
+<ul>
+<li>搭建服务化API：用FastAPI封装检索+生成流水线</li>
+<li>设计缓存策略：对高频查询结果缓存以减少LLM调用</li>
+</ul></li>
+</ul>
+
+<h4>3.1 关键模型与技术（2024最新实践）</h4>
+
+<ol>
+<li><p><strong>检索模型</strong>：</p>
+
+<ul>
+<li><strong>BGE（BAAI General Embedding）</strong>：当前中文检索SOTA模型，支持稠密检索和稀疏检索混合模式</li>
+<li><strong>ColBERTv2</strong>：支持细粒度token级交互的跨编码器，适合高精度小规模检索</li>
+<li><strong>最新趋势</strong>：开始采用小型MoE架构（如Mixtral）作为重排序器（reranker）</li>
+</ul></li>
+<li><p><strong>生成模型</strong>：</p>
+
+<ul>
+<li><strong>Llama-3-70B-Instruct</strong>：当前开源领域最强基座，支持32k上下文窗口</li>
+<li><strong>DeepSeek-MoE</strong>：国产稀疏化模型，推理成本比稠密模型低50%</li>
+<li><strong>关键技巧</strong>：使用DPO（Direct Preference Optimization）对齐人类偏好</li>
+</ul></li>
+<li><p><strong>辅助技术</strong>：</p>
+
+<ul>
+<li><strong>Reranker</strong>：Cohere的rerank-3模型或开源的bge-reranker-large</li>
+<li><strong>Query扩展</strong>：通过GPT-4生成假设性问题（HyDE）提升检索召回</li>
+</ul></li>
+</ol>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 示例：RAG核心流程代码（简化版）</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">transformers</span><span class="w"> </span><span class="kn">import</span> <span class="n">AutoModelForSeq2SeqLM</span><span class="p">,</span> <span class="n">AutoTokenizer</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sentence_transformers</span><span class="w"> </span><span class="kn">import</span> <span class="n">SentenceTransformer</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">faiss</span>
+
+<span class="c1"># 1. 检索阶段</span>
+<span class="n">retriever</span> <span class="o">=</span> <span class="n">SentenceTransformer</span><span class="p">(</span><span class="s1">&#39;BAAI/bge-large-zh-v1.5&#39;</span><span class="p">)</span>
+<span class="n">doc_embeddings</span> <span class="o">=</span> <span class="n">retriever</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="n">docs</span><span class="p">)</span>  <span class="c1"># 预计算文档向量</span>
+<span class="n">index</span> <span class="o">=</span> <span class="n">faiss</span><span class="o">.</span><span class="n">IndexFlatIP</span><span class="p">(</span><span class="mi">768</span><span class="p">)</span>  <span class="c1"># 内积相似度</span>
+<span class="n">index</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">doc_embeddings</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">retrieve</span><span class="p">(</span><span class="n">query</span><span class="p">,</span> <span class="n">top_k</span><span class="o">=</span><span class="mi">3</span><span class="p">):</span>
+    <span class="n">query_embedding</span> <span class="o">=</span> <span class="n">retriever</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="n">query</span><span class="p">)</span>
+    <span class="n">scores</span><span class="p">,</span> <span class="n">indices</span> <span class="o">=</span> <span class="n">index</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="n">query_embedding</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="o">-</span><span class="mi">1</span><span class="p">),</span> <span class="n">top_k</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">[</span><span class="n">docs</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">indices</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span>
+
+<span class="c1"># 2. 生成阶段</span>
+<span class="n">generator</span> <span class="o">=</span> <span class="n">AutoModelForSeq2SeqLM</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span><span class="s2">&quot;meta-llama/Meta-Llama-3-70B-Instruct&quot;</span><span class="p">)</span>
+<span class="n">tokenizer</span> <span class="o">=</span> <span class="n">AutoTokenizer</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span><span class="s2">&quot;meta-llama/Meta-Llama-3-70B-Instruct&quot;</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">generate_answer</span><span class="p">(</span><span class="n">query</span><span class="p">,</span> <span class="n">retrieved_docs</span><span class="p">):</span>
+    <span class="n">context</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">retrieved_docs</span><span class="p">)</span>
+    <span class="n">prompt</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;基于以下证据回答：</span><span class="si">{</span><span class="n">context</span><span class="si">}</span><span class="se">\n</span><span class="s2">问题：</span><span class="si">{</span><span class="n">query</span><span class="si">}</span><span class="s2">&quot;</span>
+    <span class="n">inputs</span> <span class="o">=</span> <span class="n">tokenizer</span><span class="p">(</span><span class="n">prompt</span><span class="p">,</span> <span class="n">return_tensors</span><span class="o">=</span><span class="s2">&quot;pt&quot;</span><span class="p">)</span>
+    <span class="n">outputs</span> <span class="o">=</span> <span class="n">generator</span><span class="o">.</span><span class="n">generate</span><span class="p">(</span><span class="o">**</span><span class="n">inputs</span><span class="p">,</span> <span class="n">max_new_tokens</span><span class="o">=</span><span class="mi">200</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">tokenizer</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="n">outputs</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">skip_special_tokens</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li><strong>STAR法则</strong>：描述项目时强调Situation（业务场景）、Task（你的任务）、Action（技术方案）、Result（量化指标）</li>
+<li><strong>技术选型理由</strong>：解释为什么选择特定模型（如BGE在中文效果优于OpenAI的text-embedding-3）</li>
+<li><strong>避坑经验</strong>：分享遇到的挑战（如文档分块导致的上下文碎片化）和解决方案</li>
+</ul>
+
+<h2>5. 口语化总结</h2>
+
+<p>"我在RAG项目中主要负责三块：首先是搭建知识库，用BGE模型给文档生成向量并建立FAISS索引；然后微调Llama-3模型，让它能结合检索到的内容生成回答；最后把整个流程封装成API服务。其中BGE模型负责快速找到相关文档，Llama-3则像专家一样综合这些信息组织语言。我们还加了reranker提升精度，最终在客户测试中比纯GPT-4方案成本降低60%，准确率提高15%。"'
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

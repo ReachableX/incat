@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">15：为什么用这四种策略
+16：假设文档是怎么做的
+17：重排序和向量检索的差距是什么</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '15：为什么用这四种策略',
+'response': '## 1. 问题拆解与考察核心
+这道题考察对搜索/推荐系统中多策略融合的理解，面试官想评估：
+- 你是否理解不同策略的互补性（如召回率与精度的权衡）
+- 能否解释策略组合的工程意义（覆盖不同用户需求或场景）
+- 对策略选择背后的数据驱动思维是否清晰</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>四种典型策略（假设为：倒排索引、向量检索、规则过滤、协同过滤）各自解决不同问题：
+- 倒排索引：快速定位关键词匹配的文档（高召回）
+- 向量检索：捕捉语义相似性（解决词汇不匹配问题）
+- 规则过滤：硬性条件筛选（如时效性、地域限制）
+- 协同过滤：利用用户行为相似性推荐</p>
+
+<h3>底层原理</h3>
+
+<p>组合原因：
+1. <strong>召回率与精度平衡</strong>：倒排索引保证召回率，向量检索提升精度
+2. <strong>场景覆盖</strong>：规则过滤处理业务约束（如未成年内容过滤），协同过滤解决冷启动
+3. <strong>鲁棒性</strong>：单一策略易受攻击（如关键词堆砌），多策略可交叉验证
+4. <strong>数据驱动</strong>：通过AB测试确定各策略权重（例：电商搜索中向量检索权重高于新闻搜索）</p>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>策略融合方式：加权求和、级联过滤、混合排序</li>
+<li>常见追问：如何动态调整策略权重？多策略的线上性能如何保障？</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 伪代码示例：多策略融合排序</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">hybrid_ranking</span><span class="p">(</span><span class="n">query</span><span class="p">,</span> <span class="n">user</span><span class="p">):</span>
+    <span class="c1"># 并行执行不同策略</span>
+    <span class="n">inverted_results</span> <span class="o">=</span> <span class="n">inverted_index</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="n">query</span><span class="p">)</span>
+    <span class="n">vector_results</span> <span class="o">=</span> <span class="n">vector_db</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="n">query_embedding</span><span class="p">)</span>
+    <span class="n">filtered</span> <span class="o">=</span> <span class="n">rule_engine</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">inverted_results</span> <span class="o">+</span> <span class="n">vector_results</span><span class="p">)</span>
+
+    <span class="c1"># 特征融合（假设已训练好模型）</span>
+    <span class="n">features</span> <span class="o">=</span> <span class="n">extract_features</span><span class="p">(</span><span class="n">filtered</span><span class="p">,</span> <span class="n">user</span><span class="p">)</span>
+    <span class="n">final_scores</span> <span class="o">=</span> <span class="n">ranking_model</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">features</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">sort_by_score</span><span class="p">(</span><span class="n">filtered</span><span class="p">,</span> <span class="n">final_scores</span><span class="p">)</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>答题框架：分策略说明功能 → 解释组合必要性 → 举例实际场景</li>
+<li>注意事项：避免空谈"多样性"，要结合具体技术指标（如Recall@K）</li>
+</ul>
+
+<p>simple_answer: "四种策略分别解决不同问题：倒排索引保证快速召回，向量检索理解语义，规则过滤满足业务要求，协同过滤利用用户行为。组合使用既能覆盖更多结果，又能提升结果相关性。比如电商搜索会先用倒排索引召回商品，再用向量检索找到'红色连衣裙'的相似款，最后用规则排除缺货商品。"'
+}</p>
+
+<p>{
+'question': '16：假设文档是怎么做的',
+'response': '## 1. 问题拆解与考察核心
+此题考察对搜索系统预处理阶段的理解，重点关注：
+- 文档预处理流水线的设计能力
+- 对文本特征提取技术的掌握
+- 工程实现中的细节处理（如性能优化）</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>假设文档（Document Processing）指将原始数据（HTML/PDF等）转化为可检索结构的流程，通常包括：
+1. <strong>文本提取</strong>：从原始格式剥离文本（如Apache Tika解析PDF）
+2. <strong>清洗归一化</strong>：去除广告代码、统一编码格式
+3. <strong>字段划分</strong>：拆分标题/正文/元数据（如<meta>标签）
+4. <strong>特征提取</strong>：分词、实体识别、生成嵌入向量</p>
+
+<h3>底层原理</h3>
+
+<p>关键技术点：
+- <strong>分布式处理</strong>：使用MapReduce/Spark处理海量文档
+- <strong>增量更新</strong>：通过文档指纹（如SimHash）检测内容变更
+- <strong>质量过滤</strong>：剔除低质文档（如内容重复率&gt;90%）
+- <strong>实时性保障</strong>：优先处理高价值文档（如新闻站点）</p>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>常见追问：如何处理非结构化数据？多语言文档怎么处理？</li>
+<li>最新实践：LLM用于文档摘要生成（如用GPT-3.5提取关键信息）</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 文档处理流水线示例</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">DocumentProcessor</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">parser</span> <span class="o">=</span> <span class="n">Parser</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">cleaner</span> <span class="o">=</span> <span class="n">RegexCleaner</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">embedder</span> <span class="o">=</span> <span class="n">SentenceTransformer</span><span class="p">()</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">process</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">raw_doc</span><span class="p">):</span>
+        <span class="c1"># 文本提取与清洗</span>
+        <span class="n">text</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">parser</span><span class="o">.</span><span class="n">extract</span><span class="p">(</span><span class="n">raw_doc</span><span class="p">)</span>
+        <span class="n">clean_text</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cleaner</span><span class="o">.</span><span class="n">remove_junk</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+
+        <span class="c1"># 结构化字段</span>
+        <span class="n">fields</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s2">&quot;title&quot;</span><span class="p">:</span> <span class="n">extract_title</span><span class="p">(</span><span class="n">clean_text</span><span class="p">),</span>
+            <span class="s2">&quot;body&quot;</span><span class="p">:</span> <span class="n">clean_text</span><span class="p">,</span>
+            <span class="s2">&quot;entities&quot;</span><span class="p">:</span> <span class="n">NER_model</span><span class="p">(</span><span class="n">clean_text</span><span class="p">),</span>
+            <span class="s2">&quot;vector&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">embedder</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="n">clean_text</span><span class="p">)</span>
+        <span class="p">}</span>
+        <span class="k">return</span> <span class="n">fields</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>答题框架：按处理阶段分层说明 → 强调技术选型依据 → 指出难点和解决方案</li>
+<li>加分项：提及近实时处理（Near Real-Time）的实现方案</li>
+</ul>
+
+<p>simple_answer: "假设文档处理就像食材预处理，分三步：1) 用解析器提取文本，就像从龙虾壳里取肉；2) 清洗去掉HTML标签等杂质；3) 结构化处理，比如分出标题、正文，再用NLP模型提取实体和生成向量。现在还会用大模型自动生成摘要，让搜索结果更直观。"'
+}</p>
+
+<p>{
+'question': '17：重排序和向量检索的差距是什么',
+'response': '## 1. 问题拆解与考察核心
+此题考察对搜索系统两阶段排序的理解，重点评估：
+- 对传统检索与神经检索差异的认知
+- 是否掌握最新混合检索技术趋势
+- 工程落地时的权衡考量</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<ul>
+<li><strong>向量检索</strong>：首轮召回阶段，用稠密向量（如BERT嵌入）计算语义相似性，擅长处理"意思相近但用词不同"的查询</li>
+<li><strong>重排序（Rerank）</strong>：对Top K结果精细排序，通常使用更复杂的模型（如Cross-Encoder）或业务规则</li>
+</ul>
+
+<h3>底层原理</h3>
+
+<p>关键差异：</p>
+
+<table>
+<thead>
+<tr>
+  <th>维度</th>
+  <th>向量检索</th>
+  <th>重排序</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>计算粒度</td>
+  <td>文档级嵌入</td>
+  <td>查询-文档对交互计算</td>
+</tr>
+<tr>
+  <td>延迟</td>
+  <td>低（近似最近邻搜索）</td>
+  <td>高（需实时推理）</td>
+</tr>
+<tr>
+  <td>效果</td>
+  <td>召回率高</td>
+  <td>排序精度高</td>
+</tr>
+<tr>
+  <td>典型技术</td>
+  <td>FAISS/HNSW</td>
+  <td>BERT/ListNet</td>
+</tr>
+</tbody>
+</table>
+
+<p>2023年技术动态：
+- <strong>ColBERTv2</strong>：平衡效率与效果，支持可交互的向量检索
+- <strong>HyDE</strong>：先用LLM生成假设文档再检索，提升零样本效果
+- <strong>混合索引</strong>：如Elasticsearch 8.0同时支持稀疏和稠密向量</p>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>常见追问：如何选择K值？小样本场景下如何训练重排序模型？</li>
+<li>前沿方向：用GPT-4生成合成数据优化重排序模型</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 两阶段检索示例（使用SentenceTransformer）</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sentence_transformers</span><span class="w"> </span><span class="kn">import</span> <span class="n">CrossEncoder</span><span class="p">,</span> <span class="n">util</span>
+
+<span class="c1"># 阶段1：向量检索</span>
+<span class="n">vector_results</span> <span class="o">=</span> <span class="n">vector_db</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="n">query_embedding</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>
+
+<span class="c1"># 阶段2：重排序</span>
+<span class="n">cross_model</span> <span class="o">=</span> <span class="n">CrossEncoder</span><span class="p">(</span><span class="s2">&quot;cross-encoder/stsb-roberta-base&quot;</span><span class="p">)</span>
+<span class="n">pairs</span> <span class="o">=</span> <span class="p">[(</span><span class="n">query</span><span class="p">,</span> <span class="n">doc</span><span class="p">[</span><span class="s2">&quot;text&quot;</span><span class="p">])</span> <span class="k">for</span> <span class="n">doc</span> <span class="ow">in</span> <span class="n">vector_results</span><span class="p">]</span>
+<span class="n">scores</span> <span class="o">=</span> <span class="n">cross_model</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">pairs</span><span class="p">)</span>
+<span class="n">reranked_results</span> <span class="o">=</span> <span class="p">[</span><span class="n">doc</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">doc</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">scores</span><span class="p">,</span> <span class="n">vector_results</span><span class="p">),</span> <span class="n">reverse</span><span class="o">=</span><span class="kc">True</span><span class="p">)]</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>答题框架：对比核心指标 → 说明适用场景 → 结合最新技术演进</li>
+<li>注意事项：避免贬低任一技术，强调互补性</li>
+</ul>
+
+<p>simple_answer: "向量检索像撒大网捞鱼，快速找到可能相关的文档；重排序则是精细挑选，用更复杂的模型评估查询和每个文档的匹配程度。比如用BERT向量能发现'智能电话'和'智能手机'的关联，但重排序会进一步判断哪篇文档真正解答'如何选购'的问题。现在还有ColBERTv2这类新技术在尝试兼顾两者优势。"'
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

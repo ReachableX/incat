@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">混合检索的权重 1.0:0.7是怎么确定出来的？</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '混合检索的权重 1.0:0.7是怎么确定出来的？',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察对信息检索系统中混合检索（Hybrid Search）策略的理解。面试官想评估：
+- 你是否了解混合检索中不同检索方法（如稀疏检索和稠密检索）的权重分配原理。
+- 你能否解释权重比例（如1.0:0.7）如何通过实验或理论确定。
+- 你对实际应用中权重调优的方法是否熟悉。</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>混合检索结合了两种主流检索方法：
+1. <strong>稀疏检索</strong>（如BM25）：基于词频统计，擅长精确匹配关键词。
+2. <strong>稠密检索</strong>（如向量检索）：基于语义嵌入，擅长理解语义相似性。
+权重（如1.0:0.7）表示两者得分融合时的相对重要性，通常通过实验调优确定。</p>
+
+<h3>底层原理</h3>
+
+<p>权重确定的常见方法：
+1. <strong>网格搜索（Grid Search）</strong>：
+   - 在验证集上测试不同权重组合（如0.5:1.0, 0.7:1.0, 1.0:1.0等）。
+   - 选择在目标指标（如Recall@K、NDCG）上表现最佳的权重。
+   - 案例：若稠密检索对语义敏感但易漂移，可能降低其权重（如0.7）。</p>
+
+<ol start="2">
+<li><p><strong>学习权重（Learned Weights）</strong>：</p>
+
+<ul>
+<li>将稀疏和稠密得分作为特征，训练线性模型（如逻辑回归）自动学习权重。</li>
+<li>优势：适应不同查询类型（关键词型 vs 语义型）。</li>
+</ul></li>
+<li><p><strong>领域经验</strong>：</p>
+
+<ul>
+<li>在电商搜索中，稀疏检索权重可能更高（因商品名称需精确匹配）。</li>
+<li>在客服问答中，稠密检索权重可能更高（需理解用户意图）。</li>
+</ul></li>
+</ol>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li><strong>动态权重</strong>：根据查询类型实时调整（如检测到长尾查询时增加稠密检索权重）。</li>
+<li><strong>归一化处理</strong>：稀疏和稠密得分需归一化到相同范围后再加权（如Z-score标准化）。</li>
+<li>常见追问：如何解决稀疏/稠密检索得分尺度不一致的问题？（答案：Min-Max标准化或Sigmoid变换）</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 示例：混合检索得分融合的Python实现</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">hybrid_search_score</span><span class="p">(</span><span class="n">sparse_scores</span><span class="p">,</span> <span class="n">dense_scores</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">beta</span><span class="o">=</span><span class="mf">0.7</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    混合检索得分加权融合</span>
+<span class="sd">    - sparse_scores: BM25等稀疏检索得分（数组）</span>
+<span class="sd">    - dense_scores: 向量检索的余弦相似度得分（数组）</span>
+<span class="sd">    - alpha, beta: 稀疏和稠密检索的权重</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="c1"># 归一化处理（假设已实现）</span>
+    <span class="n">norm_sparse</span> <span class="o">=</span> <span class="p">(</span><span class="n">sparse_scores</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">sparse_scores</span><span class="p">))</span> <span class="o">/</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">sparse_scores</span><span class="p">)</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">sparse_scores</span><span class="p">))</span>
+    <span class="n">norm_dense</span> <span class="o">=</span> <span class="p">(</span><span class="n">dense_scores</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">dense_scores</span><span class="p">))</span> <span class="o">/</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">dense_scores</span><span class="p">)</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">dense_scores</span><span class="p">))</span>
+
+    <span class="c1"># 加权融合</span>
+    <span class="n">hybrid_scores</span> <span class="o">=</span> <span class="n">alpha</span> <span class="o">*</span> <span class="n">norm_sparse</span> <span class="o">+</span> <span class="n">beta</span> <span class="o">*</span> <span class="n">norm_dense</span>
+    <span class="k">return</span> <span class="n">hybrid_scores</span>
+
+<span class="c1"># 实际应用：在Elasticsearch + Faiss的混合系统中，可通过配置调整权重参数</span>
+</code></pre>
+</div>
+
+<p>工程场景：在推荐系统或搜索引擎中，混合检索权重需通过A/B测试验证效果。例如，知乎在答案检索中曾公开分享其权重调优过程。</p>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>答题框架：先说明混合检索的定义（What），再解释权重的作用（Why），最后介绍确定方法（How）。</li>
+<li>注意事项：强调权重是任务依赖的，需结合数据和实验；提及归一化等细节体现专业性。',
+'simple_answer': '"面试官您好，1.0:0.7这样的权重通常是实验调优的结果。比如我们会用网格搜索在验证集上测试不同组合，选效果最好的比例。也可能是通过模型自动学习到的——像把两种检索的得分当特征训练线性模型。实际还会考虑业务特点，比如电商搜索更依赖关键词匹配，稀疏检索权重就会高些。最后要注意得分归一化，避免因尺度不同影响加权效果。"'
+}</li>
+</ul>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

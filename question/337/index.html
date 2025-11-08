@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">15.你有了解过什么是并行策略吗？
+16.模型切分，你有了解过吗？并行策略的等级是什么？</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '15.你有了解过什么是并行策略吗？16.模型切分，你有了解过吗？并行策略的等级是什么？',
+'response': '## 1. 问题拆解与考察核心
+这两道题主要考察分布式训练中的关键技术，面试官想评估：
+- 你对大规模模型训练中并行策略的理解（Why/How）
+- 是否掌握模型切分（Model Parallelism）的具体实现方式
+- 能否区分不同层级的并行策略及其适用场景</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p><strong>并行策略</strong>：在分布式训练中，通过多设备（GPU/TPU）协同计算加速训练的技术统称。核心目标是解决单卡内存不足或计算效率低的问题。</p>
+
+<p><strong>模型切分</strong>：将模型按特定维度拆分到不同设备上的方法，是并行策略的一种具体实现。例如将神经网络的不同层分配到不同GPU。</p>
+
+<h3>底层原理</h3>
+
+<h4>并行策略等级（由粗到细）：</h4>
+
+<ol>
+<li><p><strong>数据并行（Data Parallelism）</strong>：</p>
+
+<ul>
+<li>最基础的策略，每个设备保存完整模型副本，处理不同数据批次</li>
+<li>通过AllReduce同步梯度（如PyTorch的<code>DistributedDataParallel</code>）</li>
+<li>优点：实现简单；缺点：单卡需容纳整个模型</li>
+</ul></li>
+<li><p><strong>模型并行（Model Parallelism）</strong>：</p>
+
+<ul>
+<li><strong>Tensor Parallelism</strong>（张量并行）：
+<ul>
+<li>将单个矩阵运算拆分到多设备（如Megatron-LM的列/行切分）</li>
+<li>例如：<code>Y = XW</code> 中，将权重矩阵W按列拆分，每卡计算部分结果</li>
+</ul></li>
+<li><strong>Pipeline Parallelism</strong>（流水线并行）：
+<ul>
+<li>按模型层拆分（如GPipe将网络分成多个stage）</li>
+<li>需要微批次（micro-batch）和梯度累积解决设备空闲问题</li>
+</ul></li>
+</ul></li>
+<li><p><strong>混合并行</strong>：</p>
+
+<ul>
+<li>现代大模型（如GPT-3、PaLM）的标配方案</li>
+<li>典型组合：数据并行 + 张量并行 + 流水线并行</li>
+<li>例如：8卡训练时，可2-way流水线并行 × 4-way数据并行</li>
+</ul></li>
+</ol>
+
+<h4>模型切分技术细节：</h4>
+
+<ul>
+<li><strong>垂直切分（Layer-wise）</strong>：按网络层划分（适用于流水线并行）</li>
+<li><strong>水平切分（Tensor-wise）</strong>：按张量维度划分（适用于张量并行）</li>
+<li><strong>关键挑战</strong>：设备间通信开销、负载均衡、梯度同步策略</li>
+</ul>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li><strong>Zero Redundancy Optimizer (ZeRO)</strong>：微软提出的内存优化技术，通过分片优化器状态/梯度/参数减少显存占用</li>
+<li><strong>3D并行</strong>：数据+张量+流水线并行的组合（如DeepSpeed方案）</li>
+<li><strong>通信优化</strong>：NVLink/InfiniBand等高速互联技术对并行效率的影响</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 示例：PyTorch数据并行（DP模式）</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+<span class="n">dp_model</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">DataParallel</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">device_ids</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>  <span class="c1"># 自动拆分数据到多GPU</span>
+
+<span class="c1"># 实际工业级实现更推荐DDP模式：</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch.distributed</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dist</span>
+<span class="n">dist</span><span class="o">.</span><span class="n">init_process_group</span><span class="p">(</span><span class="n">backend</span><span class="o">=</span><span class="s1">&#39;nccl&#39;</span><span class="p">)</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">DDP</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">device_ids</span><span class="o">=</span><span class="p">[</span><span class="n">rank</span><span class="p">])</span>  <span class="c1"># 每个进程管理一个GPU</span>
+
+<span class="c1"># 模型并行示例（简化版垂直切分）</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">SplitModel</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">layer1</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="s1">&#39;cuda:0&#39;</span><span class="p">)</span>  <span class="c1"># 第一层在GPU0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">layer2</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="s1">&#39;cuda:1&#39;</span><span class="p">)</span>   <span class="c1"># 第二层在GPU1</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">):</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="s1">&#39;cuda:0&#39;</span><span class="p">)</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">layer1</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="s1">&#39;cuda:1&#39;</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">layer2</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>答题逻辑：先定义并行策略的目标，再按粒度从大到小说明不同策略，最后强调混合并行的必要性</li>
+<li>加分项：结合具体框架（如Megatron-LM/DeepSpeed）的实现细节</li>
+<li>避坑：区分"模型并行"的广义（所有非数据并行）和狭义（特指层间拆分）概念</li>
+</ul>
+
+<h2>5. 口语化总结</h2>
+
+<p>"并行策略本质是通过多设备协作加速训练。最常见的是数据并行，但训练大模型时需要更精细的切分：比如把模型不同层分到不同GPU（流水线并行），或者把单个大矩阵运算拆开（张量并行）。实际中像GPT-3这类模型会同时使用数据+张量+流水线三种并行，这就是所谓的3D并行。模型切分时要特别注意通信开销，现在主流框架如Megatron和DeepSpeed都提供了自动化工具来处理这些复杂性。"'
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

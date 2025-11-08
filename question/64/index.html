@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">10.有没有实现过前沿论文复现(说一下具体的复现流程)
+11.数据是怎么处理的(具体流程)</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '10.有没有实现过前沿论文复现(说一下具体的复现流程)',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察候选人的研究能力和工程实践能力。面试官想评估：
+- 你是否具备前沿论文的阅读和理解能力
+- 你的代码实现和调试能力
+- 你对论文复现过程中可能遇到的问题的解决能力
+- 你对实验结果的验证和分析能力</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>论文复现是指根据学术论文的描述，重新实现其中的算法或模型，并验证其效果。这是AI领域重要的实践能力。</p>
+
+<h3>具体复现流程</h3>
+
+<ol>
+<li><p>论文选择与阅读</p>
+
+<ul>
+<li>选择领域内较新且有开源代码的论文（如NeurIPS、ICML等顶会论文）</li>
+<li>精读论文，重点关注方法部分和实验部分</li>
+<li>标记不清楚的细节，可能需要查阅引用文献</li>
+</ul></li>
+<li><p>环境准备</p>
+
+<ul>
+<li>搭建与论文一致的开发环境（Python版本、深度学习框架版本等）</li>
+<li>准备必要的依赖库</li>
+</ul></li>
+<li><p>代码实现</p>
+
+<ul>
+<li>优先寻找官方实现或社区实现</li>
+<li>若无现成实现，根据论文描述自行编码</li>
+<li>从简单版本开始，逐步添加复杂功能</li>
+</ul></li>
+<li><p>数据处理</p>
+
+<ul>
+<li>获取论文中使用的数据集</li>
+<li>按照论文描述进行预处理</li>
+<li>可能需要自己构建数据加载器</li>
+</ul></li>
+<li><p>模型训练</p>
+
+<ul>
+<li>实现论文中的训练流程</li>
+<li>设置超参数（学习率、batch size等）</li>
+<li>可能需要调整以适应自己的硬件条件</li>
+</ul></li>
+<li><p>结果验证</p>
+
+<ul>
+<li>复现论文中的实验结果</li>
+<li>进行消融实验验证各组件效果</li>
+<li>分析差异原因</li>
+</ul></li>
+<li><p>优化改进</p>
+
+<ul>
+<li>尝试改进模型或训练方法</li>
+<li>可能需要进行超参数调优</li>
+</ul></li>
+</ol>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>常见困难：论文细节描述不完整、计算资源不足、结果难以复现</li>
+<li>解决方案：查阅补充材料、联系作者、使用云服务、调整实验设置</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<p>python</p>
+
+<h1>示例：简单的论文复现代码框架</h1>
+
+<p>import torch
+import torch.nn as nn</p>
+
+<p>class PaperModel(nn.Module):
+    def __init__(self, params):
+        super().__init__()
+        # 根据论文实现模型结构
+        self.layer1 = nn.Linear(params.input_dim, params.hidden_dim)
+        self.layer2 = nn.Linear(params.hidden_dim, params.output_dim)</p>
+
+<pre><code>def forward(self, x):
+    # 实现前向传播
+    x = torch.relu(self.layer1(x))
+    return self.layer2(x)
+</code></pre>
+
+<h1>训练流程</h1>
+
+<p>def train(model, dataloader, optimizer, epochs):
+    for epoch in range(epochs):
+        for batch in dataloader:
+            # 实现训练逻辑
+            pass</p>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>答题框架：选择论文→理解方法→实现代码→训练验证→结果分析</li>
+<li>重点突出：遇到的挑战和解决方案</li>
+<li>可以准备一个具体的复现案例</li>
+</ul>
+
+<p>',
+'simple_answer': '"是的，我复现过[具体论文名称]。首先精读论文理解方法细节，然后搭建开发环境并获取数据集。在实现时，我先构建基础模型结构，再逐步添加复杂组件。训练过程中遇到[具体问题]，通过[解决方法]解决了。最终复现结果与论文基本一致，并做了[改进/分析]。"'
+}</p>
+
+<p>{
+'question': '11.数据是怎么处理的(具体流程)',
+'response': '## 1. 问题拆解与考察核心
+这道题考察候选人的数据处理能力，这是AI项目中的关键环节。面试官想了解：
+- 你对数据预处理的理解和实际操作经验
+- 你处理不同类型数据的能力
+- 你对数据质量控制的意识
+- 你使用相关工具的能力</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>数据处理是将原始数据转换为适合模型训练的格式的过程，通常包括收集、清洗、转换、增强等步骤。</p>
+
+<h3>具体处理流程</h3>
+
+<ol>
+<li><p>数据收集</p>
+
+<ul>
+<li>确定数据需求（类型、规模、质量）</li>
+<li>获取数据（公开数据集、爬取、人工标注等）</li>
+</ul></li>
+<li><p>数据清洗</p>
+
+<ul>
+<li>处理缺失值（删除、填充）</li>
+<li>处理异常值（检测、修正或删除）</li>
+<li>去重</li>
+<li>格式统一化</li>
+</ul></li>
+<li><p>数据预处理</p>
+
+<ul>
+<li>文本数据：分词、去除停用词、词干提取、向量化</li>
+<li>图像数据：归一化、尺寸调整、颜色空间转换</li>
+<li>数值数据：标准化/归一化、离散化</li>
+<li>类别数据：one-hot编码、嵌入</li>
+</ul></li>
+<li><p>数据增强（可选）</p>
+
+<ul>
+<li>图像：旋转、翻转、裁剪、颜色变换</li>
+<li>文本：同义词替换、回译、随机插入/删除</li>
+<li>音频：变速、加噪、音高变化</li>
+</ul></li>
+<li><p>数据集划分</p>
+
+<ul>
+<li>按比例划分训练集、验证集、测试集</li>
+<li>可能需要分层抽样保持分布一致</li>
+</ul></li>
+<li><p>数据加载</p>
+
+<ul>
+<li>实现高效的数据加载器</li>
+<li>可能需要进行批处理、缓存等优化</li>
+</ul></li>
+</ol>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>最新技术：使用LLM进行数据增强、自动数据清洗工具</li>
+<li>注意事项：数据泄露问题、类别不平衡处理、数据版本控制</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<p>python</p>
+
+<h1>示例：图像数据处理流程</h1>
+
+<p>from torchvision import transforms
+from torch.utils.data import DataLoader</p>
+
+<h1>定义数据转换</h1>
+
+<p>transform = transforms.Compose([
+    transforms.Resize(256),          # 调整尺寸
+    transforms.CenterCrop(224),      # 中心裁剪
+    transforms.ToTensor(),           # 转为张量
+    transforms.Normalize(            # 归一化
+        mean=[0.485, 0.456, 0.406],
+        std=[0.229, 0.224, 0.225])
+])</p>
+
+<h1>创建数据集和数据加载器</h1>
+
+<p>dataset = ImageFolder("data/train", transform=transform)
+dataloader = DataLoader(dataset, batch_size=32, shuffle=True)</p>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>答题框架：数据获取→清洗→预处理→增强→划分→加载</li>
+<li>根据应聘岗位强调相关数据处理经验</li>
+<li>可以提及使用的工具库（Pandas、OpenCV、NLTK等）</li>
+</ul>
+
+<p>',
+'simple_answer': '"数据处理通常从原始数据收集开始，然后进行清洗（处理缺失值和异常值）。对于[具体类型]数据，我会[具体预处理方法]。为了提高模型泛化能力，还会使用[具体增强技术]。最后将数据划分为训练/验证/测试集，并实现高效的数据加载器。最近我也关注到可以使用[新技术]来优化这一流程。"'
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

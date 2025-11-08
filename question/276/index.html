@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">2.这个项目里你没有参与API开发，那其他项目有没有做过API开发？</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '这个项目里你没有参与API开发，那其他项目有没有做过API开发？',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察候选人的技术广度和实际开发经验。面试官想评估：
+- 你是否具备API开发的实际经验，即使当前项目未涉及。
+- 你对API设计原则、协议选择和工程实践的理解。
+- 你能否清晰描述过往项目中的技术细节和挑战。</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>API（Application Programming Interface）是不同软件系统间通信的桥梁，常见于：
+- Web API（如RESTful、GraphQL）
+- 微服务间API（如gRPC）
+- 第三方服务集成（如支付、地图API）</p>
+
+<h3>底层原理</h3>
+
+<p>现代API开发的核心要素：
+1. <strong>协议选择</strong>：REST（HTTP/JSON）、gRPC（二进制/高效）、WebSocket（实时双向通信）
+2. <strong>设计原则</strong>：
+   - RESTful强调资源化（URI设计）和状态无关
+   - 版本控制（如URL路径或Header）
+   - 鉴权机制（JWT/OAuth2/API Key）
+3. <strong>性能优化</strong>：缓存策略、分页设计、压缩传输</p>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>常见追问方向：
+<ul>
+<li>如何设计高并发API？（限流/熔断/异步处理）</li>
+<li>如何保证API安全性？（输入校验/HTTPS/权限控制）</li>
+<li>文档工具使用（Swagger/OpenAPI）</li>
+</ul></li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># Flask RESTful API示例（Python）</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">flask</span><span class="w"> </span><span class="kn">import</span> <span class="n">Flask</span><span class="p">,</span> <span class="n">request</span><span class="p">,</span> <span class="n">jsonify</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">flask_restful</span><span class="w"> </span><span class="kn">import</span> <span class="n">Api</span><span class="p">,</span> <span class="n">Resource</span>
+
+<span class="n">app</span> <span class="o">=</span> <span class="n">Flask</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
+<span class="n">api</span> <span class="o">=</span> <span class="n">Api</span><span class="p">(</span><span class="n">app</span><span class="p">)</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">UserAPI</span><span class="p">(</span><span class="n">Resource</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">user_id</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;获取用户信息&quot;&quot;&quot;</span>
+        <span class="c1"># 实际项目会连接数据库</span>
+        <span class="k">return</span> <span class="n">jsonify</span><span class="p">({</span><span class="s2">&quot;id&quot;</span><span class="p">:</span> <span class="n">user_id</span><span class="p">,</span> <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;示例用户&quot;</span><span class="p">})</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">post</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;创建用户&quot;&quot;&quot;</span>
+        <span class="n">data</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">get_json</span><span class="p">()</span>
+        <span class="c1"># 数据验证逻辑...</span>
+        <span class="k">return</span> <span class="n">jsonify</span><span class="p">({</span><span class="s2">&quot;status&quot;</span><span class="p">:</span> <span class="s2">&quot;created&quot;</span><span class="p">,</span> <span class="s2">&quot;data&quot;</span><span class="p">:</span> <span class="n">data</span><span class="p">}),</span> <span class="mi">201</span>
+
+<span class="n">api</span><span class="o">.</span><span class="n">add_resource</span><span class="p">(</span><span class="n">UserAPI</span><span class="p">,</span> <span class="s1">&#39;/users/&lt;int:user_id&gt;&#39;</span><span class="p">,</span> <span class="s1">&#39;/users&#39;</span><span class="p">)</span>
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">&#39;__main__&#39;</span><span class="p">:</span>
+    <span class="n">app</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">debug</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</code></pre>
+</div>
+
+<p>工程实践建议：
+- 使用API网关（如Kong）管理流量
+- 监控指标（响应时间/错误率）
+- 自动化测试（Postman/单元测试）</p>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>回答结构：
+<ol>
+<li>明确是否有经验（如实回答）</li>
+<li>举例说明技术栈和项目背景</li>
+<li>突出解决的实际问题</li>
+</ol></li>
+<li>注意事项：
+<ul>
+<li>避免泛泛而谈，用具体数据说明（如QPS提升）</li>
+<li>可提及协作流程（如与前端对接）</li>
+</ul></li>
+</ul>
+
+<h2>5. 口语化总结</h2>
+
+<p>"是的，在XX项目中我负责开发过RESTful API，主要用Python Flask框架实现用户管理和订单模块。我们采用JWT鉴权，通过Swagger生成文档，并针对高并发场景做了Redis缓存优化。例如在促销活动时，API集群成功支撑了每秒5000+的请求量。如果需要，我可以详细说明技术细节。"'
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

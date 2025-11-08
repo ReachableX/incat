@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">"1.介绍一下RAG
+2.介绍一下Transformer
+3.为什么从上家公司离职</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '1.介绍一下RAG',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察对检索增强生成（RAG）模型的理解。面试官想评估：
+- 你是否掌握RAG的基本概念和工作流程。
+- 你能否解释RAG如何结合检索和生成模型提升效果。
+- 你对实际应用场景的了解。</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>RAG（Retrieval-Augmented Generation）是一种结合检索和生成的模型，用于提升生成式任务的准确性和事实性。通俗来说，RAG在生成答案前，会先从外部知识库中检索相关文档，然后基于这些文档生成更准确的回答。</p>
+
+<h3>底层原理</h3>
+
+<p>RAG的工作原理：
+- 检索阶段：给定输入问题，RAG使用检索模型（如DPR）从大型文档库中找到最相关的文档片段。
+- 生成阶段：将检索到的文档和原始问题一起输入生成模型（如BART或T5），生成最终答案。
+- 为什么有效：传统生成模型依赖内部参数化知识，容易产生幻觉或过时信息。RAG通过动态检索最新或特定领域知识，提升生成内容的准确性和可解释性。</p>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>常见检索模型：DPR（Dense Passage Retrieval）、BM25。</li>
+<li>生成模型：BART、T5、GPT等。</li>
+<li>应用场景：开放域问答、对话系统、事实核查。</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<p>python</p>
+
+<h1>示例：使用Hugging Face的RAG模型</h1>
+
+<p>from transformers import RagTokenizer, RagRetriever, RagSequenceForGeneration</p>
+
+<p>tokenizer = RagTokenizer.from_pretrained("facebook/rag-sequence-nq")
+retriever = RagRetriever.from_pretrained("facebook/rag-sequence-nq", index_name="exact")
+model = RagSequenceForGeneration.from_pretrained("facebook/rag-sequence-nq", retriever=retriever)</p>
+
+<p>input_text = "What is the capital of France?"
+input_ids = tokenizer(input_text, return_tensors="pt").input_ids
+outputs = model.generate(input_ids)
+print(tokenizer.decode(outputs[0], skip_special_tokens=True))</p>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>答题框架：先定义RAG（What），再解释其工作流程（How），然后说明优势（Why），最后举例应用场景。</li>
+<li>注意事项：强调RAG的动态检索能力，对比纯生成模型的局限性。',
+'simple_answer': '"面试官您好，RAG是一种结合检索和生成的模型。它在回答问题前，会先从外部知识库中查找相关文档，再基于这些文档生成答案。这样能避免纯生成模型的幻觉问题，提升答案的准确性和可解释性。比如在开放域问答中，RAG能动态引用最新资料，给出更可靠的回答。"'
+}</li>
+</ul>
+
+<p>{
+'question': '2.介绍一下Transformer',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察对Transformer架构的理解。面试官想评估：
+- 你是否掌握Transformer的基本组成和自注意力机制。
+- 你能否解释Transformer如何解决传统序列模型的局限性。
+- 你对实际应用（如BERT、GPT）的关联知识是否了解。</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>Transformer是一种基于注意力机制的深度学习模型，最初用于机器翻译，现已成为NLP任务的基石。它的核心创新是自注意力（Self-Attention），允许模型直接捕捉全局依赖关系，而无需像RNN那样逐步处理。</p>
+
+<h3>底层原理</h3>
+
+<p>Transformer的工作原理：
+- 自注意力机制：通过查询（Query）、键（Key）、值（Value）三个矩阵计算词与词之间的关联权重。
+- 多头注意力：并行多个自注意力头，捕捉不同维度的关系。
+- 位置编码：加入位置信息以保留序列顺序。
+- 编码器-解码器结构：编码器处理输入，解码器生成输出。</p>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>与BERT/GPT的关系：BERT仅用编码器，GPT仅用解码器。</li>
+<li>优势：并行计算、长距离依赖捕捉能力强。</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<p>python</p>
+
+<h1>示例：自注意力机制的简化实现</h1>
+
+<p>import torch
+import torch.nn.functional as F</p>
+
+<p>def self_attention(query, key, value, d_k):
+    scores = torch.matmul(query, key.transpose(-2, -1)) / torch.sqrt(torch.tensor(d_k))
+    attention_weights = F.softmax(scores, dim=-1)
+    output = torch.matmul(attention_weights, value)
+    return output</p>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>答题框架：先定义Transformer和自注意力（What），再解释解决RNN问题（Why），然后说明计算过程（How），最后举例。</li>
+<li>注意事项：避免过度深入数学公式，重点强调设计思想。',
+'simple_answer': '"面试官您好，Transformer是一种基于自注意力机制的模型，它让每个词都能直接关注序列中的其他词，从而更好地理解上下文。相比RNN，它能并行处理整个序列，解决了长距离依赖问题。现在主流的BERT和GPT都是基于Transformer的变体。"'
+}</li>
+</ul>
+
+<p>{
+'question': '3.为什么从上家公司离职',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察求职动机和职业规划。面试官想评估：
+- 你的离职原因是否合理，是否会影响新工作的稳定性。
+- 你对新机会的期待是否与当前岗位匹配。
+- 你的职业态度和价值观。</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>离职原因是面试中的常见问题，回答时需要保持诚实、积极，避免负面评价前公司。</p>
+
+<h3>底层原理</h3>
+
+<p>建议回答方向：
+- 技术发展：希望接触更前沿的技术或更大的技术挑战。
+- 职业成长：寻求更快的成长空间或更符合职业规划的方向。
+- 业务方向：对新公司的业务领域更感兴趣。</p>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>避免提及：薪资、同事关系、加班等敏感话题。</li>
+<li>可提及：技术栈更新、项目方向调整等客观因素。</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<p>示例回答：
+"我在上家公司工作期间收获了很多，但随着AI技术的快速发展，我希望能够参与更前沿的大模型研发项目。贵公司在LLM领域的布局和技术积累非常吸引我，这与我的职业规划高度契合。"</p>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>答题框架：感谢前公司+客观原因+对新公司的期待。</li>
+<li>注意事项：保持积极态度，突出对新机会的合理期待。',
+'simple_answer': '"我在上家公司学到了很多，但随着技术发展，我希望参与更前沿的大模型项目。贵公司在LLM领域的技术积累和方向与我的职业规划非常匹配，所以希望能加入团队，共同推动技术落地。"'
+}</li>
+</ul>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

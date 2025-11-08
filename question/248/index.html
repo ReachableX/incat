@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">9. Mysql慢查询怎么实现？
+10. Linux权限相关命令能否说一下？</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '9. Mysql慢查询怎么实现？',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察对MySQL性能优化的理解，特别是慢查询日志的配置和使用。面试官想评估：
+- 你是否了解慢查询日志的作用和配置方法。
+- 你能否解释如何通过慢查询日志定位性能问题。
+- 你对SQL优化的实践经验是否丰富。</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>慢查询日志是MySQL提供的一种日志记录功能，用于记录执行时间超过指定阈值的SQL语句。通过分析慢查询日志，可以找出执行效率低的SQL语句，进而进行优化。</p>
+
+<h3>底层原理</h3>
+
+<p>慢查询日志的工作原理：
+- 配置慢查询日志：通过设置<code>slow_query_log</code>参数开启慢查询日志，<code>long_query_time</code>参数设置慢查询的阈值（单位：秒）。
+- 日志记录：当SQL语句的执行时间超过阈值时，MySQL会将该语句及其执行时间、锁等待时间等信息记录到慢查询日志中。
+- 日志分析：通过工具（如<code>mysqldumpslow</code>、<code>pt-query-digest</code>）分析慢查询日志，找出高频或高耗时的SQL语句。</p>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>慢查询日志的存储位置：可以通过<code>slow_query_log_file</code>参数指定。</li>
+<li>是否记录未使用索引的查询：通过<code>log_queries_not_using_indexes</code>参数控制。</li>
+<li>常见追问：如何优化慢查询（如添加索引、重写SQL语句、调整数据库配置）。</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1">-- 开启慢查询日志</span>
+<span class="k">SET</span><span class="w"> </span><span class="k">GLOBAL</span><span class="w"> </span><span class="n">slow_query_log</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;ON&#39;</span><span class="p">;</span>
+<span class="c1">-- 设置慢查询阈值为1秒</span>
+<span class="k">SET</span><span class="w"> </span><span class="k">GLOBAL</span><span class="w"> </span><span class="n">long_query_time</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="c1">-- 记录未使用索引的查询</span>
+<span class="k">SET</span><span class="w"> </span><span class="k">GLOBAL</span><span class="w"> </span><span class="n">log_queries_not_using_indexes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;ON&#39;</span><span class="p">;</span>
+<span class="c1">-- 查看慢查询日志路径</span>
+<span class="k">SHOW</span><span class="w"> </span><span class="n">VARIABLES</span><span class="w"> </span><span class="k">LIKE</span><span class="w"> </span><span class="s1">&#39;slow_query_log_file&#39;</span><span class="p">;</span>
+
+<span class="c1">-- 使用mysqldumpslow工具分析慢查询日志</span>
+<span class="c1">-- mysqldumpslow -s t /var/lib/mysql/mysql-slow.log</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>答题框架：先解释慢查询日志的作用（What），再说明如何配置和使用（How），最后举例说明如何优化（Why）。</li>
+<li>注意事项：强调实际经验，如使用工具分析日志和优化SQL语句的具体案例。',
+'simple_answer': '"面试官您好，MySQL的慢查询日志可以通过设置<code>slow_query_log</code>和<code>long_query_time</code>参数来开启和配置阈值。当SQL执行时间超过阈值时，会被记录到日志中。我们可以用<code>mysqldumpslow</code>工具分析日志，找出需要优化的SQL，比如添加索引或重写查询语句。这在实际工作中是性能调优的常用手段。"'
+}</li>
+</ul>
+
+<p>{
+'question': '10. Linux权限相关命令能否说一下？',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察对Linux文件权限管理的理解。面试官想评估：
+- 你是否熟悉Linux权限的基本概念（用户、组、权限位）。
+- 你能否使用常用命令修改和管理权限。
+- 你对特殊权限（如SUID、SGID）是否了解。</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>Linux文件权限分为三类：
+- 用户（Owner）：文件的所有者。
+- 组（Group）：文件所属的用户组。
+- 其他（Others）：其他用户。
+每种权限包括读（r）、写（w）、执行（x）三种操作。</p>
+
+<h3>底层原理</h3>
+
+<p>权限表示：
+- 符号表示：如<code>rwxr-xr--</code>，分别表示用户、组、其他的权限。
+- 数字表示：如<code>755</code>，分别对应用户（7=rwx）、组（5=r-x）、其他（5=r-x）。</p>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>特殊权限：
+<ul>
+<li>SUID（Set User ID）：执行文件时以文件所有者的权限运行。</li>
+<li>SGID（Set Group ID）：执行文件时以文件所属组的权限运行，或目录下新建文件继承组。</li>
+<li>Sticky Bit：只有文件所有者才能删除或重命名文件。</li>
+</ul></li>
+<li>常见追问：如何递归修改目录权限、如何设置默认权限（umask）。</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 查看文件权限</span>
+ls<span class="w"> </span>-l<span class="w"> </span>filename
+
+<span class="c1"># 修改权限（符号表示）</span>
+chmod<span class="w"> </span>u+rwx,g+rx,o+r<span class="w"> </span>filename<span class="w">  </span><span class="c1"># 用户添加rwx，组添加rx，其他添加r</span>
+chmod<span class="w"> </span>a+x<span class="w"> </span>filename<span class="w">  </span><span class="c1"># 所有用户添加执行权限</span>
+
+<span class="c1"># 修改权限（数字表示）</span>
+chmod<span class="w"> </span><span class="m">755</span><span class="w"> </span>filename<span class="w">  </span><span class="c1"># 用户rwx，组rx，其他rx</span>
+
+<span class="c1"># 修改所有者和组</span>
+chown<span class="w"> </span>user:group<span class="w"> </span>filename
+
+<span class="c1"># 递归修改目录权限</span>
+chmod<span class="w"> </span>-R<span class="w"> </span><span class="m">755</span><span class="w"> </span>directory
+
+<span class="c1"># 设置SUID</span>
+chmod<span class="w"> </span>u+s<span class="w"> </span>filename
+
+<span class="c1"># 设置SGID</span>
+chmod<span class="w"> </span>g+s<span class="w"> </span>directory
+
+<span class="c1"># 设置Sticky Bit</span>
+chmod<span class="w"> </span>+t<span class="w"> </span>directory
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>答题框架：先解释权限的基本概念（What），再说明常用命令（How），最后补充特殊权限（Why）。</li>
+<li>注意事项：结合实际场景说明命令的使用，如递归修改目录权限或设置SUID的安全性考虑。',
+'simple_answer': '"面试官您好，Linux权限管理主要通过<code>chmod</code>、<code>chown</code>等命令实现。权限分为用户、组和其他三类，每种有读、写、执行三种操作。可以用符号（如<code>u+rwx</code>）或数字（如<code>755</code>）修改权限。特殊权限如SUID可以让文件以所有者权限运行，SGID用于继承组权限，Sticky Bit限制文件删除。这些命令在管理服务器时非常常用。"'
+}</li>
+</ul>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

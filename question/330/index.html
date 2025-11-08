@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">"
+"1.Linux的基础操作命令
+2.transformer的基本架构</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '1. Linux的基础操作命令 2. Transformer的基本架构',
+'response': '## 1. 问题拆解与考察核心
+这道题考察两个独立方向：
+1. <strong>Linux命令</strong>：测试候选人是否具备服务器开发/运维的基础能力，重点考察文件操作、权限管理、进程控制等高频命令。
+2. <strong>Transformer架构</strong>：评估对现代NLP模型的理解深度，特别是自注意力机制和编码器-解码器结构，以及是否关注最新演进（如稀疏注意力、混合架构）。</p>
+
+<hr />
+
+<h2>2. 分层讲解</h2>
+
+<h3>Part 1: Linux基础命令</h3>
+
+<h4>基础概念</h4>
+
+<p>Linux命令是操作系统的核心交互方式，主要分为：
+- <strong>文件操作</strong>：<code>ls</code>(查看目录)、<code>cd</code>(切换目录)、<code>cp/mv/rm</code>(复制/移动/删除)
+- <strong>文本处理</strong>：<code>cat</code>(查看文件)、<code>grep</code>(搜索文本)、<code>sed/awk</code>(高级文本处理)
+- <strong>权限管理</strong>：<code>chmod</code>(修改权限)、<code>chown</code>(修改所有者)
+- <strong>进程控制</strong>：<code>ps</code>(查看进程)、<code>kill</code>(终止进程)、<code>top</code>(资源监控)</p>
+
+<h4>底层原理</h4>
+
+<ul>
+<li><strong>管道机制</strong>：<code>|</code>符号连接多个命令，前一个命令的输出作为后一个的输入（如<code>ps aux | grep python</code>）</li>
+<li><strong>权限系统</strong>：通过<code>rwx</code>（读写执行）权限位控制用户/组/其他用户的访问，用数字（如755）或符号（如<code>u+x</code>）修改</li>
+</ul>
+
+<h4>延伸知识点</h4>
+
+<ul>
+<li>环境变量管理（<code>export</code>）</li>
+<li>后台运行（<code>nohup</code>/<code>&amp;</code>）</li>
+<li>系统服务管理（<code>systemctl</code>）</li>
+</ul>
+
+<hr />
+
+<h3>Part 2: Transformer架构（截至2023年演进）</h3>
+
+<h4>基础概念</h4>
+
+<p>Transformer是基于自注意力机制的序列模型，核心组件：
+- <strong>编码器</strong>：处理输入序列（如BERT）
+- <strong>解码器</strong>：生成输出序列（如GPT）
+- <strong>自注意力</strong>：动态计算序列元素间的关系权重</p>
+
+<h4>底层原理（最新改进）</h4>
+
+<ol>
+<li><p><strong>标准自注意力</strong>：</p>
+
+<ul>
+<li>计算复杂度O(n²)问题 → 催生稀疏注意力（如Longformer的局部+全局注意力）</li>
+<li>位置编码演进：从固定正弦函数（原始Transformer）到可学习参数（BERT）和相对位置编码（T5）</li>
+</ul></li>
+<li><p><strong>混合架构趋势</strong>：</p>
+
+<ul>
+<li>卷积+注意力结合（如ConvBERT）</li>
+<li>模型蒸馏（TinyBERT）</li>
+<li>稀疏化/量化降低计算成本（如GPTQ）</li>
+</ul></li>
+<li><p><strong>解码器优化</strong>：</p>
+
+<ul>
+<li>GPT-4的MoE（混合专家）结构</li>
+<li>推理时KV缓存加速</li>
+</ul></li>
+</ol>
+
+<h4>延伸知识点</h4>
+
+<ul>
+<li>注意力变体：线性注意力（Linear Transformer）、内存压缩注意力（Memory Compressed Attention）</li>
+<li>工业部署技巧：模型并行、流水线并行</li>
+</ul>
+
+<hr />
+
+<h2>3. 实践应用</h2>
+
+<h3>Linux示例</h3>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 查找所有Python进程并强制终止</span>
+ps<span class="w"> </span>aux<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>python<span class="w"> </span><span class="p">|</span><span class="w"> </span>awk<span class="w"> </span><span class="s1">&#39;{print $2}&#39;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>xargs<span class="w"> </span><span class="nb">kill</span><span class="w"> </span>-9
+
+<span class="c1"># 批量修改文件权限（目录755，文件644）</span>
+find<span class="w"> </span>.<span class="w"> </span>-type<span class="w"> </span>d<span class="w"> </span>-exec<span class="w"> </span>chmod<span class="w"> </span><span class="m">755</span><span class="w"> </span><span class="o">{}</span><span class="w"> </span><span class="se">\;</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>find<span class="w"> </span>.<span class="w"> </span>-type<span class="w"> </span>f<span class="w"> </span>-exec<span class="w"> </span>chmod<span class="w"> </span><span class="m">644</span><span class="w"> </span><span class="o">{}</span><span class="w"> </span><span class="se">\;</span>
+</code></pre>
+</div>
+
+<h3>Transformer伪代码（多头注意力）</h3>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 基于PyTorch的多头注意力简化实现</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">MultiHeadAttention</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">d_model</span><span class="p">,</span> <span class="n">num_heads</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">head_dim</span> <span class="o">=</span> <span class="n">d_model</span> <span class="o">//</span> <span class="n">num_heads</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">W_q</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="n">d_model</span><span class="p">,</span> <span class="n">d_model</span><span class="p">)</span>  <span class="c1"># 查询变换</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">W_k</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="n">d_model</span><span class="p">,</span> <span class="n">d_model</span><span class="p">)</span>  <span class="c1"># 键变换</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">W_v</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="n">d_model</span><span class="p">,</span> <span class="n">d_model</span><span class="p">)</span>  <span class="c1"># 值变换</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">):</span>
+        <span class="c1"># 分头处理</span>
+        <span class="n">Q</span> <span class="o">=</span> <span class="n">split_heads</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">W_q</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>  <span class="c1"># [batch, heads, seq_len, head_dim]</span>
+        <span class="n">K</span> <span class="o">=</span> <span class="n">split_heads</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">W_k</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
+        <span class="n">V</span> <span class="o">=</span> <span class="n">split_heads</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">W_v</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
+
+        <span class="c1"># 缩放点积注意力</span>
+        <span class="n">attn_weights</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">softmax</span><span class="p">(</span><span class="n">Q</span> <span class="o">@</span> <span class="n">K</span><span class="o">.</span><span class="n">transpose</span><span class="p">(</span><span class="o">-</span><span class="mi">2</span><span class="p">,</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="n">sqrt</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">head_dim</span><span class="p">),</span> <span class="n">dim</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
+        <span class="n">output</span> <span class="o">=</span> <span class="n">attn_weights</span> <span class="o">@</span> <span class="n">V</span>  <span class="c1"># 加权求和</span>
+
+        <span class="k">return</span> <span class="n">combine_heads</span><span class="p">(</span><span class="n">output</span><span class="p">)</span>  <span class="c1"># 合并多头输出</span>
+</code></pre>
+</div>
+
+<hr />
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li><strong>Linux部分</strong>：
+<ul>
+<li>按场景分类记忆命令（文件/进程/网络）</li>
+<li>重点掌握管道和权限管理</li>
+</ul></li>
+<li><strong>Transformer部分</strong>：
+<ul>
+<li>从原始论文出发，延伸到最新改进</li>
+<li>强调工程优化（如KV缓存）和理论创新（如稀疏注意力）</li>
+</ul></li>
+</ul>
+
+<hr />
+
+<h2>5. 口语化总结</h2>
+
+<p>"Linux方面，我常用<code>grep</code>查日志、<code>chmod</code>改权限，遇到问题会用<code>ps</code>和<code>kill</code>管理进程。Transformer的话，现在主流模型还是基于自注意力，但实际应用会做很多优化，比如GPT-4用MoE结构降低计算成本，工业部署时还会用模型并行加速推理。"
+'
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">6.你提到的四种检索方式中，回溯检索是用什么判断的？</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '你提到的四种检索方式中，回溯检索是用什么判断的？',
+'response': '## 1. 问题拆解与考察核心
+这道题考察对信息检索技术的理解，特别是回溯检索（Backward Chaining）的逻辑判断依据。面试官想评估：
+- 你是否清楚回溯检索在知识推理或搜索算法中的应用场景
+- 能否解释其核心判断逻辑和终止条件
+- 是否了解与其他检索方式（如前向链式）的区别</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>回溯检索是一种目标驱动的推理方法，常用于专家系统、规则引擎和逻辑编程（如Prolog）。它从目标结论出发，反向查找支持该结论的已知事实或规则。通俗来说，就像解数学题时从问题倒推需要的条件。</p>
+
+<h3>底层原理</h3>
+
+<p>回溯检索的判断依据：
+1. <strong>目标匹配</strong>：系统会检查当前目标是否能与知识库中的规则结论（规则头）匹配。例如目标为"证明X是鸟"，规则库有"如果会飞且有羽毛，则是鸟"。
+2. <strong>子目标生成</strong>：匹配成功后，将规则前提（规则体）作为新子目标。上例中生成两个子目标："X会飞"和"X有羽毛"。
+3. <strong>终止条件</strong>：
+   - 成功：子目标与已知事实完全匹配
+   - 失败：子目标无法匹配任何规则且非已知事实
+   - 不确定性：遇到需要用户输入的情况（如专家系统提问）
+4. <strong>回溯机制</strong>：当某条路径失败时，系统会撤销最近的选择点，尝试其他可能路径。</p>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>与前向链式（Forward Chaining）对比：前向链式从已知事实正向推导新事实，适合数据驱动场景；回溯检索适合目标明确的场景。</li>
+<li>实际应用：Prolog逻辑编程、医疗诊断专家系统（如MYCIN）、自动定理证明。</li>
+<li>常见追问：如何处理循环依赖？如何优化回溯性能？（可通过记忆化或剪枝）</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<p>python</p>
+
+<h1>回溯检索的简化示例（模拟Prolog风格）</h1>
+
+<p>knowledge_base = {
+    "bird(X)": ["flies(X)", "has_feathers(X)"],  # 规则1
+    "flies(企鹅)": False,                         # 事实1
+    "has_feathers(企鹅)": True                   # 事实2
+}</p>
+
+<p>def backward_chain(goal):
+    print(f"尝试证明: {goal}")
+    if goal in knowledge_base:
+        if knowledge_base[goal] is True:  # 已知事实
+            return True
+        elif knowledge_base[goal] is False:
+            return False
+        else:  # 需要进一步推导的规则
+            print(f"应用规则: {goal} ← {' ∧ '.join(knowledge_base[goal])}")
+            return all(backward_chain(subgoal) for subgoal in knowledge_base[goal])
+    else:
+        return False  # 未知事实</p>
+
+<h1>测试：证明"企鹅是鸟"</h1>
+
+<p>print("最终结论:", backward_chain("bird(企鹅)"))
+"""
+输出示例：
+尝试证明: bird(企鹅)
+应用规则: bird(企鹅) ← flies(企鹅) ∧ has_feathers(企鹅)
+尝试证明: flies(企鹅)
+尝试证明: has_feathers(企鹅)
+最终结论: False  # 因为企鹅不会飞
+"""</p>
+
+<p>工程场景：在商业规则引擎（如Drools）中，回溯检索用于合规检查或保险理赔等需要逻辑推理的场景。</p>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>答题框架：先定义回溯检索（What），再说明其目标驱动的特性（Why），然后重点解释判断逻辑的三要素（How）。</li>
+<li>注意事项：强调与深度优先搜索的区别（回溯是推理方法，DFS是算法）；可结合Prolog示例说明。',
+'simple_answer': '"回溯检索主要通过三个步骤判断：首先匹配目标与知识库中的规则结论，然后递归验证规则前提是否成立，最后根据匹配结果决定继续推导或回溯。比如要证明‘X是鸟’，系统会先找到‘会飞且有羽毛→是鸟’这条规则，再分别验证‘X会飞’和‘X有羽毛’这两个子目标，任何一个不成立就会触发回溯。这种机制在专家系统和Prolog中很常见。"'
+}</li>
+</ul>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

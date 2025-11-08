@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">3.数据清洗的具体操作方法
+4.微调时模型的输入输出，举个例子"</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '3.数据清洗的具体操作方法 4.微调时模型的输入输出，举个例子',
+'response': '## 1. 问题拆解与考察核心
+这两个问题分别考察数据预处理和模型微调的实践能力：
+- <strong>数据清洗</strong>：评估对数据质量问题的识别和处理能力，包括缺失值、异常值、重复值等场景的解决方案。
+- <strong>微调输入输出</strong>：考察对迁移学习流程的理解，特别是如何将业务数据适配预训练模型的结构。</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>问题3：数据清洗的具体操作方法</h3>
+
+<h4>基础概念</h4>
+
+<p>数据清洗是预处理的关键步骤，目的是消除数据中的噪声和不一致性，确保数据质量。常见操作包括：
+- <strong>缺失值处理</strong>：数据中空值或NA值的填充/删除
+- <strong>异常值处理</strong>：识别并处理明显偏离正常范围的值
+- <strong>重复值处理</strong>：删除完全重复的记录
+- <strong>格式标准化</strong>：统一日期、文本等格式
+- <strong>噪声过滤</strong>：去除无关字符或错误数据</p>
+
+<h4>底层原理</h4>
+
+<ul>
+<li><p><strong>缺失值处理</strong>：</p>
+
+<ul>
+<li>删除法：直接删除缺失行（适合缺失比例&lt;5%且随机分布）</li>
+<li>填充法：均值/中位数（数值型）、众数（类别型）、模型预测（如KNN）</li>
+<li>案例：电商用户年龄缺失，可用同地区用户的平均年龄填充</li>
+</ul></li>
+<li><p><strong>异常值处理</strong>：</p>
+
+<ul>
+<li>统计方法：3σ原则（正态分布）、IQR（箱线图）</li>
+<li>可视化检测：散点图、箱线图</li>
+<li>处理方法：截断（Winsorization）、分箱离散化</li>
+<li>案例：传感器数据中&gt;1000的湿度值视为异常</li>
+</ul></li>
+<li><p><strong>文本清洗</strong>：</p>
+
+<ul>
+<li>正则表达式去特殊字符</li>
+<li>停用词过滤（如"的"、"了"）</li>
+<li>词干提取（如"running"→"run"）</li>
+</ul></li>
+</ul>
+
+<h4>延伸知识点</h4>
+
+<ul>
+<li>数据泄露问题：测试集不可参与清洗规则制定</li>
+<li>自动化工具：Python的<code>pandas</code>、<code>scikit-learn</code>预处理模块</li>
+</ul>
+
+<h3>问题4：微调时模型的输入输出</h3>
+
+<h4>基础概念</h4>
+
+<p>微调（Fine-tuning）是在预训练模型基础上，用特定领域数据继续训练的过程。以BERT为例：
+- <strong>输入</strong>：文本token化后的ID序列 + 注意力掩码 + 段落标记
+- <strong>输出</strong>：根据任务类型不同：
+  - 分类任务：类别概率（如情感分析输出正面/负面概率）
+  - 序列标注：每个token的标签（如NER输出人名/地名）
+  - 生成任务：下一个token的概率分布（如GPT）</p>
+
+<h4>底层原理</h4>
+
+<ul>
+<li><p><strong>输入处理流程</strong>：</p>
+
+<ol>
+<li>Tokenization：文本→子词token（如BERT的WordPiece）</li>
+<li>添加特殊token：[CLS]用于分类，[SEP]分隔句子</li>
+<li>生成attention_mask（区分真实token与padding）</li>
+<li>转换为模型接受的张量格式</li>
+</ol></li>
+<li><p><strong>输出适配</strong>：</p>
+
+<ul>
+<li>通过任务特定的head层转换输出：
+<ul>
+<li>分类任务：在[CLS]token输出后接全连接层</li>
+<li>NER任务：每个token输出接分类层</li>
+</ul></li>
+</ul></li>
+</ul>
+
+<h4>案例说明</h4>
+
+<p><strong>场景</strong>：用BERT微调新闻分类模型
+- 输入：<code>["[CLS]", "深", "圳", "大", "疆", "发", "布", "新", "款", "无", "人", "机", "[SEP]"]</code>
+  对应ID序列：<code>[101, 123, 456, 789, 1024, 2048, 3072, 4096, 5120, 6144, 7168, 8192, 102]</code>
+- 输出：<code>[0.02, 0.85, 0.13]</code>（对应"科技"类别的概率）</p>
+
+<h2>3. 实践应用</h2>
+
+<h3>数据清洗代码示例</h3>
+
+<div class="codehilite">
+<pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.impute</span><span class="w"> </span><span class="kn">import</span> <span class="n">KNNImputer</span>
+
+<span class="c1"># 缺失值处理</span>
+<span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">&quot;data.csv&quot;</span><span class="p">)</span>
+<span class="n">df</span><span class="o">.</span><span class="n">drop_duplicates</span><span class="p">(</span><span class="n">inplace</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>  <span class="c1"># 去重</span>
+
+<span class="c1"># 数值列用KNN填充</span>
+<span class="n">imputer</span> <span class="o">=</span> <span class="n">KNNImputer</span><span class="p">(</span><span class="n">n_neighbors</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<span class="n">df</span><span class="p">[[</span><span class="s2">&quot;age&quot;</span><span class="p">,</span><span class="s2">&quot;income&quot;</span><span class="p">]]</span> <span class="o">=</span> <span class="n">imputer</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="n">df</span><span class="p">[[</span><span class="s2">&quot;age&quot;</span><span class="p">,</span><span class="s2">&quot;income&quot;</span><span class="p">]])</span>
+
+<span class="c1"># 异常值处理（IQR方法）</span>
+<span class="n">Q1</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s2">&quot;price&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">quantile</span><span class="p">(</span><span class="mf">0.25</span><span class="p">)</span>
+<span class="n">Q3</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s2">&quot;price&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">quantile</span><span class="p">(</span><span class="mf">0.75</span><span class="p">)</span>
+<span class="n">IQR</span> <span class="o">=</span> <span class="n">Q3</span> <span class="o">-</span> <span class="n">Q1</span>
+<span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="o">~</span><span class="p">((</span><span class="n">df</span><span class="p">[</span><span class="s2">&quot;price&quot;</span><span class="p">]</span> <span class="o">&lt;</span> <span class="p">(</span><span class="n">Q1</span> <span class="o">-</span> <span class="mf">1.5</span><span class="o">*</span><span class="n">IQR</span><span class="p">))</span> <span class="o">|</span> <span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">&quot;price&quot;</span><span class="p">]</span> <span class="o">&gt;</span> <span class="p">(</span><span class="n">Q3</span> <span class="o">+</span> <span class="mf">1.5</span><span class="o">*</span><span class="n">IQR</span><span class="p">)))]</span>
+</code></pre>
+</div>
+
+<h3>微调输入输出示例（PyTorch）</h3>
+
+<div class="codehilite">
+<pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">transformers</span><span class="w"> </span><span class="kn">import</span> <span class="n">BertTokenizer</span><span class="p">,</span> <span class="n">BertForSequenceClassification</span>
+
+<span class="n">tokenizer</span> <span class="o">=</span> <span class="n">BertTokenizer</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span><span class="s2">&quot;bert-base-chinese&quot;</span><span class="p">)</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">BertForSequenceClassification</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span><span class="s2">&quot;bert-base-chinese&quot;</span><span class="p">,</span> <span class="n">num_labels</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+
+<span class="c1"># 输入处理</span>
+<span class="n">inputs</span> <span class="o">=</span> <span class="n">tokenizer</span><span class="p">(</span><span class="s2">&quot;深圳大疆发布新款无人机&quot;</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">truncation</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">return_tensors</span><span class="o">=</span><span class="s2">&quot;pt&quot;</span><span class="p">)</span>
+<span class="c1"># 输出结构</span>
+<span class="n">outputs</span> <span class="o">=</span> <span class="n">model</span><span class="p">(</span><span class="o">**</span><span class="n">inputs</span><span class="p">)</span>
+<span class="n">logits</span> <span class="o">=</span> <span class="n">outputs</span><span class="o">.</span><span class="n">logits</span>  <span class="c1"># 形状为(batch_size, num_labels)</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li><strong>数据清洗</strong>：按"识别问题→选择方法→实施处理"三步回答，强调业务场景适配性</li>
+<li><strong>微调输入输出</strong>：明确说明任务类型与模型结构的对应关系，举例时突出预处理细节</li>
+</ul>
+
+<h2>5. 口语化总结</h2>
+
+<p>"数据清洗就像给数据'洗澡'，主要处理三类脏数据：缺失值（用删除或智能填充）、异常值（比如用箱线图找出离群点）和格式问题（统一文本日期等）。而微调时的输入输出要看任务类型——比如用BERT做新闻分类时，输入是分词后的ID序列加特殊标记，输出则是每个类别的概率。实际操作中，HuggingFace的tokenizer会自动处理这些转换流程。"'
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

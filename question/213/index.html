@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">14、除了Dify扣子有没有了解过LangGraph</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '除了Dify扣子有没有了解过LangGraph',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察你对当前AI开发工具生态的熟悉程度，特别是LangChain生态中的新兴工具。面试官想评估：
+- 你是否关注LangChain相关技术栈的最新发展
+- 你能否区分不同工具（如Dify、LangGraph）的定位和特点
+- 你对工作流编排工具在AI应用开发中的作用理解</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>LangGraph是LangChain团队在2024年初推出的开源库，专门用于构建复杂、有状态的多智能体工作流。与Dify这类低代码AI应用平台不同，LangGraph更偏向开发者工具，通过编程方式实现智能体之间的协作和状态管理。</p>
+
+<h3>底层原理</h3>
+
+<p>核心特点：
+1. <strong>有状态工作流</strong>：基于状态机（StateGraph）模型，允许在长时间运行的对话或流程中保持上下文状态
+2. <strong>多智能体协作</strong>：支持定义多个智能体（Agent）及其交互逻辑，适合需要角色分工的场景
+3. <strong>循环控制</strong>：提供条件分支（conditional edges）和循环机制，比传统链式调用更灵活
+4. <strong>与LangChain深度集成</strong>：可直接复用LangChain的组件（工具、记忆、提示等）</p>
+
+<p>技术实现：
+- 采用类似网络节点的图结构定义工作流
+- 每个节点是LCEL（LangChain Expression Language）可运行对象
+- 通过消息传递机制协调智能体间通信</p>
+
+<h3>延伸知识点</h3>
+
+<p>对比其他工具：</p>
+
+<table>
+<thead>
+<tr>
+  <th>工具</th>
+  <th>类型</th>
+  <th>核心能力</th>
+  <th>适用场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Dify</td>
+  <td>低代码平台</td>
+  <td>可视化编排AI工作流</td>
+  <td>快速构建AI应用</td>
+</tr>
+<tr>
+  <td>LangGraph</td>
+  <td>开发库</td>
+  <td>复杂状态工作流编程</td>
+  <td>多智能体系统开发</td>
+</tr>
+<tr>
+  <td>LangChain</td>
+  <td>开发框架</td>
+  <td>基础组件和链式调用</td>
+  <td>常规AI应用开发</td>
+</tr>
+</tbody>
+</table>
+
+<p>常见追问方向：
+- 与LangChain的Workflow功能有何区别？
+- 如何实现智能体间的消息路由？
+- 实际案例中的性能考量</p>
+
+<h2>3. 实践应用</h2>
+
+<p>python</p>
+
+<h1>LangGraph基础示例（基于官方文档）</h1>
+
+<p>from langgraph.graph import StateGraph
+from langchain_core.messages import HumanMessage</p>
+
+<h1>定义状态结构</h1>
+
+<p>class AgentState:
+    messages: list[HumanMessage]</p>
+
+<h1>创建智能体节点</h1>
+
+<p>def agent_node(state):
+    # 实际开发中替换为真实LLM调用
+    return {"messages": [HumanMessage(content="回复示例")]}</p>
+
+<h1>构建工作流</h1>
+
+<p>workflow = StateGraph(AgentState)
+workflow.add_node("agent", agent_node)
+workflow.set_entry_point("agent")
+workflow.set_finish_point("agent")
+graph = workflow.compile()</p>
+
+<h1>执行工作流</h1>
+
+<p>result = graph.invoke({"messages": [HumanMessage(content="你好")]})</p>
+
+<p>工程场景：
+- 客服系统中的多专家协作（路由用户问题到不同领域智能体）
+- 游戏NPC的决策流程
+- 复杂业务流程自动化</p>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>回答框架：先定位工具类型，再说明核心价值，最后对比同类工具</li>
+<li>加分点：提及实际使用场景或性能优化经验</li>
+<li>注意事项：避免混淆LangGraph与LangChain的基本概念</li>
+</ul>
+
+<h2>5. 技术趋势补充（2024年）</h2>
+
+<ul>
+<li>LangGraph正在成为构建AutoGPT类应用的主流选择</li>
+<li>与LangSmith的深度集成提供更好的调试能力</li>
+<li>社区开始出现基于LangGraph的垂直领域解决方案（如金融分析工作流）',
+'simple_answer': '"是的，LangGraph是LangChain团队今年推出的新工具，专门用于构建多智能体的复杂工作流。和Dify这种低代码平台不同，它更偏向开发者的编程式解决方案，特别适合需要状态保持和智能体协作的场景。比如开发一个客服系统时，可以用它来协调多个专业领域的AI助手共同处理用户问题。我们团队最近在尝试用它优化我们的智能审批流程。"'
+}</li>
+</ul>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

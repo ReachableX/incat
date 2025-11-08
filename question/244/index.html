@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">"1. 介绍RAG项目
+2. 常用损失函数有哪些？
+3. 什么是梯度下降？</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '1. 介绍RAG项目\n2. 常用损失函数有哪些？\n3. 什么是梯度下降？',
+'response': '## 1. 问题拆解与考察核心\n这三个问题分别考察候选人在以下方面的能力：\n1. <strong>RAG项目</strong>：评估对检索增强生成（Retrieval-Augmented Generation）技术的理解，以及实际项目经验。\n2. <strong>损失函数</strong>：考察机器学习基础，特别是对不同任务（如分类、回归）的损失函数选择能力。\n3. <strong>梯度下降</strong>：检验优化算法的核心原理理解，这是深度学习的基础知识。\n\n## 2. 分层讲解\n### 问题1：介绍RAG项目\n#### 基础概念\nRAG（Retrieval-Augmented Generation）是一种结合检索和生成的混合模型，用于提升生成式AI（如问答、对话系统）的准确性和事实性。它通过从外部知识库检索相关文档，再结合生成模型（如GPT）产生最终输出。\n\n#### 底层原理\n- <strong>检索阶段</strong>：使用稠密检索（如DPR）或稀疏检索（如BM25）从知识库中找出与输入相关的文档片段。\n- <strong>生成阶段</strong>：将检索到的文档与原始输入拼接，输入生成模型（如T5、GPT）产生最终响应。\n- <strong>优势</strong>：相比纯生成模型，RAG能减少幻觉（Hallucination），动态更新知识（只需更新检索库），且更可解释。\n\n#### 延伸知识点\n- 常见框架：Facebook的RAG模型、LangChain的RAG实现。\n- 评估指标：答案准确性、引用质量、生成流畅度。\n\n### 问题2：常用损失函数有哪些？\n#### 基础概念\n损失函数（Loss Function）衡量模型预测与真实值的差距，是训练优化的目标。\n\n#### 底层原理\n1. <strong>分类任务<em>*：\n   - 交叉熵损失（Cross-Entropy）：用于多分类，公式为 -Σ(y_i * log(p_i))。\n   - 二元交叉熵（Binary Cross-Entropy）：二分类任务。\n   - Focal Loss：解决类别不平衡问题，通过调整难易样本权重。\n2. *</em>回归任务</strong>：\n   - 均方误差（MSE）：预测连续值，对异常值敏感。\n   - 平均绝对误差（MAE）：对异常值更鲁棒。\n3. <strong>其他</strong>：\n   - 对比损失（Contrastive Loss）：用于度量学习（如人脸识别）。\n   - Triplet Loss：让同类样本更近，异类更远。\n\n#### 延伸知识点\n- 自定义损失函数：如结合业务指标的混合损失。\n- 损失函数选择依据：任务类型、数据分布、模型结构。\n\n### 问题3：什么是梯度下降？\n#### 基础概念\n梯度下降（Gradient Descent）是一种通过迭代调整参数以最小化损失函数的优化算法。核心思想是沿梯度（即损失函数下降最快的方向）逐步更新参数。\n\n#### 底层原理\n- <strong>计算梯度</strong>：通过反向传播计算损失函数对每个参数的偏导数。\n- <strong>参数更新</strong>：θ = θ - η * ∇J(θ)，其中η是学习率，∇J(θ)是梯度。\n- <strong>变体</strong>：\n  - 随机梯度下降（SGD）：每次用单个样本计算梯度，速度快但波动大。\n  - 小批量梯度下降（Mini-batch SGD）：平衡效率和稳定性，深度学习中最常用。\n  - 动量法（Momentum）：加入历史梯度信息，加速收敛。\n\n#### 延伸知识点\n- 学习率调度：如余弦退火、Warmup。\n- 二阶优化方法：如Adam（结合动量和自适应学习率）。\n\n## 3. 实践应用\n### RAG示例（伪代码）\n<code>python\nfrom transformers import RagTokenizer, RagRetriever, RagSequenceForGeneration\n\ntokenizer = RagTokenizer.from_pretrained("facebook/rag-sequence-nq")\nretriever = RagRetriever.from_pretrained("facebook/rag-sequence-nq", index_name="exact")\nmodel = RagSequenceForGeneration.from_pretrained("facebook/rag-sequence-nq", retriever=retriever)\n\ninput_text = "What is the capital of France?"\ninput_ids = tokenizer(input_text, return_tensors="pt").input_ids\noutputs = model.generate(input_ids)\nprint(tokenizer.decode(outputs[0], skip_special_tokens=True))\n</code>\n\n### 损失函数示例（PyTorch）\n<code>python\nimport torch.nn as nn\n\n# 分类任务\nloss_fn = nn.CrossEntropyLoss()\noutputs = model(inputs)\nloss = loss_fn(outputs, labels)\n\n# 回归任务\nloss_fn = nn.MSELoss()\nloss = loss_fn(predictions, targets)\n</code>\n\n### 梯度下降示例（SGD实现）\n<code>python\nlearning_rate = 0.01\nfor epoch in range(epochs):\n    optimizer.zero_grad()  # 清零梯度\n    outputs = model(inputs)\n    loss = loss_fn(outputs, labels)\n    loss.backward()        # 反向传播\n    optimizer.step()       # 参数更新（如optimizer = torch.optim.SGD(model.parameters(), lr=learning_rate)）\n</code>\n\n## 4. 应试技巧总结\n- <strong>RAG</strong>：强调“检索+生成”的双阶段设计，对比纯生成模型的优缺点。\n- <strong>损失函数</strong>：按任务分类回答，说明适用场景。\n- <strong>梯度下降</strong>：解释基本流程后，补充常见变体（如Adam）。\n\n## 5. 口语化总结（simple_answer）\n"1. RAG是一种结合检索和生成的AI技术，比如先搜索相关资料再生成答案，能减少错误。\n2. 损失函数看任务类型：分类常用交叉熵，回归用MSE或MAE，还有处理不平衡的Focal Loss。\n3. 梯度下降就是沿着损失函数下降最快的方向调整模型参数，像下山找最低点，常用SGD或Adam优化。"'
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

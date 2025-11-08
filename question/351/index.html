@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">7. 什么是矩阵的秩？
+8. Bert模型如何工作？输入输出分别是什么？</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '7. 什么是矩阵的秩？',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察线性代数的基础知识，特别是矩阵的性质和应用。面试官想评估：
+- 你是否理解矩阵秩的数学定义和几何意义。
+- 你能否解释秩在线性方程组、降维等场景中的作用。
+- 你对矩阵运算的实际应用是否有直观认识。</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>矩阵的秩（Rank）是指矩阵中线性无关的行向量或列向量的最大数量。通俗来说，它反映了矩阵所包含的“有效信息量”。例如：
+- 一个3×3矩阵的秩为3，意味着它的行或列完全独立（满秩）。
+- 如果秩为1，说明所有行/列都是其他行/列的倍数（高度冗余）。</p>
+
+<h3>底层原理</h3>
+
+<p>秩的数学定义与性质：
+- <strong>行秩=列秩</strong>：矩阵的行秩（行向量的无关数）和列秩（列向量的无关数）始终相等。
+- <strong>几何意义</strong>：秩等于矩阵变换后空间的维度。例如，秩为2的矩阵将3D空间压缩到2D平面。
+- <strong>计算方式</strong>：通过高斯消元法化为行阶梯形矩阵，非零行数即为秩。
+- <strong>关键作用</strong>：
+  - 判断线性方程组是否有解（秩与增广矩阵秩的关系）。
+  - 在机器学习中，低秩矩阵可用于降维（如PCA）或推荐系统（矩阵分解）。</p>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li><strong>满秩矩阵</strong>：秩等于行数或列数的最小值，此时矩阵可逆（方阵）或有唯一解。</li>
+<li><strong>秩与行列式</strong>：方阵行列式非零的充要条件是满秩。</li>
+<li><strong>实际应用</strong>：图像压缩（低秩近似）、神经网络权重矩阵的秩分析（模型复杂度）。</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="c1"># 示例：计算矩阵的秩</span>
+<span class="n">A</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span> 
+              <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">6</span><span class="p">],</span>  <span class="c1"># 第二行是第一行的2倍</span>
+              <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]])</span>
+<span class="n">rank</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">matrix_rank</span><span class="p">(</span><span class="n">A</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;矩阵的秩:&quot;</span><span class="p">,</span> <span class="n">rank</span><span class="p">)</span>  <span class="c1"># 输出2（因为只有两行独立）</span>
+
+<span class="c1"># 应用场景：PCA降维中通过秩确定主成分数量</span>
+<span class="n">data</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>  <span class="c1"># 假设有100个样本，10维特征</span>
+<span class="n">cov_matrix</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">cov</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">rowvar</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">rank</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">matrix_rank</span><span class="p">(</span><span class="n">cov_matrix</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;协方差矩阵的秩:&quot;</span><span class="p">,</span> <span class="n">rank</span><span class="p">)</span>  <span class="c1"># 通常等于特征的有效维度</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>答题框架：先定义秩（What），再解释几何意义（Why），最后举例计算（How）。</li>
+<li>注意事项：强调行秩和列秩的等价性；准备实际应用案例（如推荐系统）。</li>
+</ul>
+
+<p>',
+'simple_answer': '"矩阵的秩是指它的行或列中线性无关向量的最大数量。比如一个3×3矩阵，如果秩是2，说明它实际只能张成一个二维平面。秩在机器学习中很重要，比如PCA降维就是利用低秩近似来减少数据维度。"'
+}</p>
+
+<p>{
+'question': '8. Bert模型如何工作？输入输出分别是什么？',
+'response': '## 1. 问题拆解与考察核心
+这道题考察对BERT（Bidirectional Encoder Representations from Transformers）模型的理解。面试官想评估：
+- 你是否掌握BERT的核心架构和预训练-微调机制。
+- 你能否清晰描述输入输出的具体形式。
+- 你对BERT的创新点（如双向上下文编码）是否有深入认识。</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>BERT是谷歌2018年提出的基于Transformer编码器的预训练语言模型。其核心特点是：
+- <strong>双向上下文</strong>：通过掩码语言模型（MLM）同时学习左右上下文，优于GPT的单向模型。
+- <strong>通用性</strong>：通过预训练+微调范式适应多种NLP任务（如分类、问答）。</p>
+
+<h3>底层原理</h3>
+
+<h4>工作流程</h4>
+
+<ol>
+<li><p><strong>输入表示</strong>：</p>
+
+<ul>
+<li><strong>Token Embeddings</strong>：将单词或子词（WordPiece）转换为向量。</li>
+<li><strong>Segment Embeddings</strong>：区分句子对（如问答中的问题和答案）。</li>
+<li><strong>Position Embeddings</strong>：标记词的位置（类似Transformer）。</li>
+<li>特殊符号：<code>[CLS]</code>（分类标志）、<code>[SEP]</code>（分隔符）。</li>
+</ul></li>
+<li><p><strong>模型结构</strong>：</p>
+
+<ul>
+<li>多层Transformer编码器堆叠（如BERT-base有12层）。</li>
+<li>每层包含自注意力机制和前馈神经网络。</li>
+</ul></li>
+<li><p><strong>预训练任务</strong>：</p>
+
+<ul>
+<li><strong>MLM</strong>：随机遮盖15%的词，预测原词（如“猫追[MASK]” → “老鼠”）。</li>
+<li><strong>NSP</strong>（Next Sentence Prediction）：判断两句话是否连续。</li>
+</ul></li>
+<li><p><strong>微调</strong>：</p>
+
+<ul>
+<li>在具体任务（如情感分析）上微调全模型，通常只需添加任务特定输出层。</li>
+</ul></li>
+</ol>
+
+<h4>输入输出</h4>
+
+<ul>
+<li><strong>输入</strong>：
+<ul>
+<li>单句或句子对，转换为Token ID序列（如<code>[CLS] 我 爱 机器 学习 [SEP]</code>）。</li>
+<li>最大长度通常为512（需填充或截断）。</li>
+</ul></li>
+<li><strong>输出</strong>：
+<ul>
+<li><strong>序列输出</strong>：每个Token的上下文向量（如命名实体识别）。</li>
+<li><strong>[CLS]向量</strong>：聚合整个序列信息，用于分类任务。</li>
+</ul></li>
+</ul>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li><strong>与GPT区别</strong>：BERT使用编码器，GPT使用解码器；BERT双向，GPT单向。</li>
+<li><strong>变体</strong>：RoBERTa（移除NSP）、ALBERT（参数共享）。</li>
+<li><strong>实际限制</strong>：长文本处理能力有限（因位置编码限制）。</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">transformers</span><span class="w"> </span><span class="kn">import</span> <span class="n">BertTokenizer</span><span class="p">,</span> <span class="n">BertModel</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+
+<span class="c1"># 加载预训练模型和分词器</span>
+<span class="n">tokenizer</span> <span class="o">=</span> <span class="n">BertTokenizer</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span><span class="s1">&#39;bert-base-chinese&#39;</span><span class="p">)</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">BertModel</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span><span class="s1">&#39;bert-base-chinese&#39;</span><span class="p">)</span>
+
+<span class="c1"># 输入示例</span>
+<span class="n">inputs</span> <span class="o">=</span> <span class="n">tokenizer</span><span class="p">(</span><span class="s2">&quot;BERT模型如何工作？&quot;</span><span class="p">,</span> <span class="n">return_tensors</span><span class="o">=</span><span class="s2">&quot;pt&quot;</span><span class="p">)</span>
+
+<span class="c1"># 前向传播</span>
+<span class="n">outputs</span> <span class="o">=</span> <span class="n">model</span><span class="p">(</span><span class="o">**</span><span class="n">inputs</span><span class="p">)</span>
+<span class="n">last_hidden_states</span> <span class="o">=</span> <span class="n">outputs</span><span class="o">.</span><span class="n">last_hidden_state</span>  <span class="c1"># 序列输出 (1, seq_len, 768)</span>
+<span class="n">pooler_output</span> <span class="o">=</span> <span class="n">outputs</span><span class="o">.</span><span class="n">pooler_output</span>           <span class="c1"># [CLS]向量 (1, 768)</span>
+
+<span class="c1"># 微调示例（添加分类头）</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">BertForClassification</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">bert</span> <span class="o">=</span> <span class="n">BertModel</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span><span class="s1">&#39;bert-base-chinese&#39;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">classifier</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="mi">768</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>  <span class="c1"># 二分类</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">input_ids</span><span class="p">,</span> <span class="n">attention_mask</span><span class="p">):</span>
+        <span class="n">outputs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">bert</span><span class="p">(</span><span class="n">input_ids</span><span class="o">=</span><span class="n">input_ids</span><span class="p">,</span> <span class="n">attention_mask</span><span class="o">=</span><span class="n">attention_mask</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">classifier</span><span class="p">(</span><span class="n">outputs</span><span class="o">.</span><span class="n">pooler_output</span><span class="p">)</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>答题框架：先总述BERT是什么，再分步解释输入-处理-输出，最后对比其他模型。</li>
+<li>注意事项：强调双向性和预训练任务；准备Hugging Face实际调用示例。</li>
+</ul>
+
+<p>',
+'simple_answer': '"BERT是一个基于Transformer编码器的预训练模型，它的输入是单词或子词的序列，会加上位置和句子类型编码。输出有两种：一个是每个词的上下文向量（比如做NER任务时用），另一个是开头的[CLS]标志向量（适合分类任务）。BERT通过掩码语言模型和下一句预测来预训练，能捕捉双向上下文信息，微调后可以用于各种NLP任务。"'
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

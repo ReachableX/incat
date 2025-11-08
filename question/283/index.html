@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">2.比如说分词或者是命名实体识别这块有做过吗？
+
+3.你可以解释一下什么是命名实体吗？</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '2.比如说分词或者是命名实体识别这块有做过吗？\n3.你可以解释一下什么是命名实体吗？',
+'response': '## 1. 问题拆解与考察核心
+这两个问题主要考察：
+- 对NLP基础任务（分词、NER）的实践经验（问题2）
+- 对命名实体（Named Entity）概念的理解（问题3）
+面试官意图评估：
+1. 是否具备实际NLP项目经验
+2. 对信息抽取基础概念的掌握程度
+3. 能否区分命名实体与其他文本单元</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<h4>命名实体（问题3）</h4>
+
+<p>命名实体（Named Entity）是指文本中具有特定意义的专有名词，通常包括：
+- 人名（如"马云"）
+- 地名（如"北京市"）
+- 组织机构名（如"阿里巴巴"）
+- 时间表达式（如"2023年"）
+- 数字量（如"100万元"）
+- 其他领域特定实体（如医疗领域的"糖尿病"）</p>
+
+<h4>命名实体识别（NER）</h4>
+
+<p>命名实体识别（Named Entity Recognition）是NLP任务，目的是从文本中检测并分类这些实体。例如：
+输入："马云在杭州创立了阿里巴巴"
+输出：[马云/PERSON, 杭州/LOCATION, 阿里巴巴/ORGANIZATION]</p>
+
+<h3>底层原理</h3>
+
+<h4>NER技术发展</h4>
+
+<ol>
+<li><p><strong>传统方法</strong>：</p>
+
+<ul>
+<li>基于规则：手工编写正则表达式或词典</li>
+<li>统计机器学习：HMM、CRF等模型</li>
+</ul></li>
+<li><p><strong>深度学习方法</strong>：</p>
+
+<ul>
+<li>BiLSTM-CRF：结合双向LSTM和条件随机场</li>
+<li>Transformer-based：BERT等预训练模型</li>
+<li>最新进展（2023）：
+<ul>
+<li>大语言模型（如GPT-4）的zero-shot NER能力</li>
+<li>多语言/跨领域NER的迁移学习</li>
+</ul></li>
+</ul></li>
+</ol>
+
+<h4>分词（问题2相关）</h4>
+
+<p>中文分词是将连续汉字序列切分为有意义的词语。例如：
+输入："我爱自然语言处理"
+输出：["我","爱","自然语言处理"]</p>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>实体链接（Entity Linking）：将识别出的实体链接到知识库（如维基百科）</li>
+<li>嵌套命名实体（如"北京大学人民医院"包含两个实体）</li>
+<li>低资源场景下的NER（小样本学习）</li>
+<li>领域自适应（如医疗NER迁移到金融领域）</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 使用Hugging Face进行NER的示例</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">transformers</span><span class="w"> </span><span class="kn">import</span> <span class="n">AutoTokenizer</span><span class="p">,</span> <span class="n">AutoModelForTokenClassification</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">transformers</span><span class="w"> </span><span class="kn">import</span> <span class="n">pipeline</span>
+
+<span class="c1"># 加载预训练模型（中文NER）</span>
+<span class="n">tokenizer</span> <span class="o">=</span> <span class="n">AutoTokenizer</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span><span class="s2">&quot;bert-base-chinese&quot;</span><span class="p">)</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">AutoModelForTokenClassification</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span><span class="s2">&quot;bert-base-chinese&quot;</span><span class="p">)</span>
+
+<span class="c1"># 创建NER pipeline</span>
+<span class="n">nlp_ner</span> <span class="o">=</span> <span class="n">pipeline</span><span class="p">(</span><span class="s2">&quot;ner&quot;</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="n">model</span><span class="p">,</span> <span class="n">tokenizer</span><span class="o">=</span><span class="n">tokenizer</span><span class="p">)</span>
+
+<span class="c1"># 示例文本</span>
+<span class="n">text</span> <span class="o">=</span> <span class="s2">&quot;马云在杭州创立了阿里巴巴&quot;</span>
+
+<span class="c1"># 执行NER</span>
+<span class="n">ner_results</span> <span class="o">=</span> <span class="n">nlp_ner</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">ner_results</span><span class="p">)</span>
+
+<span class="c1"># 输出示例：</span>
+<span class="c1"># [{&#39;word&#39;: &#39;马&#39;, &#39;score&#39;: 0.99, &#39;entity&#39;: &#39;B-PER&#39;, &#39;index&#39;: 1},</span>
+<span class="c1">#  {&#39;word&#39;: &#39;云&#39;, &#39;score&#39;: 0.98, &#39;entity&#39;: &#39;I-PER&#39;, &#39;index&#39;: 2},</span>
+<span class="c1">#  {&#39;word&#39;: &#39;杭&#39;, &#39;score&#39;: 0.99, &#39;entity&#39;: &#39;B-LOC&#39;, &#39;index&#39;: 4},</span>
+<span class="c1">#  {&#39;word&#39;: &#39;州&#39;, &#39;score&#39;: 0.98, &#39;entity&#39;: &#39;I-LOC&#39;, &#39;index&#39;: 5},</span>
+<span class="c1">#  {&#39;word&#39;: &#39;阿&#39;, &#39;score&#39;: 0.97, &#39;entity&#39;: &#39;B-ORG&#39;, &#39;index&#39;: 8},</span>
+<span class="c1">#  {&#39;word&#39;: &#39;里&#39;, &#39;score&#39;: 0.96, &#39;entity&#39;: &#39;I-ORG&#39;, &#39;index&#39;: 9},</span>
+<span class="c1">#  {&#39;word&#39;: &#39;巴&#39;, &#39;score&#39;: 0.95, &#39;entity&#39;: &#39;I-ORG&#39;, &#39;index&#39;: 10},</span>
+<span class="c1">#  {&#39;word&#39;: &#39;巴&#39;, &#39;score&#39;: 0.94, &#39;entity&#39;: &#39;I-ORG&#39;, &#39;index&#39;: 11}]</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li><p>问题2回答框架：</p>
+
+<ol>
+<li>说明是否有相关经验</li>
+<li>描述具体使用的方法/工具</li>
+<li>提及遇到的挑战和解决方案</li>
+<li>量化效果（如有）</li>
+</ol></li>
+<li><p>问题3回答框架：</p>
+
+<ol>
+<li>定义命名实体</li>
+<li>举例说明常见类型</li>
+<li>可补充与普通名词的区别</li>
+</ol></li>
+</ul>
+
+<h2>5. 口语化总结</h2>
+
+<p>'simple_answer': '"关于分词和NER，我之前在XX项目中使用过BERT-CRF模型进行中文命名实体识别，主要抽取了人物、地点等信息。命名实体简单说就是文本中有特定意义的专有名词，比如'北京'是地点，'张三'是人名。现在的预训练模型如BERT已经能很好地处理这类任务，但在实际应用中还需要处理嵌套实体、领域迁移等问题。"'
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

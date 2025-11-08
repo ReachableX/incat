@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">20.装饰器的作用
+21.给你一个有序数组插入一个新的数保持顺序不变，要用算法降低时间复杂的</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '20.装饰器的作用',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察对Python装饰器的理解，面试官想评估：
+- 你是否理解装饰器的基本概念和语法。
+- 你能否解释装饰器如何增强函数功能而不修改其代码。
+- 你对装饰器在实际开发中的应用场景是否了解。</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>装饰器是Python中的一种高级功能，它允许你在不修改原函数代码的情况下，为函数添加额外的功能。装饰器本质上是一个函数，它接受一个函数作为参数，并返回一个新的函数。</p>
+
+<h3>底层原理</h3>
+
+<p>装饰器的工作原理：
+- 函数作为对象：在Python中，函数是一等公民，可以作为参数传递或返回。
+- 闭包机制：装饰器通常利用闭包来保存原函数的状态。
+- 语法糖：@decorator_name 是装饰器的语法糖，它简化了装饰器的使用。</p>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>多层装饰器：一个函数可以被多个装饰器修饰，执行顺序是从下往上。</li>
+<li>带参数的装饰器：装饰器本身也可以接受参数，需要额外嵌套一层函数。</li>
+<li>类装饰器：除了函数装饰器，还可以使用类来实现装饰器。</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 示例：一个简单的装饰器，用于计算函数执行时间</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">timing_decorator</span><span class="p">(</span><span class="n">func</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">wrapper</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+        <span class="n">start_time</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="n">func</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+        <span class="n">end_time</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">func</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2"> executed in </span><span class="si">{</span><span class="n">end_time</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">start_time</span><span class="si">}</span><span class="s2"> seconds&quot;</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">result</span>
+    <span class="k">return</span> <span class="n">wrapper</span>
+
+<span class="nd">@timing_decorator</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">some_function</span><span class="p">():</span>
+    <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Function executed&quot;</span><span class="p">)</span>
+
+<span class="n">some_function</span><span class="p">()</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>答题框架：先定义装饰器（What），再解释其工作原理（How），然后举例说明应用场景（Why）。</li>
+<li>注意事项：强调装饰器的非侵入性特点，准备解释闭包和函数作为对象的概念。</li>
+</ul>
+
+<p>\'simple_answer\': \'"装饰器是Python中一种强大的工具，它允许我们在不修改原函数代码的情况下，为函数添加额外的功能。比如，我们可以用装饰器来记录日志、测量执行时间或进行权限检查。简单来说，装饰器就像一个包装纸，把原函数包起来，给它增加一些新特性。"\'
+}</p>
+
+<p>{
+'question': '21.给你一个有序数组插入一个新的数保持顺序不变，要用算法降低时间复杂',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察对算法和数据结构的理解，面试官想评估：
+- 你是否能利用有序数组的特性优化插入操作。
+- 你能否选择合适的算法来降低时间复杂度。
+- 你对二分查找的应用是否熟悉。</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>在一个有序数组中插入一个新元素，并保持数组有序，最简单的方法是遍历数组找到合适的位置，然后插入。这种方法的时间复杂度是O(n)。</p>
+
+<h3>底层原理</h3>
+
+<p>为了降低时间复杂度，可以利用二分查找来找到插入位置。二分查找的时间复杂度是O(log n)，但插入操作本身仍然是O(n)，因为需要移动元素。然而，如果使用链表或其他数据结构，可以优化插入操作。</p>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>二分查找的变种：可以用于找到第一个大于或等于目标值的位置。</li>
+<li>其他数据结构：如平衡二叉搜索树，可以在O(log n)时间内完成插入。</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 示例：使用二分查找找到插入位置</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">insert_into_sorted_array</span><span class="p">(</span><span class="n">arr</span><span class="p">,</span> <span class="n">num</span><span class="p">):</span>
+    <span class="n">left</span><span class="p">,</span> <span class="n">right</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">arr</span><span class="p">)</span>
+    <span class="k">while</span> <span class="n">left</span> <span class="o">&lt;</span> <span class="n">right</span><span class="p">:</span>
+        <span class="n">mid</span> <span class="o">=</span> <span class="p">(</span><span class="n">left</span> <span class="o">+</span> <span class="n">right</span><span class="p">)</span> <span class="o">//</span> <span class="mi">2</span>
+        <span class="k">if</span> <span class="n">arr</span><span class="p">[</span><span class="n">mid</span><span class="p">]</span> <span class="o">&lt;</span> <span class="n">num</span><span class="p">:</span>
+            <span class="n">left</span> <span class="o">=</span> <span class="n">mid</span> <span class="o">+</span> <span class="mi">1</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">right</span> <span class="o">=</span> <span class="n">mid</span>
+    <span class="n">arr</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="n">left</span><span class="p">,</span> <span class="n">num</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">arr</span>
+
+<span class="c1"># 测试</span>
+<span class="n">sorted_array</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">9</span><span class="p">]</span>
+<span class="n">new_num</span> <span class="o">=</span> <span class="mi">4</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">insert_into_sorted_array</span><span class="p">(</span><span class="n">sorted_array</span><span class="p">,</span> <span class="n">new_num</span><span class="p">))</span>  <span class="c1"># 输出: [1, 3, 4, 5, 7, 9]</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>答题框架：先描述问题（What），再提出解决方案（How），最后分析时间复杂度（Why）。</li>
+<li>注意事项：强调二分查找的优势，同时指出插入操作的时间复杂度限制。</li>
+</ul>
+
+<p>\'simple_answer\': \'"对于有序数组插入新元素的问题，我们可以先用二分查找找到合适的插入位置，这样查找的时间复杂度能从O(n)降到O(log n)。虽然插入操作本身还是O(n)，但整体效率已经优化了。比如在Python中，可以用bisect模块的insort函数直接实现这个功能。"\'
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">13. 重排序策略？
+14. 介绍一下P-Tuning</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '13. 重排序策略？',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察对推荐系统或搜索系统中排序优化的理解。面试官想评估：
+- 你是否了解重排序的基本概念及其在推荐/搜索系统中的作用。
+- 你能否解释常见的重排序策略及其优缺点。
+- 你对实际应用场景的理解和优化思路。</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>重排序（Re-ranking）是指在初步排序（如基于CTR预估的排序）后，对结果进行进一步调整的策略。目的是优化用户体验，解决单一目标排序的局限性（如多样性不足、冷启动问题等）。</p>
+
+<h3>底层原理</h3>
+
+<p>常见的重排序策略：
+1. <strong>多样性重排序</strong>：避免推荐相似内容，提升用户体验。例如：
+   - MMR（Maximal Marginal Relevance）：平衡相关性和多样性。
+   - 基于聚类的重排序：将结果聚类后，从不同类别中选取内容。
+2. <strong>上下文感知重排序</strong>：考虑用户当前上下文（如时间、地点、设备等）。
+3. <strong>多目标优化</strong>：结合多个目标（如CTR、时长、点赞等）进行加权排序。
+4. <strong>强化学习重排序</strong>：使用强化学习动态调整排序策略，优化长期收益。</p>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>重排序与精排（精排通常指初步排序，重排序是后续优化）。</li>
+<li>重排序的实时性要求（通常需要在毫秒级完成）。</li>
+<li>常见追问：如何平衡相关性和多样性？如何处理冷启动问题？</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 示例：MMR多样性重排序的简化实现</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">mmr_reranking</span><span class="p">(</span><span class="n">items</span><span class="p">,</span> <span class="n">similarity_matrix</span><span class="p">,</span> <span class="n">lambda_param</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">top_k</span><span class="o">=</span><span class="mi">10</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    MMR重排序</span>
+<span class="sd">    - items: 待排序的item列表</span>
+<span class="sd">    - similarity_matrix: item相似度矩阵</span>
+<span class="sd">    - lambda_param: 平衡相关性和多样性的参数</span>
+<span class="sd">    - top_k: 返回的item数量</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">selected</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">remaining</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">items</span><span class="p">)))</span>
+
+    <span class="c1"># 初始选择最相关的item</span>
+    <span class="n">first_item</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argmax</span><span class="p">([</span><span class="n">item</span><span class="p">[</span><span class="s1">&#39;score&#39;</span><span class="p">]</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">items</span><span class="p">])</span>
+    <span class="n">selected</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">first_item</span><span class="p">)</span>
+    <span class="n">remaining</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">first_item</span><span class="p">)</span>
+
+    <span class="k">while</span> <span class="nb">len</span><span class="p">(</span><span class="n">selected</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">top_k</span> <span class="ow">and</span> <span class="n">remaining</span><span class="p">:</span>
+        <span class="n">mmr_scores</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">remaining</span><span class="p">:</span>
+            <span class="c1"># 计算相关性部分</span>
+            <span class="n">relevance</span> <span class="o">=</span> <span class="n">items</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="s1">&#39;score&#39;</span><span class="p">]</span>
+            <span class="c1"># 计算多样性部分（最大相似度）</span>
+            <span class="n">max_sim</span> <span class="o">=</span> <span class="nb">max</span><span class="p">([</span><span class="n">similarity_matrix</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">j</span><span class="p">]</span> <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="n">selected</span><span class="p">])</span> <span class="k">if</span> <span class="n">selected</span> <span class="k">else</span> <span class="mi">0</span>
+            <span class="c1"># MMR得分</span>
+            <span class="n">mmr_score</span> <span class="o">=</span> <span class="n">lambda_param</span> <span class="o">*</span> <span class="n">relevance</span> <span class="o">-</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">lambda_param</span><span class="p">)</span> <span class="o">*</span> <span class="n">max_sim</span>
+            <span class="n">mmr_scores</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">mmr_score</span><span class="p">)</span>
+
+        <span class="c1"># 选择MMR得分最高的item</span>
+        <span class="n">next_item</span> <span class="o">=</span> <span class="n">remaining</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="n">mmr_scores</span><span class="p">)]</span>
+        <span class="n">selected</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">next_item</span><span class="p">)</span>
+        <span class="n">remaining</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">next_item</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="p">[</span><span class="n">items</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">selected</span><span class="p">]</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>答题框架：先定义重排序（What），再解释常见策略（How），然后说明应用场景（Where）。</li>
+<li>注意事项：强调重排序与初步排序的区别；准备实际案例（如电商推荐、视频推荐等）。</li>
+</ul>
+
+<p>'simple_answer': '"重排序是在初步排序后进一步优化结果的策略，比如在推荐系统中，初步排序可能只考虑点击率，而重排序会加入多样性、上下文等因素。常见方法有MMR算法平衡相关性和多样性，或者用强化学习优化长期收益。简单说，就是让推荐结果不仅准确，还要丰富多样。"'
+}</p>
+
+<p>{
+'question': '14. 介绍一下P-Tuning',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察对预训练语言模型微调技术的理解。面试官想评估：
+- 你是否了解P-Tuning的基本概念及其与传统微调的区别。
+- 你能否解释P-Tuning的工作原理和优势。
+- 你对参数高效微调（Parameter-Efficient Fine-Tuning）技术的了解。</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>P-Tuning是一种参数高效的微调方法，通过引入可学习的连续提示（prompt）参数来微调预训练语言模型，避免全参数微调的高成本。它是Prompt Tuning的改进版本，解决了离散提示的优化难题。</p>
+
+<h3>底层原理</h3>
+
+<p>P-Tuning的核心思想：
+1. <strong>连续提示</strong>：将传统的离散提示（如文本模板）替换为可学习的连续向量，这些向量通过梯度下降优化。
+2. <strong>双向LSTM编码器</strong>：使用双向LSTM对提示向量进行编码，增强提示的上下文感知能力（v1版本）。
+3. <strong>参数高效</strong>：仅优化提示参数和少量额外参数，保持预训练模型参数冻结。</p>
+
+<p>优势：
+- 相比全参数微调，显著减少计算和存储开销。
+- 相比离散提示，性能更稳定且可优化。
+- 在小样本场景下表现优异。</p>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>P-Tuning v2：改进为跨层共享提示参数，适用于大模型（如GPT-3）。</li>
+<li>与其他高效微调方法的对比（如Adapter、LoRA）。</li>
+<li>常见追问：P-Tuning为什么在小样本场景有效？如何设计提示模板？</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 示例：P-Tuning的简化实现思路（基于Hugging Face）</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">transformers</span><span class="w"> </span><span class="kn">import</span> <span class="n">AutoModelForSequenceClassification</span><span class="p">,</span> <span class="n">AutoTokenizer</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+
+<span class="c1"># 加载预训练模型</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">AutoModelForSequenceClassification</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span><span class="s1">&#39;bert-base-uncased&#39;</span><span class="p">)</span>
+<span class="n">tokenizer</span> <span class="o">=</span> <span class="n">AutoTokenizer</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span><span class="s1">&#39;bert-base-uncased&#39;</span><span class="p">)</span>
+
+<span class="c1"># 冻结模型参数</span>
+<span class="k">for</span> <span class="n">param</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">parameters</span><span class="p">():</span>
+    <span class="n">param</span><span class="o">.</span><span class="n">requires_grad</span> <span class="o">=</span> <span class="kc">False</span>
+
+<span class="c1"># 添加可学习的提示参数</span>
+<span class="n">prompt_length</span> <span class="o">=</span> <span class="mi">10</span>
+<span class="n">hidden_size</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">hidden_size</span>
+<span class="n">prompt_embeddings</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">nn</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="n">prompt_length</span><span class="p">,</span> <span class="n">hidden_size</span><span class="p">))</span>
+
+<span class="c1"># 修改输入处理</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">forward_with_prompt</span><span class="p">(</span><span class="n">input_ids</span><span class="p">,</span> <span class="n">attention_mask</span><span class="p">):</span>
+    <span class="c1"># 获取原始嵌入</span>
+    <span class="n">embeddings</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">bert</span><span class="o">.</span><span class="n">embeddings</span><span class="p">(</span><span class="n">input_ids</span><span class="p">)</span>
+
+    <span class="c1"># 拼接提示嵌入</span>
+    <span class="n">batch_size</span> <span class="o">=</span> <span class="n">embeddings</span><span class="o">.</span><span class="n">size</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+    <span class="n">prompt</span> <span class="o">=</span> <span class="n">prompt_embeddings</span><span class="o">.</span><span class="n">unsqueeze</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">expand</span><span class="p">(</span><span class="n">batch_size</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">modified_embeddings</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">cat</span><span class="p">([</span><span class="n">prompt</span><span class="p">,</span> <span class="n">embeddings</span><span class="p">],</span> <span class="n">dim</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+
+    <span class="c1"># 调整attention_mask</span>
+    <span class="n">modified_attention_mask</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">cat</span><span class="p">([</span>
+        <span class="n">torch</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">batch_size</span><span class="p">,</span> <span class="n">prompt_length</span><span class="p">)</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">attention_mask</span><span class="o">.</span><span class="n">device</span><span class="p">),</span>
+        <span class="n">attention_mask</span>
+    <span class="p">],</span> <span class="n">dim</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+
+    <span class="c1"># 前向传播</span>
+    <span class="n">outputs</span> <span class="o">=</span> <span class="n">model</span><span class="p">(</span><span class="n">inputs_embeds</span><span class="o">=</span><span class="n">modified_embeddings</span><span class="p">,</span> <span class="n">attention_mask</span><span class="o">=</span><span class="n">modified_attention_mask</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">outputs</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>答题框架：先定义P-Tuning（What），再解释工作原理（How），然后说明优势（Why）。</li>
+<li>注意事项：强调与全参数微调的区别；准备小样本场景的案例。</li>
+</ul>
+
+<p>'simple_answer': '"P-Tuning是一种高效微调预训练模型的方法，它通过引入可学习的连续提示参数来调整模型行为，而不需要更新全部参数。相比传统微调，它更节省资源，尤其适合小样本场景。简单说，就是给模型添加一些可训练的"提示词"，让模型快速适应新任务。"'
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

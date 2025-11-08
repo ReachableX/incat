@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">
+8.开发的时候，我们经常会在源代码里看到有这样一句代码，“if __name__ == '__main__':”，这句有什么作用呢？</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '开发的时候，我们经常会在源代码里看到有这样一句代码，“if __name__ == '__main__':”，这句有什么作用呢？',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察Python模块化编程的基础知识。面试官想评估：
+- 你是否理解Python脚本作为模块导入和直接执行的区别
+- 你是否掌握<code>__name__</code>这个特殊变量的作用
+- 你能否合理使用这个机制来组织代码结构</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p><code>if __name__ == "__main__":</code>是Python中常见的代码块，用于区分模块是被导入还是直接运行。简单来说：
+- 当Python文件被直接运行时，<code>__name__</code>会被设置为<code>"__main__"</code>
+- 当Python文件被作为模块导入时，<code>__name__</code>会被设置为模块名</p>
+
+<h3>底层原理</h3>
+
+<ol>
+<li><p>Python解释器执行过程：</p>
+
+<ul>
+<li>执行Python文件时，解释器会先给该模块设置<code>__name__</code>属性</li>
+<li>如果是主程序（直接运行），<code>__name__</code>设为<code>"__main__"</code></li>
+<li>如果是被导入的模块，<code>__name__</code>设为模块名（不含.py后缀）</li>
+</ul></li>
+<li><p>设计目的：</p>
+
+<ul>
+<li>允许模块既可以被其他程序导入使用，也可以作为独立脚本运行</li>
+<li>避免模块被导入时自动执行测试代码或不需要的代码</li>
+</ul></li>
+<li><p>案例说明：
+假设有文件<code>module.py</code>：</p>
+
+<div class="codehilite">
+<pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">func</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;This is a function&quot;</span><span class="p">)</span>
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;This runs when executed directly&quot;</span><span class="p">)</span>
+    <span class="n">func</span><span class="p">()</span>
+</code></pre>
+</div>
+
+<ul>
+<li>直接运行<code>python module.py</code>会输出两行</li>
+<li>在其他文件中<code>import module</code>只会导入func()，不会执行print语句</li>
+</ul></li>
+</ol>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>常见使用场景：
+<ul>
+<li>模块的测试代码</li>
+<li>命令行接口(CLI)的入口</li>
+<li>防止导入时执行某些初始化操作</li>
+</ul></li>
+<li>相关特殊变量：
+<ul>
+<li><code>__file__</code>：当前模块的文件路径</li>
+<li><code>__package__</code>：当前模块的包名</li>
+</ul></li>
+<li>现代Python项目中的替代方案：
+<ul>
+<li>使用<code>def main()</code>函数+<code>if __name__ == "__main__"</code>是更规范的做法</li>
+<li>大型项目可能使用<code>click</code>或<code>argparse</code>等专门的CLI框架</li>
+</ul></li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 示例：规范的模块结构</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;主程序的业务逻辑&quot;&quot;&quot;</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Running main program&quot;</span><span class="p">)</span>
+    <span class="c1"># 其他业务代码...</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">utility_func</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;供其他模块调用的工具函数&quot;&quot;&quot;</span>
+    <span class="k">return</span> <span class="s2">&quot;utility&quot;</span>
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
+    <span class="c1"># 只有直接运行此文件时才会执行</span>
+    <span class="n">main</span><span class="p">()</span>
+    <span class="c1"># 可以在这里添加测试代码</span>
+    <span class="k">assert</span> <span class="n">utility_func</span><span class="p">()</span> <span class="o">==</span> <span class="s2">&quot;utility&quot;</span>
+</code></pre>
+</div>
+
+<p>工程场景：
+- 在大型项目中，通常会有多个模块，每个模块可能有自己的测试代码
+- 使用这种结构可以确保：
+  - 模块被导入时不会意外执行测试代码
+  - 模块也可以作为独立脚本运行测试
+  - 代码更清晰，可维护性更好</p>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>答题框架：
+<ol>
+<li>解释<code>__name__</code>变量的作用</li>
+<li>说明直接运行和导入时的区别</li>
+<li>举例典型使用场景</li>
+<li>可以提到相关的最佳实践</li>
+</ol></li>
+<li>注意事项：
+<ul>
+<li>不要简单回答"这是程序的入口"，要解释清楚背后的机制</li>
+<li>可以对比其他语言(如Java的main方法)的类似机制</li>
+<li>如果熟悉，可以提到Python的模块系统原理
+',
+'simple_answer': '"这个语句的作用是判断当前模块是被直接运行还是被导入。当Python文件直接运行时，<code>__name__</code>会被设为<code>"__main__"</code>，这时if条件成立，下面的代码就会执行；而当文件被导入时，<code>__name__</code>是模块名，if条件不成立。这样设计可以让模块既能单独运行测试代码，又能在被导入时不执行这些代码。实际开发中，我们常用它来隔离模块的测试代码或定义程序入口。"'
+}</li>
+</ul></li>
+</ul>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

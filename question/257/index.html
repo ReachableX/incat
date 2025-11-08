@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">7. 你们用什么卡进行部署？
+8. CUDA是什么版本？
+9. 介绍一下MCP"</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '7. 你们用什么卡进行部署？\n8. CUDA是什么版本？\n9. 介绍一下MCP',
+'response': '## 1. 问题拆解与考察核心\n这三个问题主要考察候选人对深度学习硬件部署环境的了解，包括：\n- 对主流GPU硬件的熟悉程度（问题7）\n- CUDA版本与深度学习框架的兼容性（问题8）\n- 对NVIDIA多芯片封装技术（MCP）的认知（问题9）\n\n## 2. 分层讲解\n### 问题7：部署用卡\n#### 基础概念\n工业界部署深度学习模型主要使用NVIDIA GPU，因其CUDA生态完善。常见选择包括：\n- <strong>Tesla系列</strong>（如A100/A800、H100/H800）：数据中心级显卡，支持NVLink和多实例GPU（MIG）\n- <strong>消费级显卡</strong>（如RTX 4090）：性价比高但缺乏ECC内存和官方数据中心支持\n\n#### 底层原理\n选择依据：\n1. <strong>计算能力</strong>：TFLOPS指标（如A100的312 TFLOPS FP16）\n2. <strong>显存容量</strong>：大模型需要显存（如H100的80GB HBM3）\n3. <strong>互联带宽</strong>：NVLink比PCIe快6倍（A100 NVLink带宽600GB/s）\n\n#### 延伸知识点\n- <strong>国产替代</strong>：华为昇腾910B、寒武纪MLU370\n- <strong>部署优化</strong>：TensorRT量化、FP8精度支持（H100新增）\n\n### 问题8：CUDA版本\n#### 基础概念\nCUDA是NVIDIA的GPU并行计算平台，版本需与驱动和框架匹配。截至2024年：\n- <strong>最新稳定版</strong>：CUDA 12.4（需Driver 550+）\n- <strong>主流框架要求</strong>：\n  - PyTorch 2.3：CUDA 11.8/12.1\n  - TensorFlow 2.16：CUDA 11.8\n\n#### 底层原理\n版本差异：\n- <strong>CUDA 12</strong>：支持Hopper架构（H100）、异步内存复制\n- <strong>CUDA 11</strong>：兼容Ampere架构（A100）\n关键限制：\n- 旧显卡（如P100）最高支持CUDA 11\n- Windows WSL2需CUDA 11.7+\n\n#### 延伸知识点\n- <strong>cuDNN</strong>：深度神经网络加速库（如v8.9.7对应CUDA 12.x）\n- <strong>容器部署</strong>：NGC镜像已预装匹配版本\n\n### 问题9：MCP技术\n#### 基础概念\nMCP（Multi-Chip Package）是NVIDIA的芯片封装技术，代表作：\n- <strong>Grace Hopper</strong>：CPU（Grace）+ GPU（Hopper）合封\n- <strong>H100 NVL</strong>：两块H100通过NVLink-C2C互联\n\n#### 底层原理\n技术亮点：\n1. <strong>NVLink-C2C</strong>：芯片间900GB/s带宽（比PCIe 5.0快7倍）\n2. <strong>统一内存</strong>：CPU/GPU共享内存空间\n3. <strong>能效比</strong>：GH200比x86+GPU方案省电60%\n\n#### 延伸知识点\n- <strong>应用场景</strong>：大语言模型训练（如GPT-4）、推荐系统\n- <strong>竞争技术</strong>：AMD MI300A（CPU+GPU）、Intel Ponte Vecchio\n\n## 3. 实践应用\n<code>bash\n# 检查CUDA版本的命令行\nnvidia-smi  # 显示驱动和CUDA版本\nnvcc --version  # 查看编译器版本\n\n# PyTorch选择CUDA版本的安装示例\npip install torch==2.3.0+cu121 --index-url https://download.pytorch.org/whl/cu121\n</code>\n\n## 4. 应试技巧总结\n- <strong>硬件问题</strong>：按"型号→参数→适用场景"结构回答\n- <strong>版本问题</strong>：说明"框架兼容性+生产环境考量"\n- <strong>新技术问题</strong>：突出"设计目标+性能指标"\n',
+'simple_answer': '"我们主要用NVIDIA Tesla系列（如A100/H100）部署生产环境，兼顾算力和显存需求。CUDA版本通常选择12.x（对应最新框架支持），实际版本会根据PyTorch/TensorFlow要求调整。MCP是NVIDIA的多芯片封装技术，像Grace Hopper超级芯片就把CPU和GPU封装在一起，通过NVLink-C2C实现超高带宽，特别适合大模型训练。"'
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">11.这里提到的三层架构，这个三层怎么理解？</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '这里提到的三层架构，这个三层怎么理解？',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察对软件架构中经典分层模式的理解。面试官想评估：
+- 你是否掌握三层架构的基本组成和职责划分
+- 能否解释各层之间的交互逻辑
+- 是否了解现代技术栈中三层架构的演进（如微服务、云原生下的变化）</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>三层架构（3-Tier Architecture）是软件系统的经典分层设计，包含：
+1. <strong>表示层（Presentation Layer）</strong>：用户直接交互的界面（如Web页面、App界面）
+2. <strong>业务逻辑层（Business Logic Layer）</strong>：处理核心业务规则和流程
+3. <strong>数据访问层（Data Access Layer）</strong>：负责与数据库/存储系统交互</p>
+
+<h3>底层原理</h3>
+
+<ul>
+<li><strong>设计目标</strong>：通过职责分离实现高内聚低耦合，便于维护和扩展</li>
+<li><strong>交互流程</strong>：
+<ol>
+<li>用户操作触发表示层请求</li>
+<li>表示层调用业务逻辑层处理</li>
+<li>业务逻辑层通过数据访问层读写数据</li>
+<li>结果逐层返回至表示层</li>
+</ol></li>
+<li><strong>技术演进</strong>：
+<ul>
+<li>传统实现：ASP.NET MVC、Java Spring等</li>
+<li>现代变体：前后端分离（表示层独立为前端SPA）、微服务（业务层拆分为服务）</li>
+</ul></li>
+</ul>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li><strong>与MVC区别</strong>：MVC是设计模式（关注代码组织），三层是架构模式（关注系统部署）</li>
+<li><strong>常见追问</strong>：
+<ul>
+<li>如何防止业务逻辑泄漏到表示层？</li>
+<li>数据访问层是否应该包含业务逻辑？</li>
+<li>三层架构在云原生环境下的适用性</li>
+</ul></li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 示例：电商系统三层架构伪代码</span>
+<span class="c1"># 数据访问层</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">ProductRepository</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_product</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="nb">id</span><span class="p">):</span>
+        <span class="c1"># 实际会连接数据库</span>
+        <span class="k">return</span> <span class="p">{</span><span class="s2">&quot;id&quot;</span><span class="p">:</span> <span class="nb">id</span><span class="p">,</span> <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;Sample&quot;</span><span class="p">}</span>
+
+<span class="c1"># 业务逻辑层</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">ProductService</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">repo</span> <span class="o">=</span> <span class="n">ProductRepository</span><span class="p">()</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_product_details</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="nb">id</span><span class="p">):</span>
+        <span class="n">product</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">repo</span><span class="o">.</span><span class="n">get_product</span><span class="p">(</span><span class="nb">id</span><span class="p">)</span>
+        <span class="c1"># 业务逻辑处理（如价格计算）</span>
+        <span class="n">product</span><span class="p">[</span><span class="s2">&quot;price&quot;</span><span class="p">]</span> <span class="o">*=</span> <span class="mf">0.9</span>  <span class="c1"># 打9折</span>
+        <span class="k">return</span> <span class="n">product</span>
+
+<span class="c1"># 表示层（假设是Web API）</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fastapi</span><span class="w"> </span><span class="kn">import</span> <span class="n">FastAPI</span>
+<span class="n">app</span> <span class="o">=</span> <span class="n">FastAPI</span><span class="p">()</span>
+<span class="n">service</span> <span class="o">=</span> <span class="n">ProductService</span><span class="p">()</span>
+
+<span class="nd">@app</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;/products/</span><span class="si">{id}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_product</span><span class="p">(</span><span class="nb">id</span><span class="p">:</span> <span class="nb">int</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">service</span><span class="o">.</span><span class="n">get_product_details</span><span class="p">(</span><span class="nb">id</span><span class="p">)</span>
+</code></pre>
+</div>
+
+<p>工程场景：
+- 传统企业系统常用三层架构
+- 现代改造：前端使用React/Vue，业务层用Spring Boot，数据层用MyBatis/JPA</p>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>答题框架：先说定义和组成，再解释交互流程，最后补充现代演进</li>
+<li>注意事项：强调分层边界清晰性，可结合DDD（领域驱动设计）说明</li>
+<li>加分项：提及容器化部署时各层的隔离策略（如业务层无状态化）',</li>
+</ul>
+
+<p>'simple_answer': '"三层架构是经典的软件分层设计，包含表示层（用户界面）、业务逻辑层（核心处理）和数据访问层（数据库操作）。比如用户下单时，前端（表示层）调用订单服务（业务层），业务层再通过DAO（数据层）存取数据库。这种分层让系统更易维护，现在常结合前后端分离和微服务来优化。"
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

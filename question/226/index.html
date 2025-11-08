@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">7、假设你这个查询重组90%的准确率？剩余10%还能怎么继续去提升优化？</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '假设你这个查询重组90%的准确率？剩余10%还能怎么继续去提升优化？',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察对查询重组（Query Rewriting）技术的理解以及优化思路。面试官想评估：
+- 你是否了解查询重组的技术原理和常见方法。
+- 你能否分析剩余10%错误的原因，并提出针对性的优化方案。
+- 你对最新技术趋势（如大语言模型的应用）是否关注。</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>查询重组（Query Rewriting）是搜索和对话系统中的关键技术，旨在将用户输入的查询转换为更准确、更易被系统理解的表达形式。例如：
+- 将"苹果最新手机多少钱"重写为"iPhone 15 Pro Max价格"
+- 将"头疼怎么办"重写为"头痛的治疗方法"</p>
+
+<h3>底层原理</h3>
+
+<p>当前主流的查询重组方法包括：
+1. 基于规则的方法：使用预定义的规则或模板进行改写
+2. 统计机器学习方法：基于查询-改写对训练模型
+3. 神经方法：使用seq2seq模型或预训练语言模型生成改写</p>
+
+<h3>延伸知识点</h3>
+
+<p>剩余10%错误可能来自：
+1. 长尾查询：低频或复杂查询
+2. 歧义查询：多义词或上下文依赖强的查询
+3. 领域特定查询：专业术语或新兴概念
+4. 多语言混合查询</p>
+
+<h2>3. 实践应用</h2>
+
+<p>优化方向及具体方法：</p>
+
+<ol>
+<li>数据增强</li>
+</ol>
+
+<ul>
+<li>使用大语言模型生成合成数据</li>
+</ul>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 使用GPT生成改写示例</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">openai</span><span class="w"> </span><span class="kn">import</span> <span class="n">OpenAI</span>
+<span class="n">client</span> <span class="o">=</span> <span class="n">OpenAI</span><span class="p">()</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">generate_rewrites</span><span class="p">(</span><span class="n">query</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="mi">5</span><span class="p">):</span>
+    <span class="n">response</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">chat</span><span class="o">.</span><span class="n">completions</span><span class="o">.</span><span class="n">create</span><span class="p">(</span>
+        <span class="n">model</span><span class="o">=</span><span class="s2">&quot;gpt-4&quot;</span><span class="p">,</span>
+        <span class="n">messages</span><span class="o">=</span><span class="p">[</span>
+            <span class="p">{</span><span class="s2">&quot;role&quot;</span><span class="p">:</span> <span class="s2">&quot;system&quot;</span><span class="p">,</span> <span class="s2">&quot;content&quot;</span><span class="p">:</span> <span class="s2">&quot;你是一个专业的查询改写助手&quot;</span><span class="p">},</span>
+            <span class="p">{</span><span class="s2">&quot;role&quot;</span><span class="p">:</span> <span class="s2">&quot;user&quot;</span><span class="p">,</span> <span class="s2">&quot;content&quot;</span><span class="p">:</span> <span class="sa">f</span><span class="s2">&quot;为以下查询生成</span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2">个不同的改写版本：</span><span class="si">{</span><span class="n">query</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">}</span>
+        <span class="p">]</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">response</span><span class="o">.</span><span class="n">choices</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">message</span><span class="o">.</span><span class="n">content</span>
+</code></pre>
+</div>
+
+<ol start="2">
+<li>模型融合</li>
+</ol>
+
+<ul>
+<li>结合传统方法和神经方法</li>
+<li>使用集成学习（如投票机制）</li>
+</ul>
+
+<ol start="3">
+<li>后处理优化</li>
+</ol>
+
+<ul>
+<li>引入重排序机制</li>
+<li>添加领域知识约束</li>
+</ul>
+
+<ol start="4">
+<li>实时反馈学习</li>
+</ol>
+
+<ul>
+<li>收集用户点击数据</li>
+<li>建立在线学习机制</li>
+</ul>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>答题框架：先说明查询重组是什么，分析90%准确率意味着什么，然后针对不同类型错误提出解决方案</li>
+<li>注意事项：要具体说明优化方法的技术细节，避免泛泛而谈；可以提及最新技术如LLM的应用</li>
+</ul>
+
+<h2>5. 口语化总结</h2>
+
+<p>"对于查询重组90%的准确率，我认为可以从几个方面优化剩下的10%：首先是用大模型生成更多训练数据覆盖长尾查询；其次是结合多种方法，比如规则+神经网络；还可以加入用户反馈实时调整模型。特别是一些专业领域或新兴词汇，可能需要额外构建知识库来辅助改写。"
+',
+'simple_answer': '"面试官您好，针对查询重组90%准确率的情况，我认为可以从几个方向优化：1) 用GPT等大模型生成更多改写样本，覆盖长尾查询；2) 对歧义查询引入上下文理解机制；3) 在专业领域补充知识图谱；4) 通过用户点击数据持续优化模型。特别是现在大语言模型发展很快，可以很好解决传统方法难以处理的复杂改写场景。"'
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

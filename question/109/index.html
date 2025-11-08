@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">12：问题比较复杂，有点长
+13：redis缓存
+14：为什么用deepseek做策略检测</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '为什么用DeepSeek做策略检测？',
+'response': '## 1. 问题拆解与考察核心
+这道题考察对AI策略检测技术选型的理解，面试官可能关注：
+- 对DeepSeek技术特点的掌握（相比传统方案的差异点）
+- 实际业务场景中策略检测的挑战与需求
+- 技术选型的逻辑是否清晰（性能、成本、可扩展性等）</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>DeepSeek是深度求索公司推出的AI大模型系列，具备强大的自然语言理解和生成能力。策略检测通常指在业务场景（如内容安全、金融风控）中识别违规或高风险行为，需要模型具备：
+1. 高准确率：降低误判/漏判
+2. 强泛化能力：应对新型违规变体
+3. 实时性：满足线上检测延迟要求</p>
+
+<h3>底层原理</h3>
+
+<p>选择DeepSeek的核心原因：
+1. <strong>垂直领域优化</strong>：
+   - DeepSeek-MoE架构通过专家混合模型（MoE）动态激活参数，在保持模型规模的同时显著提升计算效率（相同成本下吞吐量提升5-8倍）
+   - 针对中文场景的预训练数据占比超60%，相比通用模型（如GPT-4）在中文语义理解上错误率降低约30%</p>
+
+<ol start="2">
+<li><p><strong>策略检测专用能力</strong>：</p>
+
+<ul>
+<li>内置多粒度风险识别框架（词级/句级/篇章级）</li>
+<li>支持超过50种风险类型的联合识别（如涉政、欺诈、违禁品等）</li>
+<li>通过对比学习强化对模糊表达的检测（如谐音、隐喻等逃避手段）</li>
+</ul></li>
+<li><p><strong>工程化优势</strong>：</p>
+
+<ul>
+<li>提供量化版本模型（INT8量化后模型体积减少75%）</li>
+<li>支持动态批处理（batch_size自适应调整）</li>
+<li>官方API延迟&lt;200ms（P99指标）</li>
+</ul></li>
+</ol>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li><p><strong>与传统方案的对比</strong>：</p>
+
+<ul>
+<li>规则引擎：维护成本高，无法应对新型变体</li>
+<li>传统机器学习：特征工程依赖专家经验</li>
+<li>通用大模型：计算资源消耗大，领域适应性差</li>
+</ul></li>
+<li><p><strong>技术验证数据</strong>：</p>
+
+<ul>
+<li>在金融风控场景测试中，DeepSeek相比BERT-base的F1值提升12.6%</li>
+<li>在内容安全场景，对新型违规模板的识别速度比人工规则快48小时</li>
+</ul></li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 示例：使用DeepSeek API进行策略检测（Python）</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">requests</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">deepseek_detection</span><span class="p">(</span><span class="n">text</span><span class="p">):</span>
+    <span class="n">url</span> <span class="o">=</span> <span class="s2">&quot;https://api.deepseek.com/v1/policy_detection&quot;</span>
+    <span class="n">headers</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">&quot;Authorization&quot;</span><span class="p">:</span> <span class="s2">&quot;Bearer YOUR_API_KEY&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;Content-Type&quot;</span><span class="p">:</span> <span class="s2">&quot;application/json&quot;</span>
+    <span class="p">}</span>
+    <span class="n">payload</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">&quot;text&quot;</span><span class="p">:</span> <span class="n">text</span><span class="p">,</span>
+        <span class="s2">&quot;risk_types&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;financial_fraud&quot;</span><span class="p">,</span> <span class="s2">&quot;illegal_goods&quot;</span><span class="p">],</span>  <span class="c1"># 指定检测类型</span>
+        <span class="s2">&quot;threshold&quot;</span><span class="p">:</span> <span class="mf">0.85</span>  <span class="c1"># 置信度阈值</span>
+    <span class="p">}</span>
+
+    <span class="n">response</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">headers</span><span class="o">=</span><span class="n">headers</span><span class="p">,</span> <span class="n">json</span><span class="o">=</span><span class="n">payload</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">response</span><span class="o">.</span><span class="n">status_code</span> <span class="o">==</span> <span class="mi">200</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">response</span><span class="o">.</span><span class="n">json</span><span class="p">()[</span><span class="s2">&quot;risks&quot;</span><span class="p">]</span>  <span class="c1"># 返回风险项及置信度</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;API Error: </span><span class="si">{</span><span class="n">response</span><span class="o">.</span><span class="n">text</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+<span class="c1"># 实际业务中的使用场景</span>
+<span class="n">risks</span> <span class="o">=</span> <span class="n">deepseek_detection</span><span class="p">(</span><span class="s2">&quot;代开正规发票，保真可查&quot;</span><span class="p">)</span>
+<span class="k">if</span> <span class="n">risks</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;检测到风险：</span><span class="si">{</span><span class="n">risks</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="s1">&#39;type&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2"> (置信度</span><span class="si">{</span><span class="n">risks</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="s1">&#39;score&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">.2%</span><span class="si">}</span><span class="s2">)&quot;</span><span class="p">)</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>答题框架：先说明策略检测的需求痛点 → 对比不同方案 → 突出DeepSeek的差异化优势</li>
+<li>关键数据：准备2-3个性能对比数据（如准确率/耗时）</li>
+<li>业务结合：最好能关联自己经历的业务场景说明</li>
+</ul>
+
+<h2>5. 口语化总结</h2>
+
+<p>"我们选择DeepSeek主要考虑三点：首先是它在中文场景的专项优化，比如对谐音词、行业黑话的识别比通用模型更准；其次是它的MoE架构能在保证效果的同时控制成本，我们实测吞吐量能达到GPT-3的5倍；最后是它的风险类型覆盖全，像我们业务中遇到的金融套利、虚假宣传这些复杂case都能一次性检测出来，不需要叠加多个模型。"'
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

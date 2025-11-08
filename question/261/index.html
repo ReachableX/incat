@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">二、RAG项目
+1.RAG项目细节（在候选人介绍RAG项目时）那这块的话是你做的吗？</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': 'RAG项目细节（在候选人介绍RAG项目时）那这块的话是你做的吗？',
+'response': '## 1. 问题拆解与考察核心
+这个问题主要考察：
+- <strong>项目真实性</strong>：确认候选人在RAG项目中的实际参与度和贡献
+- <strong>技术细节掌握</strong>：评估候选人对RAG技术栈的深入理解
+- <strong>团队协作能力</strong>：了解候选人在项目中的角色定位和协作方式</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>RAG（Retrieval-Augmented Generation）是结合检索和生成的混合模型架构，典型应用包括：
+- 知识增强问答系统（如客服机器人）
+- 事实性要求高的内容生成（如医疗/法律咨询）
+- 最新技术动态（截至2024年）：当前主流方案结合稠密检索（Dense Retrieval）+ 大语言模型（如GPT-4、Llama 3）</p>
+
+<h3>项目角色确认要点</h3>
+
+<p>当被问及"是否是你做的"时，建议分层次说明：
+1. <strong>明确个人贡献</strong>：
+   - 如果是主导开发："我负责从架构设计到落地的全流程，主要包括..."
+   - 如果是部分参与："我重点参与了[具体模块]，比如检索模块的优化/生成结果的评估等"</p>
+
+<ol start="2">
+<li><p><strong>技术细节佐证</strong>（关键指标）：</p>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 示例：可以说自己优化过的检索代码片段</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sentence_transformers</span><span class="w"> </span><span class="kn">import</span> <span class="n">SentenceTransformer</span>
+<span class="n">retriever</span> <span class="o">=</span> <span class="n">SentenceTransformer</span><span class="p">(</span><span class="s1">&#39;paraphrase-multilingual-MiniLM-L12-v2&#39;</span><span class="p">)</span>
+
+<span class="c1"># 说明自己做的改进（如针对垂直领域的微调）</span>
+<span class="n">retriever</span><span class="o">.</span><span class="n">train</span><span class="p">([</span><span class="o">...</span><span class="p">])</span>  <span class="c1"># 实际训练数据</span>
+</code></pre>
+</div></li>
+<li><p><strong>团队协作说明</strong>：</p>
+
+<ul>
+<li>明确说明与其他成员的协作边界</li>
+<li>例如："我负责召回率优化，同事A负责排序模型，我们通过每周同步会对齐指标"</li>
+</ul></li>
+</ol>
+
+<h3>延伸知识点</h3>
+
+<p>面试官可能追问：
+- 如何评估RAG效果？（需准备Recall@k、生成结果BLEU/ROUGE等指标）
+- 遇到检索结果不准时怎么解决？（可能涉及rerank、query改写等技术）
+- 最新技术对比：与纯LLM方案（如GPT-4）相比的优劣</p>
+
+<h2>3. 实践应用</h2>
+
+<p>典型RAG项目可展示的成果：
+1. <strong>检索模块优化</strong>：
+   - 改进embedding模型（如从BM25升级到ColBERT）
+   - 构建领域知识库（说明数据清洗和处理过程）</p>
+
+<ol start="2">
+<li><p><strong>生成控制</strong>：</p>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 示例：生成结果约束（防止幻觉）</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">transformers</span><span class="w"> </span><span class="kn">import</span> <span class="n">pipeline</span>
+<span class="n">generator</span> <span class="o">=</span> <span class="n">pipeline</span><span class="p">(</span><span class="s1">&#39;text-generation&#39;</span><span class="p">,</span> 
+                    <span class="n">model</span><span class="o">=</span><span class="s1">&#39;gpt-3.5-turbo&#39;</span><span class="p">,</span>
+                    <span class="n">retrieval_context</span><span class="o">=</span><span class="n">retrieved_docs</span><span class="p">)</span>  <span class="c1"># 实际项目会更复杂</span>
+</code></pre>
+</div></li>
+<li><p><strong>工程化落地</strong>：</p>
+
+<ul>
+<li>部署方案（如用FAISS加速检索）</li>
+<li>性能优化（吞吐量/QPS提升数据）</li>
+</ul></li>
+</ol>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li><strong>STAR法则</strong>：描述项目时按Situation-Task-Action-Result结构</li>
+<li><strong>量化成果</strong>：务必准备关键指标（如召回率提升15%）</li>
+<li><strong>技术深度</strong>：准备1-2个技术难点及解决方案</li>
+<li><strong>诚实原则</strong>：非自己完成的部分明确说明，但可展示理解深度</li>
+</ul>
+
+<h2>5. 口语化总结</h2>
+
+<p>"是的，这个RAG项目我主要负责[具体模块]。比如在检索部分，我优化了embedding模型使得Top-3召回率提升了20%；在生成端，我们通过添加检索约束减少了30%的事实性错误。整个过程中我和算法团队紧密配合，每周会同步指标变化。需要我详细说明某个技术点吗？"
+',
+'simple_answer': '"这个RAG项目我深度参与了[具体模块]的开发。比如我主导优化了检索模块的embedding模型，通过微调Sentence Transformer使得医疗术语的召回率显著提升。同时设计了检索结果与生成模型的对接方案，用Flask封装了服务接口。需要我展开某个技术细节吗？"'
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

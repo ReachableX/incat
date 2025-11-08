@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">在进行RAG这个项目评估的时候，用的是什么？
+
+还了解什么别的评估方式吗？</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '在进行RAG这个项目评估的时候，用的是什么？还了解什么别的评估方式吗？',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察对检索增强生成（RAG）系统评估方法的理解。面试官想评估：
+- 你是否掌握RAG评估的核心指标（如检索质量、生成质量、端到端效果）。
+- 你能否区分不同评估方法的适用场景（人工评估 vs 自动评估）。
+- 你对前沿评估趋势（如基于LLM的评估）是否了解。</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>RAG（Retrieval-Augmented Generation）评估通常分为三部分：
+1. <strong>检索模块评估</strong>：衡量检索结果的相关性（如命中率、MRR）。
+2. <strong>生成模块评估</strong>：评估生成答案的质量（如流畅性、准确性）。
+3. <strong>端到端评估</strong>：综合判断最终输出是否满足需求（如任务完成度）。</p>
+
+<h3>底层原理</h3>
+
+<h4>常用评估方法</h4>
+
+<ol>
+<li><p><strong>人工评估（Gold Standard）</strong>：</p>
+
+<ul>
+<li>由专家标注检索结果和生成答案的质量（如1-5分制）。</li>
+<li>优点：最可靠，能捕捉语义细微差别。</li>
+<li>缺点：成本高，难以规模化。</li>
+</ul></li>
+<li><p><strong>自动评估指标</strong>：</p>
+
+<ul>
+<li><strong>检索阶段</strong>：
+<ul>
+<li>Hit Rate@k：前k个结果中是否包含正确答案。</li>
+<li>MRR（Mean Reciprocal Rank）：正确答案排名的倒数均值。</li>
+</ul></li>
+<li><strong>生成阶段</strong>：
+<ul>
+<li>ROUGE/BLEU：与参考答案的字面匹配度（传统NLP指标）。</li>
+<li>BERTScore：基于语义相似度的评估（更贴近人类判断）。</li>
+</ul></li>
+<li><strong>端到端</strong>：
+<ul>
+<li>Faithfulness：生成内容是否与检索结果一致。</li>
+<li>Answer Relevance：生成答案是否直接解决问题。</li>
+</ul></li>
+</ul></li>
+<li><p><strong>基于LLM的评估（新兴方法）</strong>：</p>
+
+<ul>
+<li>使用GPT-4等大模型作为“裁判”，评估生成答案的质量。</li>
+<li>示例：让LLM对比生成答案和参考答案，输出评分或改进建议。</li>
+</ul></li>
+</ol>
+
+<h4>延伸知识点</h4>
+
+<ul>
+<li><strong>评估挑战</strong>：
+<ul>
+<li>长尾问题：对罕见查询的评估覆盖不足。</li>
+<li>领域适应性：医疗/法律等专业领域需定制评估标准。</li>
+</ul></li>
+<li><strong>工业实践</strong>：
+<ul>
+<li>混合评估：自动指标+人工抽查（如Google搜索的评估流程）。</li>
+<li>A/B测试：线上对比不同RAG版本的用户点击率/停留时间。</li>
+</ul></li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 示例：使用RAGAS库进行自动评估（开源工具）</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ragas</span><span class="w"> </span><span class="kn">import</span> <span class="n">evaluate</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">datasets</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dataset</span>
+
+<span class="c1"># 准备测试数据（需包含query, retrieved_docs, answer, ground_truth）</span>
+<span class="n">test_data</span> <span class="o">=</span> <span class="n">Dataset</span><span class="o">.</span><span class="n">from_dict</span><span class="p">({</span>
+    <span class="s2">&quot;question&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;量子计算的主要挑战是什么？&quot;</span><span class="p">],</span>
+    <span class="s2">&quot;contexts&quot;</span><span class="p">:</span> <span class="p">[[</span><span class="s2">&quot;量子退相干、错误率高等&quot;</span><span class="p">]],</span>
+    <span class="s2">&quot;answer&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;量子退相干和错误率是主要挑战。&quot;</span><span class="p">],</span>
+    <span class="s2">&quot;ground_truth&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;量子比特的退相干和错误校正困难&quot;</span><span class="p">]</span>
+<span class="p">})</span>
+
+<span class="c1"># 选择评估指标（faithfulness, answer_relevance等）</span>
+<span class="n">result</span> <span class="o">=</span> <span class="n">evaluate</span><span class="p">(</span>
+    <span class="n">test_data</span><span class="p">,</span>
+    <span class="n">metrics</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;faithfulness&#39;</span><span class="p">,</span> <span class="s1">&#39;answer_relevance&#39;</span><span class="p">]</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="p">)</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>答题框架：先分模块（检索/生成/端到端），再分方法类型（人工/自动/LLM）。</li>
+<li>高阶技巧：强调评估的trade-off（如“自动指标快但粗糙，人工评估准但贵”）。</li>
+<li>加分项：提及最新论文（如《ARES》用LLM做低成本评估）。',
+'simple_answer': '"在RAG评估中，我们通常分三块：检索看结果相关性（比如用Hit Rate@5），生成看答案质量（比如BERTScore），最后端到端综合评估（如人工打分）。除了传统方法，现在还会用GPT-4当裁判自动评分。实际工作中，我们常混合自动指标和人工抽查，像用RAGAS工具跑基础测试，再对关键case人工复核。"'
+}</li>
+</ul>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

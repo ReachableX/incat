@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">8：多轮对话怎么处理
+9：你用的评估指标是什么
+10：多分类怎么计算f1分数</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '多轮对话怎么处理',
+'response': '## 1. 问题拆解与考察核心
+这道题考察对话系统的设计能力，面试官想评估：
+- 对多轮对话核心挑战的理解（如上下文维护、状态跟踪）
+- 实际工程中处理长对话的技术方案
+- 对主流方法（如基于规则、检索式、生成式）的掌握程度</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>多轮对话指用户与系统需要多次交互才能完成任务的场景（如订餐、客服）。核心是让系统记住历史对话并做出连贯响应。</p>
+
+<h3>底层原理</h3>
+
+<p>主流技术方案：
+1. <strong>对话状态跟踪（DST）</strong>：
+   - 任务型对话中维护槽位填充状态（如餐厅预订中的时间/人数）
+   - 常用方法：BERT等模型直接预测状态，或结合规则更新
+2. <strong>上下文编码</strong>：
+   - 将历史对话作为输入：拼接最近N轮对话或用特殊标记分隔
+   - 长对话处理：记忆网络（Memory Networks）或递归结构（如HSTP模型）
+3. <strong>混合系统架构</strong>：
+   - 规则+检索+生成组合：先用规则处理明确意图，检索式生成候选，最后用GPT-3等生成回复
+   - 案例：Google Duplex通过状态机处理预约场景</p>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>数据稀疏问题：小样本场景可用预训练对话模型（如BlenderBot）</li>
+<li>评估指标：对话连贯性（BLEU）、任务完成率、人工评分</li>
+<li>最新进展：ChatGPT通过超长上下文窗口（16k+ tokens）直接处理多轮对话</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 示例：基于Hugging Face实现的多轮对话上下文处理</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">transformers</span><span class="w"> </span><span class="kn">import</span> <span class="n">AutoTokenizer</span><span class="p">,</span> <span class="n">AutoModelForCausalLM</span>
+
+<span class="n">tokenizer</span> <span class="o">=</span> <span class="n">AutoTokenizer</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span><span class="s2">&quot;microsoft/DialoGPT-medium&quot;</span><span class="p">)</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">AutoModelForCausalLM</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span><span class="s2">&quot;microsoft/DialoGPT-medium&quot;</span><span class="p">)</span>
+
+<span class="c1"># 维护对话历史</span>
+<span class="n">chat_history</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+    <span class="n">user_input</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;User: &quot;</span><span class="p">)</span>
+    <span class="n">chat_history</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">user_input</span><span class="p">)</span>
+
+    <span class="c1"># 将最近5轮对话拼接为上下文</span>
+    <span class="n">context</span> <span class="o">=</span> <span class="s2">&quot; [SEP] &quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">chat_history</span><span class="p">[</span><span class="o">-</span><span class="mi">5</span><span class="p">:])</span>
+
+    <span class="n">inputs</span> <span class="o">=</span> <span class="n">tokenizer</span><span class="p">(</span><span class="n">context</span><span class="p">,</span> <span class="n">return_tensors</span><span class="o">=</span><span class="s2">&quot;pt&quot;</span><span class="p">)</span>
+    <span class="n">outputs</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">generate</span><span class="p">(</span><span class="o">**</span><span class="n">inputs</span><span class="p">,</span> <span class="n">max_length</span><span class="o">=</span><span class="mi">1000</span><span class="p">)</span>
+    <span class="n">response</span> <span class="o">=</span> <span class="n">tokenizer</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="n">outputs</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">skip_special_tokens</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Bot:&quot;</span><span class="p">,</span> <span class="n">response</span><span class="p">)</span>
+    <span class="n">chat_history</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">response</span><span class="p">)</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>答题框架：先说明应用场景→技术挑战→解决方案→举例</li>
+<li>强调工程权衡：规则方法的可解释性 vs 端到端模型的灵活性</li>
+</ul>
+
+<p>',
+'simple_answer': '"处理多轮对话主要分三步：首先用对话状态跟踪维护任务进度（比如记录用户选的餐厅时间），然后用模型编码历史对话作为上下文（最近5轮拼接或特殊标记分隔），最后根据场景选择生成或检索回复。现在像ChatGPT这类大模型能直接处理长上下文，但工业中更多是混合架构，结合规则保证可控性。"'
+}</p>
+
+<p>{
+'question': '你用的评估指标是什么',
+'response': '## 1. 问题拆解与考察核心
+面试官意图考察：
+- 对不同任务（分类/生成/推荐等）评估体系的掌握
+- 指标选择的合理性及trade-off意识
+- 对业务场景适配指标的能力</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>评估指标需根据任务类型选择：
+- <strong>分类任务</strong>：Accuracy, Precision/Recall, F1, AUC-ROC
+- <strong>生成任务</strong>：BLEU, ROUGE, METEOR, BERTScore
+- <strong>推荐系统</strong>：Hit Rate, NDCG, MAP</p>
+
+<h3>底层原理</h3>
+
+<p>关键指标详解：
+1. <strong>F1分数</strong>：精确率和召回率的调和平均，适用于类别不平衡场景
+   - 公式：F1 = 2<em>(P</em>R)/(P+R)
+2. <strong>AUC-ROC</strong>：反映模型排序能力，对阈值不敏感
+   - 计算ROC曲线下面积，0.5为随机猜测
+3. <strong>NDCG</strong>：考虑推荐列表中位置权重
+   - 每个位置的增益除以log2(位置+1)</p>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>人工评估必要性：生成任务需人工判断流畅度、相关性</li>
+<li>指标局限性：BLEU对同义替换不敏感，AUC假设正负样本均衡</li>
+<li>最新趋势：LLM评估使用GPT-4作为裁判（如AlpacaEval）</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 多分类F1计算示例（sklearn）</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.metrics</span><span class="w"> </span><span class="kn">import</span> <span class="n">f1_score</span><span class="p">,</span> <span class="n">classification_report</span>
+
+<span class="n">y_true</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span>
+<span class="n">y_pred</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span>
+
+<span class="c1"># 宏观平均（每类平等权重）</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">f1_score</span><span class="p">(</span><span class="n">y_true</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">,</span> <span class="n">average</span><span class="o">=</span><span class="s2">&quot;macro&quot;</span><span class="p">))</span> 
+
+<span class="c1"># 详细报告</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">classification_report</span><span class="p">(</span><span class="n">y_true</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">))</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>回答结构：先分任务类型→解释核心指标→说明选择理由</li>
+<li>高阶技巧：提及指标组合（如F1+AUC）和业务适配（电商更关注Recall）</li>
+</ul>
+
+<p>',
+'simple_answer': '"评估指标要看任务类型：分类常用F1和AUC，F1适合不平衡数据，AUC看排序能力；生成任务用BLEU或BERTScore；推荐系统侧重NDCG。实际会组合多个指标，比如电商搜索既要高Recall保证商品曝光，也要高Precision减少误推。现在大模型评估还会用GPT-4自动打分。"'
+}</p>
+
+<p>{
+'question': '多分类怎么计算f1分数',
+'response': '## 1. 问题拆解与考察核心
+此题重点考察：
+- 多分类场景下指标计算的实现细节
+- 对average参数（macro/micro/weighted）的理解
+- 工程实现能力</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>多分类F1是二分类F1的扩展，有三种计算方式：
+1. <strong>Macro-F1</strong>：各类别F1的算术平均
+   - 特点：平等看待所有类，小类别影响大
+2. <strong>Micro-F1</strong>：汇总所有类别的TP/FP/FN后计算
+   - 特点：受大类别主导，等价于Accuracy
+3. <strong>Weighted-F1</strong>：按类别样本数加权平均
+   - 特点：平衡数据分布影响</p>
+
+<h3>底层原理</h3>
+
+<p>计算步骤（以macro为例）：
+1. 对每个类别计算二分类F1（视该类为正，其他为负）
+2. 对所有类别F1取平均
+数学表达：
+Macro-F1 = (F1_class1 + F1_class2 + ... + F1_classN) / N</p>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>样本不均衡时：优先用macro或weighted</li>
+<li>与ROC-AUC关系：多分类AUC需采用OvR或OvO策略</li>
+<li>最新实践：scikit-learn的<code>classification_report</code>自动输出各类别指标</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 多分类F1计算详解</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.metrics</span><span class="w"> </span><span class="kn">import</span> <span class="n">f1_score</span>
+
+<span class="c1"># 模拟3分类数据</span>
+<span class="n">y_true</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">])</span>
+<span class="n">y_pred</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
+
+<span class="c1"># 三种计算方式对比</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Macro:&quot;</span><span class="p">,</span> <span class="n">f1_score</span><span class="p">(</span><span class="n">y_true</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">,</span> <span class="n">average</span><span class="o">=</span><span class="s2">&quot;macro&quot;</span><span class="p">))</span>  <span class="c1"># (0.67 + 0 + 0)/3 ≈ 0.22</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Micro:&quot;</span><span class="p">,</span> <span class="n">f1_score</span><span class="p">(</span><span class="n">y_true</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">,</span> <span class="n">average</span><span class="o">=</span><span class="s2">&quot;micro&quot;</span><span class="p">))</span>  <span class="c1"># 2/6 ≈ 0.33</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Weighted:&quot;</span><span class="p">,</span> <span class="n">f1_score</span><span class="p">(</span><span class="n">y_true</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">,</span> <span class="n">average</span><span class="o">=</span><span class="s2">&quot;weighted&quot;</span><span class="p">))</span>  <span class="c1"># (0.67*2 + 0*2 + 0*2)/6 ≈ 0.22</span>
+
+<span class="c1"># 等价于手动计算</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">manual_macro_f1</span><span class="p">(</span><span class="n">y_true</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">):</span>
+    <span class="n">classes</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">y_true</span><span class="p">)</span>
+    <span class="n">f1s</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">classes</span><span class="p">:</span>
+        <span class="n">tp</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">((</span><span class="n">y_true</span> <span class="o">==</span> <span class="n">c</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">y_pred</span> <span class="o">==</span> <span class="n">c</span><span class="p">))</span>
+        <span class="n">fp</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">((</span><span class="n">y_true</span> <span class="o">!=</span> <span class="n">c</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">y_pred</span> <span class="o">==</span> <span class="n">c</span><span class="p">))</span>
+        <span class="n">fn</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">((</span><span class="n">y_true</span> <span class="o">==</span> <span class="n">c</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">y_pred</span> <span class="o">!=</span> <span class="n">c</span><span class="p">))</span>
+        <span class="n">precision</span> <span class="o">=</span> <span class="n">tp</span> <span class="o">/</span> <span class="p">(</span><span class="n">tp</span> <span class="o">+</span> <span class="n">fp</span><span class="p">)</span> <span class="k">if</span> <span class="p">(</span><span class="n">tp</span> <span class="o">+</span> <span class="n">fp</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="mi">0</span>
+        <span class="n">recall</span> <span class="o">=</span> <span class="n">tp</span> <span class="o">/</span> <span class="p">(</span><span class="n">tp</span> <span class="o">+</span> <span class="n">fn</span><span class="p">)</span> <span class="k">if</span> <span class="p">(</span><span class="n">tp</span> <span class="o">+</span> <span class="n">fn</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="mi">0</span>
+        <span class="n">f1</span> <span class="o">=</span> <span class="mi">2</span><span class="o">*</span><span class="p">(</span><span class="n">precision</span><span class="o">*</span><span class="n">recall</span><span class="p">)</span><span class="o">/</span><span class="p">(</span><span class="n">precision</span><span class="o">+</span><span class="n">recall</span><span class="p">)</span> <span class="k">if</span> <span class="p">(</span><span class="n">precision</span><span class="o">+</span><span class="n">recall</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="mi">0</span>
+        <span class="n">f1s</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">f1</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">f1s</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Manual Macro:&quot;</span><span class="p">,</span> <span class="n">manual_macro_f1</span><span class="p">(</span><span class="n">y_true</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">))</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>明确区分三种average参数的应用场景</li>
+<li>样本不均衡时强调macro与micro的区别</li>
+<li>准备手算步骤以应对白板推导</li>
+</ul>
+
+<p>',
+'simple_answer': '"多分类F1主要有三种计算方式：Macro是各类F1的简单平均，适合看重小类别；Micro先汇总所有TP/FP再计算，等于准确率；Weighted按类别样本数加权。比如用sklearn时，f1_score(y_true, y_pred, average="macro")就能算Macro-F1。实际选择要看业务需求——医疗诊断可能用Macro保证罕见病检测，用户画像可能用Weighted。"'
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

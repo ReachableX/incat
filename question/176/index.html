@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">"
+"1.讲解第一个项目
+2.问你怎么在mysql是用BM25检索，mysql不支持BM25检索</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '如何在MySQL中使用BM25检索？',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察对搜索引擎相关技术的理解以及实际工程能力。面试官想评估：
+- 你是否了解BM25算法的原理及其应用场景
+- 你能否在MySQL这种关系型数据库中实现近似BM25的功能
+- 你对全文检索技术的整体认知深度</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>BM25是信息检索领域最经典的排序算法之一，主要用于计算查询词与文档的相关性得分。它是TF-IDF的改进版本，考虑了词频饱和度和文档长度等因素。</p>
+
+<h3>底层原理</h3>
+
+<p>BM25的核心公式包含三个主要部分：
+1. 词频(TF)部分：衡量查询词在文档中出现的频率
+2. 逆文档频率(IDF)部分：衡量查询词在整个语料库中的重要性
+3. 文档长度归一化：调整长文档和短文档的得分偏差</p>
+
+<h3>延伸知识点</h3>
+
+<p>MySQL原生确实不支持BM25算法，但可以通过以下方式实现近似功能：
+1. 使用MySQL的全文索引(FULLTEXT)配合MATCH AGAINST语法，这是最接近的方案
+2. 结合应用层计算，先通过全文索引筛选，再在内存中计算BM25得分
+3. 使用专门的搜索引擎如Elasticsearch或Solr，它们原生支持BM25</p>
+
+<h2>3. 实践应用</h2>
+
+<h3>方案1：使用MySQL全文索引</h3>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1">-- 创建全文索引</span>
+<span class="k">ALTER</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">articles</span><span class="w"> </span><span class="k">ADD</span><span class="w"> </span><span class="n">FULLTEXT</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">ft_index</span><span class="w"> </span><span class="p">(</span><span class="n">title</span><span class="p">,</span><span class="w"> </span><span class="n">body</span><span class="p">);</span>
+
+<span class="c1">-- 使用MATCH AGAINST查询</span>
+<span class="k">SELECT</span><span class="w"> </span>
+<span class="w">    </span><span class="n">id</span><span class="p">,</span>
+<span class="w">    </span><span class="n">title</span><span class="p">,</span>
+<span class="w">    </span><span class="k">MATCH</span><span class="p">(</span><span class="n">title</span><span class="p">,</span><span class="w"> </span><span class="n">body</span><span class="p">)</span><span class="w"> </span><span class="n">AGAINST</span><span class="p">(</span><span class="s1">&#39;search keywords&#39;</span><span class="p">)</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">relevance_score</span>
+<span class="k">FROM</span><span class="w"> </span>
+<span class="w">    </span><span class="n">articles</span>
+<span class="k">WHERE</span><span class="w"> </span>
+<span class="w">    </span><span class="k">MATCH</span><span class="p">(</span><span class="n">title</span><span class="p">,</span><span class="w"> </span><span class="n">body</span><span class="p">)</span><span class="w"> </span><span class="n">AGAINST</span><span class="p">(</span><span class="s1">&#39;search keywords&#39;</span><span class="p">)</span>
+<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span>
+<span class="w">    </span><span class="n">relevance_score</span><span class="w"> </span><span class="k">DESC</span><span class="p">;</span>
+</code></pre>
+</div>
+
+<h3>方案2：应用层计算BM25</h3>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 伪代码示例</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">calculate_bm25</span><span class="p">(</span><span class="n">query</span><span class="p">,</span> <span class="n">documents</span><span class="p">):</span>
+    <span class="c1"># 实现BM25算法</span>
+    <span class="k">pass</span>
+
+<span class="c1"># 先用MySQL全文索引获取候选集</span>
+<span class="n">candidates</span> <span class="o">=</span> <span class="n">db</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">&quot;SELECT * FROM docs WHERE MATCH(content) AGAINST(?)&quot;</span><span class="p">,</span> <span class="p">[</span><span class="n">query</span><span class="p">])</span>
+
+<span class="c1"># 在内存中计算精确BM25得分</span>
+<span class="n">results</span> <span class="o">=</span> <span class="n">calculate_bm25</span><span class="p">(</span><span class="n">query</span><span class="p">,</span> <span class="n">candidates</span><span class="p">)</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>明确说明MySQL原生不支持BM25</li>
+<li>展示对全文检索技术的整体理解</li>
+<li>提供可行的替代方案</li>
+<li>比较各方案的优缺点</li>
+</ul>
+
+<h2>5. 口语化总结</h2>
+
+<p>"MySQL本身不支持原生的BM25算法，但我们可以通过几种方式实现类似效果：第一是使用MySQL的全文索引功能，它基于自己的相关性算法；第二是在应用层实现，先用全文索引筛选文档，再在内存中计算BM25得分；最优方案是使用专门的搜索引擎如Elasticsearch。在实际项目中，我们会根据数据量和性能要求选择合适的方案。"'
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

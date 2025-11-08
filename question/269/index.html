@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">10.你简历上写到负责的内容中有一个 Redis 缓存的上层架构，可以讲一下吗？</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '你简历上写到负责的内容中有一个 Redis 缓存的上层架构，可以讲一下吗？',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察候选人在实际项目中如何设计和优化Redis缓存架构的能力。面试官想评估：
+- 你对Redis缓存架构的理解深度，包括设计思路和实现细节。
+- 你在项目中解决的具体问题，如缓存一致性、性能优化等。
+- 你对Redis最新特性的应用（如Redis 6.0的多线程、Redis 7.0的Function等）。</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>Redis缓存的上层架构通常指的是在Redis基础功能之上构建的更高层次的抽象，用于解决特定业务场景下的缓存问题。常见的上层架构包括：
+- 缓存策略：如缓存预热、缓存穿透/击穿/雪崩的防护。
+- 数据分片：如基于一致性哈希的分片策略。
+- 高可用设计：如主从复制、哨兵模式、集群模式。
+- 缓存一致性：如双写一致性、延迟双删等。</p>
+
+<h3>底层原理</h3>
+
+<h4>缓存架构设计</h4>
+
+<ol>
+<li><strong>分层缓存</strong>：通常采用多级缓存（如本地缓存 + Redis缓存 + 数据库），减少Redis压力。</li>
+<li><strong>热点数据发现</strong>：通过实时监控或离线分析识别热点数据，进行特殊处理（如本地缓存）。</li>
+<li><strong>缓存更新策略</strong>：
+<ul>
+<li>写穿透（Write-Through）：先写缓存再写数据库。</li>
+<li>写回（Write-Back）：先写缓存，异步刷回数据库。</li>
+<li>延迟双删：先删缓存，再更新数据库，最后延迟再删一次缓存。</li>
+</ul></li>
+</ol>
+
+<h4>性能优化</h4>
+
+<ol>
+<li><strong>Pipeline</strong>：批量执行命令减少网络开销。</li>
+<li><strong>Lua脚本</strong>：减少网络往返，保证原子性。</li>
+<li><strong>Redis 6.0+多线程</strong>：利用多线程处理网络IO，提升吞吐量。</li>
+</ol>
+
+<h4>延伸知识点</h4>
+
+<ul>
+<li><strong>Redis 7.0新特性</strong>：如Function（替代Lua脚本）、ACL增强等。</li>
+<li><strong>缓存一致性</strong>：如何解决缓存与数据库不一致问题。</li>
+<li><strong>大Key/热Key处理</strong>：如何识别和优化大Key、热Key。</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 示例：缓存一致性策略（延迟双删）</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">redis</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">threading</span>
+
+<span class="n">r</span> <span class="o">=</span> <span class="n">redis</span><span class="o">.</span><span class="n">Redis</span><span class="p">(</span><span class="n">host</span><span class="o">=</span><span class="s1">&#39;localhost&#39;</span><span class="p">,</span> <span class="n">port</span><span class="o">=</span><span class="mi">6379</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">update_data</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
+    <span class="c1"># 第一次删除缓存</span>
+    <span class="n">r</span><span class="o">.</span><span class="n">delete</span><span class="p">(</span><span class="n">key</span><span class="p">)</span>
+
+    <span class="c1"># 模拟数据库更新</span>
+    <span class="c1"># db.update(key, value)</span>
+
+    <span class="c1"># 延迟再次删除缓存</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">delayed_delete</span><span class="p">():</span>
+        <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>  <span class="c1"># 延迟1秒</span>
+        <span class="n">r</span><span class="o">.</span><span class="n">delete</span><span class="p">(</span><span class="n">key</span><span class="p">)</span>
+
+    <span class="n">threading</span><span class="o">.</span><span class="n">Thread</span><span class="p">(</span><span class="n">target</span><span class="o">=</span><span class="n">delayed_delete</span><span class="p">)</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
+
+<span class="c1"># 使用示例</span>
+<span class="n">update_data</span><span class="p">(</span><span class="s1">&#39;user:1&#39;</span><span class="p">,</span> <span class="s1">&#39;{&quot;name&quot;: &quot;Alice&quot;}&#39;</span><span class="p">)</span>
+</code></pre>
+</div>
+
+<p>工程场景：
+- <strong>热点数据</strong>：通过监控发现热点Key，使用本地缓存（如Caffeine）减轻Redis压力。
+- <strong>大Key拆分</strong>：如将大Hash拆分为多个小Hash，减少单次操作耗时。</p>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>答题框架：先介绍架构设计（What），再说明解决的具体问题（Why），最后讲解实现细节（How）。</li>
+<li>注意事项：突出实际项目经验，避免泛泛而谈；准备Redis最新特性的应用案例。',
+'simple_answer': '"面试官您好，我在项目中负责的Redis上层架构主要包括多级缓存设计和缓存一致性方案。比如，我们通过本地缓存 + Redis减少数据库压力，并用延迟双删策略保证一致性。针对热点数据，我们实时监控并动态调整缓存策略。此外，我们还利用了Redis 6.0的多线程特性提升吞吐量。简单来说，这个架构的核心是通过分层和策略优化，平衡性能与数据一致性。"'
+}</li>
+</ul>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

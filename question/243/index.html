@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">
+1.问了agent智能体，问了之前公司的薪资；2.让我介绍了一下RAG的项目流程，并且基本没有打断我。3.介绍完后问了关于父子块是如何切分的？4.问了个人今后的职业规划；5.有没有了解过本公司；</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '1. Agent智能体相关问题 2. RAG项目流程介绍 3. 父子块切分方法 4. 职业规划 5. 对公司了解情况',
+'response': '## 1. 问题拆解与考察核心
+本次面试主要考察以下方面：
+1. <strong>Agent智能体</strong>：考察对AI智能体的理解，包括其架构、应用场景和技术实现
+2. <strong>RAG项目</strong>：评估实际项目经验，特别是检索增强生成技术的落地能力
+3. <strong>父子块切分</strong>：测试对文本预处理和知识管理的技术细节掌握
+4. <strong>职业规划</strong>：了解候选人的稳定性和发展潜力
+5. <strong>公司了解</strong>：考察求职动机和准备程度</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>2.1 Agent智能体</h3>
+
+<h4>基础概念</h4>
+
+<p>AI智能体（Agent）是具有自主决策能力的程序实体，能够感知环境、做出决策并执行动作。当前主流架构包括：
+- 基于LLM的智能体（如AutoGPT）
+- 强化学习智能体
+- 混合架构智能体</p>
+
+<h4>技术实现</h4>
+
+<p>典型智能体包含：
+1. 感知模块：处理多模态输入
+2. 记忆模块：存储和检索经验
+3. 规划模块：任务分解和策略制定
+4. 行动模块：执行具体操作</p>
+
+<h4>最新进展</h4>
+
+<p>2023-2024年重要发展：
+- Meta推出Cicero（外交游戏智能体）
+- OpenAI发布GPT-4 Turbo的API智能体功能
+- Google DeepMind的SIMAs（通用游戏智能体）</p>
+
+<h3>2.2 RAG项目流程</h3>
+
+<h4>标准流程</h4>
+
+<ol>
+<li><p><strong>数据准备</strong>：</p>
+
+<ul>
+<li>文档收集与清洗</li>
+<li>文本分块（chunking）</li>
+<li>向量化处理</li>
+</ul></li>
+<li><p><strong>检索系统</strong>：</p>
+
+<ul>
+<li>向量数据库选型（如FAISS、Pinecone）</li>
+<li>检索算法优化（如HNSW、IVF）</li>
+</ul></li>
+<li><p><strong>生成系统</strong>：</p>
+
+<ul>
+<li>LLM选型与微调</li>
+<li>提示工程优化</li>
+<li>结果评估与迭代</li>
+</ul></li>
+</ol>
+
+<h4>关键指标</h4>
+
+<ul>
+<li>检索召回率</li>
+<li>生成相关性</li>
+<li>响应延迟</li>
+</ul>
+
+<h3>2.3 父子块切分</h3>
+
+<h4>技术实现</h4>
+
+<p>父子块（Parent-Child Chunking）是文档分块的进阶技术：
+1. 父块：较大的文本单元（如完整段落）
+2. 子块：较小的语义单元（如句子）</p>
+
+<h4>切分方法</h4>
+
+<ul>
+<li><strong>重叠切分</strong>：子块间保持15-20%重叠</li>
+<li><strong>语义切分</strong>：使用NLP模型识别语义边界</li>
+<li><strong>混合切分</strong>：结合规则和模型预测</li>
+</ul>
+
+<h4>优势</h4>
+
+<ul>
+<li>保持上下文完整性</li>
+<li>提高检索精度</li>
+<li>支持多粒度搜索</li>
+</ul>
+
+<h3>2.4 职业规划</h3>
+
+<p>建议回答框架：
+1. 短期目标（1-2年）：深耕特定技术领域
+2. 中期目标（3-5年）：技术管理或架构师方向
+3. 长期愿景：技术影响力建设</p>
+
+<h3>2.5 公司了解</h3>
+
+<p>建议准备：
+1. 公司核心业务
+2. 技术栈和开源贡献
+3. 近期重大动向</p>
+
+<h2>3. 实践应用</h2>
+
+<h3>RAG实现示例（Python伪代码）</h3>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 文档处理流程</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">langchain.text_splitter</span><span class="w"> </span><span class="kn">import</span> <span class="n">RecursiveCharacterTextSplitter</span>
+
+<span class="c1"># 父子块切分实现</span>
+<span class="n">parent_splitter</span> <span class="o">=</span> <span class="n">RecursiveCharacterTextSplitter</span><span class="p">(</span>
+    <span class="n">chunk_size</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span>
+    <span class="n">chunk_overlap</span><span class="o">=</span><span class="mi">200</span>
+<span class="p">)</span>
+
+<span class="n">child_splitter</span> <span class="o">=</span> <span class="n">RecursiveCharacterTextSplitter</span><span class="p">(</span>
+    <span class="n">chunk_size</span><span class="o">=</span><span class="mi">200</span><span class="p">,</span>
+    <span class="n">chunk_overlap</span><span class="o">=</span><span class="mi">50</span>
+<span class="p">)</span>
+
+<span class="c1"># 处理文档</span>
+<span class="n">parent_chunks</span> <span class="o">=</span> <span class="n">parent_splitter</span><span class="o">.</span><span class="n">split_text</span><span class="p">(</span><span class="n">document</span><span class="p">)</span>
+<span class="n">child_chunks</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">parent</span> <span class="ow">in</span> <span class="n">parent_chunks</span><span class="p">:</span>
+    <span class="n">child_chunks</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">child_splitter</span><span class="o">.</span><span class="n">split_text</span><span class="p">(</span><span class="n">parent</span><span class="p">))</span>
+
+<span class="c1"># 构建向量数据库</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">langchain.vectorstores</span><span class="w"> </span><span class="kn">import</span> <span class="n">FAISS</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">langchain.embeddings</span><span class="w"> </span><span class="kn">import</span> <span class="n">OpenAIEmbeddings</span>
+
+<span class="n">vectorstore</span> <span class="o">=</span> <span class="n">FAISS</span><span class="o">.</span><span class="n">from_texts</span><span class="p">(</span>
+    <span class="n">texts</span><span class="o">=</span><span class="n">child_chunks</span><span class="p">,</span>
+    <span class="n">embedding</span><span class="o">=</span><span class="n">OpenAIEmbeddings</span><span class="p">()</span>
+<span class="p">)</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ol>
+<li>Agent问题：突出架构设计能力和对最新进展的了解</li>
+<li>RAG项目：使用STAR法则（情境-任务-行动-结果）讲述</li>
+<li>技术细节：准备1-2个具体优化案例</li>
+<li>职业规划：体现成长性和稳定性</li>
+<li>公司了解：展示针对性研究</li>
+</ol>
+
+<h2>5. 口语化总结</h2>
+
+<ol>
+<li>"关于AI智能体，我理解它是能自主决策的AI系统，比如现在大厂都在做的基于LLM的智能体助手。我在项目中主要关注..."</li>
+<li>"RAG项目我们是从数据准备开始的，重点解决了检索精度问题，通过优化分块策略将准确率提升了15%..."</li>
+<li>"父子块切分我们采用重叠式分块，父块保持段落完整，子块按句子切分，这样既保持上下文又能精确定位..."</li>
+<li>"我的规划是3年内成为AI工程化专家，希望能带领团队落地智能体项目..."</li>
+<li>"我注意到贵司最近在智能体方向有XX布局，特别是XX产品让我很感兴趣..."
+}</li>
+</ol>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

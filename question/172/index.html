@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">5.面试官很严格，表明你着稀疏 稠密向量还有分块问题错的很多呢，没办法面试下去了"</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '面试官指出"稀疏/稠密向量和分块问题错误很多"，如何应对？',
+'response': '## 1. 问题拆解与考察核心
+面试官的反馈直指三个关键技术点：
+1. <strong>稀疏向量与稠密向量</strong>：考察对向量表示的核心理解，涉及存储效率、计算优化等
+2. <strong>分块（Chunking）问题</strong>：测试对大规模数据处理方法的掌握，特别是内存优化技术
+3. <strong>错误定位能力</strong>：评估候选人面对技术质疑时的应对策略与学习能力</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p><strong>稀疏向量</strong>：主要包含零值，仅存储非零元素及其位置（如CSR格式）。典型场景：One-hot编码、推荐系统特征。
+<strong>稠密向量</strong>：每个维度都有非零值（如BERT词向量）。特点：语义信息丰富但存储成本高。
+<strong>分块处理</strong>：将大数据分割为可管理块（如HDFS分块、矩阵分块计算），解决内存限制问题。</p>
+
+<h3>底层原理</h3>
+
+<p><strong>稀疏优化技术</strong>：
+- 存储：COO/CSC/CSR格式，节省90%+空间（如100万维向量只有10个非零值）
+- 计算：专用库（SciPy.sparse）加速稀疏矩阵运算
+- 案例：推荐系统中用户历史行为向量常为稀疏</p>
+
+<p><strong>分块设计要点</strong>：
+- 块大小需适配内存/显存（如GPU显存限制）
+- 块间依赖处理（如MapReduce的shuffle阶段）
+- 工业案例：PyTorch的DataLoader分块加载图像数据集</p>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>混合表示：Facebook的StarSpace模型同时处理稀疏特征和稠密嵌入</li>
+<li>分块算法：矩阵乘法的Blocked算法提升CPU缓存命中率</li>
+<li>常见错误：混淆稀疏索引逻辑（行优先vs列优先）</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 稀疏向量处理示例</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy.sparse</span><span class="w"> </span><span class="kn">import</span> <span class="n">csr_matrix</span>
+
+<span class="c1"># 创建稀疏向量（3个非零值）</span>
+<span class="n">data</span> <span class="o">=</span> <span class="p">[</span><span class="mf">1.2</span><span class="p">,</span> <span class="mf">3.4</span><span class="p">,</span> <span class="mf">5.6</span><span class="p">]</span>
+<span class="n">indices</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">9</span><span class="p">]</span>  <span class="c1"># 非零位置</span>
+<span class="n">indptr</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span>  <span class="c1"># 行指针</span>
+<span class="n">sparse_vec</span> <span class="o">=</span> <span class="n">csr_matrix</span><span class="p">((</span><span class="n">data</span><span class="p">,</span> <span class="n">indices</span><span class="p">,</span> <span class="n">indptr</span><span class="p">),</span> <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">10</span><span class="p">))</span>
+
+<span class="c1"># 分块加载数据示例</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">chunk_loader</span><span class="p">(</span><span class="n">data_path</span><span class="p">,</span> <span class="n">chunk_size</span><span class="o">=</span><span class="mi">1024</span><span class="p">):</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">data_path</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+            <span class="n">chunk</span> <span class="o">=</span> <span class="p">[</span><span class="nb">next</span><span class="p">(</span><span class="n">f</span><span class="p">)</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">chunk_size</span><span class="p">)]</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">chunk</span><span class="p">:</span> <span class="k">break</span>
+            <span class="k">yield</span> <span class="n">process</span><span class="p">(</span><span class="n">chunk</span><span class="p">)</span>  <span class="c1"># 处理单块数据</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ol>
+<li><strong>承认+改进框架</strong>：
+<ul>
+<li>"您指出的确实是我的知识盲区，我现在理解稀疏向量应该..."</li>
+<li>"分块问题我之前的认知有误，正确的做法是..."</li>
+</ul></li>
+<li><strong>展示学习能力</strong>：
+<ul>
+<li>引用最新论文（如Google的RaggedTensor）</li>
+<li>提及实际工程经验（如Spark分区优化）</li>
+</ul></li>
+<li><strong>技术兜底</strong>：
+<ul>
+<li>"虽然这部分有欠缺，但我在...领域有深度实践"</li>
+</ul></li>
+</ol>
+
+<h2>5. 口语化总结</h2>
+
+<p>"面试官您说得对，我确实在稀疏向量存储优化和分块并行处理上存在认知不足。通过这次交流，我明白了稀疏向量应该用CSR格式压缩存储，分块大小需要根据内存和网络带宽动态调整。虽然这部分有欠缺，但我在稠密向量相似度计算上有实战经验，比如用Faiss实现过亿级向量检索。后续我会重点补足稀疏数据处理的知识。"'
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

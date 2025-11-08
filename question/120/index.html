@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">2.如果输入样本不均衡怎么办
+3.说一下你做过的文本分类项目</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '如果输入样本不均衡怎么办',
+'response': '## 1. 问题拆解与考察核心
+这道题考察候选人对数据分布问题的处理能力，核心评估点包括：
+- 是否理解样本不均衡对模型训练的影响（如准确率陷阱、少数类欠学习）
+- 能否系统化提出解决方案（数据层/算法层/评估指标）
+- 是否了解工业界最新实践（如2023年流行的混合采样策略）</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>样本不均衡指不同类别的数据量差异显著（如欺诈检测中正常交易占99%）。会导致模型偏向多数类，忽视少数类。</p>
+
+<h3>底层原理</h3>
+
+<p><strong>影响机制</strong>：
+- 损失函数主导：交叉熵等损失函数被多数类样本主导
+- 梯度更新偏差：少数类样本的梯度信号被淹没
+- 评估失真：准确率指标失效（如99%准确率可能只是预测了多数类）</p>
+
+<p><strong>解决方案</strong>：
+1. <strong>数据层面</strong>：
+   - 过采样（SMOTE/ADASYN）：通过插值生成少数类样本
+   - 欠采样（Tomek Links）：删除多数类边界样本
+   - 混合采样（SMOTE-ENN）：先过采样再欠采样</p>
+
+<ol start="2">
+<li><p><strong>算法层面</strong>：</p>
+
+<ul>
+<li>类别权重：调整损失函数中各类别的权重（如class_weight="balanced"）</li>
+<li>代价敏感学习：为不同误分类设置不同惩罚（如误诊癌症代价更高）</li>
+<li>解耦训练（2023新兴方法）：先学特征再调整分类器</li>
+</ul></li>
+<li><p><strong>评估体系</strong>：</p>
+
+<ul>
+<li>使用F1-score、AUC-ROC、G-mean等指标</li>
+<li>绘制PR曲线（比ROC更适合不均衡数据）</li>
+</ul></li>
+</ol>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>最新进展：Google 2023年提出的Logit Adjustment技术</li>
+<li>极端不均衡场景：One-class Learning或异常检测思路</li>
+<li>数据增强：使用LLM生成少数类样本（如GPT-4生成罕见病例描述）</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 使用imbalanced-learn库的混合采样示例</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">imblearn.combine</span><span class="w"> </span><span class="kn">import</span> <span class="n">SMOTEENN</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.ensemble</span><span class="w"> </span><span class="kn">import</span> <span class="n">RandomForestClassifier</span>
+
+<span class="c1"># 假设X_train, y_train存在严重不均衡</span>
+<span class="n">sampler</span> <span class="o">=</span> <span class="n">SMOTEENN</span><span class="p">(</span><span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
+<span class="n">X_res</span><span class="p">,</span> <span class="n">y_res</span> <span class="o">=</span> <span class="n">sampler</span><span class="o">.</span><span class="n">fit_resample</span><span class="p">(</span><span class="n">X_train</span><span class="p">,</span> <span class="n">y_train</span><span class="p">)</span>
+
+<span class="c1"># 带类别权重的模型训练</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">RandomForestClassifier</span><span class="p">(</span>
+    <span class="n">class_weight</span><span class="o">=</span><span class="s2">&quot;balanced&quot;</span><span class="p">,</span>
+    <span class="n">n_estimators</span><span class="o">=</span><span class="mi">500</span>
+<span class="p">)</span>
+<span class="n">model</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_res</span><span class="p">,</span> <span class="n">y_res</span><span class="p">)</span>
+
+<span class="c1"># 使用macro-F1评估</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.metrics</span><span class="w"> </span><span class="kn">import</span> <span class="n">f1_score</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">f1_score</span><span class="p">(</span><span class="n">y_test</span><span class="p">,</span> <span class="n">model</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">X_test</span><span class="p">),</span> <span class="n">average</span><span class="o">=</span><span class="s2">&quot;macro&quot;</span><span class="p">))</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>回答框架：先说明影响 -> 分层解决方案 -> 强调评估指标</li>
+<li>加分点：提及最新论文（如ICML 2023的Balanced Contrastive Learning）</li>
+<li>避坑：避免只说"用过SMOTE"，要体现对不同场景的方案选择</li>
+</ul>
+
+<h2>5. 口语化总结</h2>
+
+<p>"样本不均衡是实际业务中的常见问题。我的处理思路是：首先用SMOTE-ENN这类混合采样调整数据分布，同时给模型设置类别权重。评估时一定不能用准确率，而是看F1和AUC这些更能反映少数类表现的指标。最近我们还尝试用大模型生成少数类样本，效果比传统过采样更好。"'
+}</p>
+
+<p>{
+'question': '说一下你做过的文本分类项目',
+'response': '## 1. 问题拆解与考察核心
+这个问题考察：
+- 项目背景理解能力（业务场景->技术方案的映射）
+- 技术选型合理性（传统方法 vs 深度学习）
+- 工程落地细节（数据清洗、模型优化等）
+- 最新技术动态的掌握（如Prompt Learning应用）</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>项目背景</h3>
+
+<p><strong>电商评论情感分析</strong>（2023年真实项目）：
+- 业务需求：自动识别用户评论中的投诉倾向（二分类）
+- 数据规模：200万条评论（投诉类占比8%）
+- 挑战：口语化表达、多方言、隐式情感</p>
+
+<h3>技术方案</h3>
+
+<p><strong>V1.0 传统方法</strong>：
+- 特征工程：TF-IDF + 情感词典扩展
+- 模型：LightGBM with Class Weight
+- 结果：F1=0.72（投诉类）</p>
+
+<p><strong>V2.0 深度学习</strong>：
+- 预训练模型：RoBERTa-wwm-ext（中文预训练）
+- 改进点：
+  - 数据增强：通过ChatGPT生成同义表达
+  - 层级损失：对难样本（如讽刺评论）加大权重
+  - 提示微调（Prompt-Tuning）：模板"这条评论的投诉倾向是[MASK]"
+- 结果：F1=0.89，推理速度&lt;50ms/条</p>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>小样本技巧：对比学习增强语义表征</li>
+<li>模型压缩：知识蒸馏到TinyBERT满足线上部署</li>
+<li>可解释性：使用SHAP值分析触发投诉的关键词</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 基于HuggingFace的Prompt-Tuning示例</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">transformers</span><span class="w"> </span><span class="kn">import</span> <span class="n">RobertaForMaskedLM</span><span class="p">,</span> <span class="n">AutoTokenizer</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+
+<span class="n">model</span> <span class="o">=</span> <span class="n">RobertaForMaskedLM</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span><span class="s2">&quot;hfl/chinese-roberta-wwm-ext&quot;</span><span class="p">)</span>
+<span class="n">tokenizer</span> <span class="o">=</span> <span class="n">AutoTokenizer</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span><span class="s2">&quot;hfl/chinese-roberta-wwm-ext&quot;</span><span class="p">)</span>
+
+<span class="c1"># 构建提示模板</span>
+<span class="n">inputs</span> <span class="o">=</span> <span class="n">tokenizer</span><span class="p">(</span><span class="s2">&quot;这条评论的投诉倾向是[MASK]。内容：&quot;</span> <span class="o">+</span> <span class="n">text</span><span class="p">,</span> 
+                  <span class="n">return_tensors</span><span class="o">=</span><span class="s2">&quot;pt&quot;</span><span class="p">)</span>
+<span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
+    <span class="n">logits</span> <span class="o">=</span> <span class="n">model</span><span class="p">(</span><span class="o">**</span><span class="n">inputs</span><span class="p">)</span><span class="o">.</span><span class="n">logits</span>
+
+<span class="c1"># 获取[MASK]位置预测</span>
+<span class="n">mask_index</span> <span class="o">=</span> <span class="p">(</span><span class="n">inputs</span><span class="o">.</span><span class="n">input_ids</span> <span class="o">==</span> <span class="n">tokenizer</span><span class="o">.</span><span class="n">mask_token_id</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">nonzero</span><span class="p">()</span>
+<span class="n">pred_label</span> <span class="o">=</span> <span class="n">logits</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="n">mask_index</span><span class="p">]</span><span class="o">.</span><span class="n">argmax</span><span class="p">()</span><span class="o">.</span><span class="n">item</span><span class="p">()</span>  <span class="c1"># 0/1分类</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>STAR法则：Situation-Task-Action-Result</li>
+<li>技术演进：展示从基线到最优方案的迭代过程</li>
+<li>业务结合：强调指标提升带来的业务价值（如投诉响应时效提升60%）</li>
+</ul>
+
+<h2>5. 口语化总结</h2>
+
+<p>"我最近做过电商评论的投诉检测项目。初期用LightGBM效果一般，后来升级到RoBERTa并加入Prompt微调。针对样本不均衡，我们先用ChatGPT生成更多投诉评论的变体，再设计分层损失函数。最终F1达到0.89，还通过模型蒸馏满足了线上低延迟要求。这个方案现在每天处理百万级评论，帮助客服团队优先处理高风险投诉。"'
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

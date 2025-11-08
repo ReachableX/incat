@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">3.你在做那种机器学习的这种模型训练的时候，遇到那种过拟合的场景是怎么来解决的呀？</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '你在做机器学习的模型训练时，遇到那种过拟合的场景是怎么来解决的呀？',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察候选人对机器学习模型过拟合问题的理解和实际解决能力。面试官想评估：
+- 你是否能准确识别过拟合现象（如训练集表现好但测试集差）。
+- 你是否掌握多种解决过拟合的方法及其适用场景。
+- 你能否结合具体案例说明如何选择和应用这些方法。</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>过拟合（Overfitting）是指模型在训练数据上表现很好，但在新数据（测试集或实际应用）上表现较差的现象。通俗来说，模型“死记硬背”了训练数据的细节和噪声，而没有学到真正的规律。</p>
+
+<h3>底层原理</h3>
+
+<p>过拟合的根本原因是模型复杂度过高或训练数据不足，导致模型过度适应训练数据的特定特征。解决过拟合的核心思路是降低模型复杂度或增加数据多样性。</p>
+
+<h3>延伸知识点</h3>
+
+<ol>
+<li><p><strong>正则化（Regularization）</strong>：</p>
+
+<ul>
+<li>L1/L2正则化：在损失函数中添加权重惩罚项（L1倾向于稀疏权重，L2倾向于小权重）。</li>
+<li>Dropout：在训练过程中随机“丢弃”部分神经元，防止过度依赖特定特征（常用于神经网络）。</li>
+<li>早停（Early Stopping）：在验证集性能不再提升时停止训练。</li>
+</ul></li>
+<li><p><strong>数据增强（Data Augmentation）</strong>：</p>
+
+<ul>
+<li>对训练数据进行变换（如旋转、翻转图像，或同义词替换文本），增加数据多样性。</li>
+</ul></li>
+<li><p><strong>模型简化</strong>：</p>
+
+<ul>
+<li>减少模型参数（如降低神经网络层数或节点数）。</li>
+<li>使用更简单的模型（如用线性模型替代复杂神经网络）。</li>
+</ul></li>
+<li><p><strong>集成方法</strong>：</p>
+
+<ul>
+<li>Bagging（如随机森林）：通过多个模型的平均降低方差。</li>
+<li>Boosting（如XGBoost）：通过迭代调整样本权重，减少过拟合风险。</li>
+</ul></li>
+<li><p><strong>交叉验证</strong>：</p>
+
+<ul>
+<li>使用K折交叉验证评估模型，确保泛化能力。</li>
+</ul></li>
+<li><p><strong>最新方法</strong>：</p>
+
+<ul>
+<li>标签平滑（Label Smoothing）：对硬标签进行软化，防止模型过度自信。</li>
+<li>知识蒸馏（Knowledge Distillation）：用大模型（教师模型）指导小模型（学生模型），平衡性能与复杂度。</li>
+</ul></li>
+</ol>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 示例：使用L2正则化和Dropout的PyTorch模型</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch.nn</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nn</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">SimpleNN</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">input_size</span><span class="p">,</span> <span class="n">hidden_size</span><span class="p">,</span> <span class="n">output_size</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">(</span><span class="n">SimpleNN</span><span class="p">,</span> <span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">fc1</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="n">input_size</span><span class="p">,</span> <span class="n">hidden_size</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">relu</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">ReLU</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">dropout</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Dropout</span><span class="p">(</span><span class="mf">0.5</span><span class="p">)</span>  <span class="c1"># 随机丢弃50%神经元</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">fc2</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="n">hidden_size</span><span class="p">,</span> <span class="n">output_size</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">):</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">fc1</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">relu</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">dropout</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>  <span class="c1"># 只在训练时生效</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">fc2</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">x</span>
+
+<span class="c1"># 定义损失函数时添加L2正则化（权重衰减）</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">SimpleNN</span><span class="p">(</span><span class="n">input_size</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">hidden_size</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span> <span class="n">output_size</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+<span class="n">optimizer</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">optim</span><span class="o">.</span><span class="n">Adam</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">parameters</span><span class="p">(),</span> <span class="n">lr</span><span class="o">=</span><span class="mf">0.001</span><span class="p">,</span> <span class="n">weight_decay</span><span class="o">=</span><span class="mf">1e-4</span><span class="p">)</span>  <span class="c1"># L2正则化</span>
+</code></pre>
+</div>
+
+<p>工程场景：在图像分类任务中，可以通过数据增强（如随机裁剪、颜色抖动）和Dropout结合来有效防止过拟合。</p>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>答题框架：先定义过拟合（What），再分析原因（Why），然后列举多种解决方法（How），最后结合实际案例说明。</li>
+<li>注意事项：避免只提单一方法；强调根据问题特点选择合适方法（如数据少时优先数据增强，模型复杂时优先正则化）。</li>
+</ul>
+
+<h2>5. 口语化总结</h2>
+
+<p>"面试官您好，我在遇到模型过拟合时，通常会从数据和模型两方面入手。数据上，我会尝试增加数据量或做数据增强；模型上，我会用正则化、Dropout或简化模型结构。比如在图像任务中，我会结合随机裁剪和Dropout，同时用早停防止训练过久。具体方法选择要看任务特点，比如数据少时更依赖正则化和增强。"'
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

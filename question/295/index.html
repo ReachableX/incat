@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">6.聊一下项目吧，哪块项目你觉得就是你做的比较完整的，然后挑战也比较有挑战的？</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '聊一下项目吧，哪块项目你觉得就是你做的比较完整的，然后挑战也比较有挑战的？',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察候选人的项目经验和技术深度，面试官想评估：
+- 你是否有完整的项目开发经验，从需求分析到落地的全流程参与
+- 你遇到的技术难点和解决方案，体现问题解决能力
+- 你对项目架构设计的思考和技术选型的合理性
+- 你的工程实践能力和团队协作经验</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>一个完整的项目通常包含：
+1. 需求分析：明确业务目标和用户需求
+2. 技术方案设计：架构设计、技术选型
+3. 开发实现：编码、测试
+4. 部署上线：CI/CD、监控
+5. 迭代优化：性能调优、功能扩展</p>
+
+<h3>项目选择建议</h3>
+
+<p>选择项目时应该考虑：
+1. 你深度参与且有技术亮点的项目
+2. 有明确技术挑战和解决方案的项目
+3. 最好能体现你的核心技术栈
+4. 如果是团队项目，要明确你的具体贡献</p>
+
+<h3>延伸知识点</h3>
+
+<p>常见追问方向：
+- 项目背景和业务价值
+- 技术架构图和工作原理
+- 你负责的具体模块
+- 遇到的难点和解决方案
+- 项目成果和量化指标
+- 如果重做会如何改进</p>
+
+<h2>3. 实践应用</h2>
+
+<p>示例回答框架（以推荐系统项目为例）：</p>
+
+<p>"我最近完整负责的是一个电商推荐系统项目，从0到1搭建了基于深度学习的个性化推荐引擎。这个项目的挑战主要来自三个方面：</p>
+
+<ol>
+<li><p>实时性要求：需要将推荐响应时间控制在200ms内</p>
+
+<ul>
+<li>解决方案：采用Redis缓存用户特征，使用Faiss进行向量近似搜索</li>
+<li>实现效果：平均响应时间从500ms降到150ms</li>
+</ul></li>
+<li><p>冷启动问题：对新用户和新商品的推荐效果差</p>
+
+<ul>
+<li>解决方案：设计混合推荐策略，结合内容相似度和热门商品</li>
+<li>实现效果：新用户点击率提升35%</li>
+</ul></li>
+<li><p>模型效果优化：CTR预估模型AUC只有0.7</p>
+
+<ul>
+<li>解决方案：引入DeepFM模型，优化特征工程</li>
+<li>实现效果：AUC提升到0.82</li>
+</ul></li>
+</ol>
+
+<p>我负责了整个推荐系统的架构设计，包括特征工程、模型训练和在线服务部署。项目上线后，推荐商品的点击率提升了40%，GMV增长15%。"</p>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>STAR法则：Situation(情境)、Task(任务)、Action(行动)、Result(结果)</li>
+<li>技术细节要准备充分，可能会被深入追问</li>
+<li>量化项目成果，用数据说话</li>
+<li>准备项目中的教训和改进思考</li>
+<li>如果是团队项目，要明确个人贡献</li>
+</ul>
+
+<h2>5. 口语化总结</h2>
+
+<p>"我最近主导了一个XX项目，主要负责XX模块。最大的挑战是XX问题，我们通过XX方案解决了这个问题，最终取得了XX效果。这个项目中我收获最大的是XX经验，如果现在再做我会在XX方面进行优化。"',
+'simple_answer': '"我最近完整负责了一个基于深度学习的电商推荐系统项目。最大的挑战是要在200ms内完成实时推荐，我们通过Redis缓存和Faiss向量搜索解决了性能问题。另一个难点是冷启动，我们设计了混合推荐策略，使新用户点击率提升了35%。我主导了整个系统架构，最终推荐点击率提升40%，GMV增长15%。这个项目让我对推荐系统全链路有了深刻理解。"'
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

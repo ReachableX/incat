@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">8、讲下模型微调方面遇到的问题或者训练失败的情况？
+9、模型微调分类有哪些？</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '8、讲下模型微调方面遇到的问题或者训练失败的情况？',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察候选人在实际微调模型时的经验积累和问题排查能力。面试官想评估：
+- 是否遇到过典型的微调问题（如过拟合、灾难性遗忘）
+- 对问题原因的分析是否深入（数据/参数/架构层面）
+- 解决方案是否合理且经过实践验证</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>模型微调（Fine-tuning）是指在预训练模型基础上，用特定任务的数据继续训练，使其适应新任务。常见问题包括：</p>
+
+<h3>底层原理</h3>
+
+<ol>
+<li><p><strong>过拟合</strong>：</p>
+
+<ul>
+<li>现象：验证集性能远低于训练集</li>
+<li>原因：微调数据量少但模型复杂度高（如直接微调BERT所有参数）</li>
+<li>案例：用1万条评论数据微调12层BERT时，第3个epoch后验证集F1开始下降</li>
+</ul></li>
+<li><p><strong>灾难性遗忘（Catastrophic Forgetting）</strong>：</p>
+
+<ul>
+<li>现象：模型丢失预训练学到的通用知识</li>
+<li>原因：新任务学习率过高或训练轮次过多</li>
+<li>案例：医疗文本分类任务中，微调后模型在通用NLI任务上的准确率下降40%</li>
+</ul></li>
+<li><p><strong>梯度爆炸/消失</strong>：</p>
+
+<ul>
+<li>现象：loss出现NaN或剧烈波动</li>
+<li>原因：深层网络+不合适的初始化/学习率</li>
+<li>案例：微调T5模型时未使用梯度裁剪（gradient clipping）</li>
+</ul></li>
+<li><p><strong>模态不匹配</strong>：</p>
+
+<ul>
+<li>现象：模型收敛缓慢或性能异常</li>
+<li>原因：预训练与微调数据分布差异大（如用英文BERT微调中文任务）</li>
+<li>案例：用ImageNet预训练的ResNet直接微调医学X光片分类</li>
+</ul></li>
+</ol>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>调试工具：学习率finder（如PyTorch Lightning的lr_finder）、权重直方图可视化</li>
+<li>最新解决方案：
+<ul>
+<li>参数高效微调（LoRA/Adapter）</li>
+<li>知识蒸馏缓解遗忘</li>
+<li>混合精度训练防梯度爆炸</li>
+</ul></li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 示例：使用Hugging Face时的防过拟合配置</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">transformers</span><span class="w"> </span><span class="kn">import</span> <span class="n">Trainer</span><span class="p">,</span> <span class="n">TrainingArguments</span>
+
+<span class="n">training_args</span> <span class="o">=</span> <span class="n">TrainingArguments</span><span class="p">(</span>
+    <span class="n">output_dir</span><span class="o">=</span><span class="s1">&#39;./results&#39;</span><span class="p">,</span>
+    <span class="n">per_device_train_batch_size</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span>
+    <span class="n">num_train_epochs</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>  <span class="c1"># 控制轮次防过拟合</span>
+    <span class="n">evaluation_strategy</span><span class="o">=</span><span class="s2">&quot;epoch&quot;</span><span class="p">,</span>
+    <span class="n">save_strategy</span><span class="o">=</span><span class="s2">&quot;epoch&quot;</span><span class="p">,</span>
+    <span class="n">learning_rate</span><span class="o">=</span><span class="mf">2e-5</span><span class="p">,</span>  <span class="c1"># 小学习率防遗忘</span>
+    <span class="n">warmup_steps</span><span class="o">=</span><span class="mi">500</span><span class="p">,</span>    <span class="c1"># 渐进式学习率</span>
+    <span class="n">gradient_accumulation_steps</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
+    <span class="n">fp16</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>           <span class="c1"># 混合精度训练</span>
+    <span class="n">logging_dir</span><span class="o">=</span><span class="s1">&#39;./logs&#39;</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="c1"># 实际工程中建议：</span>
+<span class="c1"># 1. 先冻结底层参数，只微调最后几层</span>
+<span class="c1"># 2. 使用Early Stopping</span>
+<span class="c1"># 3. 添加Layer-wise LR衰减</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>回答结构：现象→原因→解决方案→个人实践</li>
+<li>加分项：提及具体模型（如BERT、ViT）和量化指标（如准确率下降百分点）</li>
+<li>避免：只提问题不说解决方法</li>
+</ul>
+
+<h2>5. 口语化总结</h2>
+
+<p>"在实际微调时我遇到过几个典型问题：比如用少量数据微调BERT时容易过拟合，表现为验证集指标突然下降，这时需要减少参数量或增加正则化；还有一次微调后模型完全忘了预训练知识（比如做医疗文本分类时连基本语法都判断错了），后来发现是学习率设太高，改用分层渐进解冻就好了。现在我会先用小学习率试几个epoch，监控验证集和预训练任务的表现。"'
+}</p>
+
+<p>{
+'question': '9、模型微调分类有哪些？',
+'response': '## 1. 问题拆解与考察核心
+此题考察对微调技术发展现状的系统性认知。面试官希望了解：
+- 是否掌握不同微调方法的区别和适用场景
+- 能否结合最新技术趋势（如参数高效微调）
+- 对工业级应用的选择考量</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>根据调整参数的范围和方式，主流微调方法可分为：</p>
+
+<h3>底层原理</h3>
+
+<ol>
+<li><p><strong>全参数微调（Full Fine-tuning）</strong>：</p>
+
+<ul>
+<li>特点：调整所有预训练参数</li>
+<li>适用场景：数据量充足（&gt;10万样本）、计算资源丰富</li>
+<li>案例：早期BERT微调通常采用此方式</li>
+</ul></li>
+<li><p><strong>参数高效微调（Parameter-Efficient Fine-tuning, PEFT）</strong>：</p>
+
+<ul>
+<li><strong>Adapter</strong>：在Transformer层间插入小型网络，仅训练新增参数
+<ul>
+<li>优势：参数量减少90%以上</li>
+<li>案例：Google提出的AdapterHub标准</li>
+</ul></li>
+<li><strong>LoRA（Low-Rank Adaptation）</strong>：用低秩矩阵近似参数更新
+<ul>
+<li>优势：几乎不增加推理延迟</li>
+<li>案例：微软应用于GPT-3微调</li>
+</ul></li>
+<li><strong>Prefix-tuning</strong>：在输入前添加可训练的前缀token
+<ul>
+<li>优势：适合生成任务</li>
+<li>案例：Stanford用于对话系统</li>
+</ul></li>
+</ul></li>
+<li><p><strong>提示微调（Prompt-based Fine-tuning）</strong>：</p>
+
+<ul>
+<li>特点：通过设计输入模板激发预训练知识</li>
+<li>变体：硬提示（人工设计模板）、软提示（可学习模板）</li>
+<li>案例：GPT-3的few-shot learning</li>
+</ul></li>
+</ol>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>2023年新趋势：
+<ul>
+<li><strong>QLoRA</strong>：4-bit量化+LoRA，可在单卡微调65B模型</li>
+<li><strong>Delta-tuning</strong>：统一PEFT框架（NeurIPS 2022）</li>
+</ul></li>
+<li>选择依据：
+<ul>
+<li>数据量：小数据优先PEFT</li>
+<li>任务类型：分类任务适合Adapter，生成任务适合Prefix-tuning</li>
+<li>硬件条件：边缘设备推荐LoRA</li>
+</ul></li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 示例：使用peft库实现LoRA微调</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">peft</span><span class="w"> </span><span class="kn">import</span> <span class="n">LoraConfig</span><span class="p">,</span> <span class="n">get_peft_model</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">transformers</span><span class="w"> </span><span class="kn">import</span> <span class="n">AutoModelForSequenceClassification</span>
+
+<span class="n">model</span> <span class="o">=</span> <span class="n">AutoModelForSequenceClassification</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span><span class="s2">&quot;bert-base-uncased&quot;</span><span class="p">)</span>
+
+<span class="n">lora_config</span> <span class="o">=</span> <span class="n">LoraConfig</span><span class="p">(</span>
+    <span class="n">r</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span>  <span class="c1"># 低秩矩阵的秩</span>
+    <span class="n">lora_alpha</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span>
+    <span class="n">target_modules</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;query&quot;</span><span class="p">,</span> <span class="s2">&quot;value&quot;</span><span class="p">],</span>  <span class="c1"># 仅修改注意力层的Q/V矩阵</span>
+    <span class="n">lora_dropout</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span>
+    <span class="n">bias</span><span class="o">=</span><span class="s2">&quot;none&quot;</span>
+<span class="p">)</span>
+
+<span class="n">peft_model</span> <span class="o">=</span> <span class="n">get_peft_model</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">lora_config</span><span class="p">)</span>
+<span class="n">peft_model</span><span class="o">.</span><span class="n">print_trainable_parameters</span><span class="p">()</span>  <span class="c1"># 通常可训练参数&lt;1%</span>
+
+<span class="c1"># 训练时只需正常调用train()，PEFT会自动处理梯度更新</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>答题框架：先传统方法→参数高效方法→最新技术</li>
+<li>加分项：对比不同方法的内存/计算开销</li>
+<li>避免：混淆微调（fine-tuning）与预训练（pre-training）</li>
+</ul>
+
+<h2>5. 口语化总结</h2>
+
+<p>"当前微调方法主要分三类：最传统的是全参数微调，适合大数据场景但成本高；现在更流行参数高效方法比如LoRA，只改少量参数就能达到接近全参数的效果——我们团队在客服分类任务中用LoRA省了80%显存；还有提示微调适合生成任务。最近QLoRA这种4-bit量化技术甚至能在消费级显卡上微调超大模型。"'
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

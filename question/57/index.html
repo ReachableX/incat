@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">6.有没有做过分类项目，详细介绍一下做过的分类项目？
+7.数据不均衡问题是怎么处理的？"</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '6.有没有做过分类项目，详细介绍一下做过的分类项目？7.数据不均衡问题是怎么处理的？',
+'response': '## 1. 问题拆解与考察核心
+这两个问题分别考察：
+- <strong>分类项目经验</strong>：面试官想了解你的实际项目能力，包括问题定义、数据处理、模型选择和结果分析。
+- <strong>数据不均衡处理</strong>：考察你对实际业务场景中常见问题的解决能力，以及对机器学习基础知识的掌握。</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p><strong>分类项目</strong>：分类是监督学习的一种，目标是将输入数据分配到预定义的类别中。常见的分类任务包括图像分类、文本分类、欺诈检测等。</p>
+
+<p><strong>数据不均衡</strong>：指不同类别的样本数量差异很大，例如在欺诈检测中，正常交易远多于欺诈交易。这会导致模型偏向多数类，影响少数类的识别效果。</p>
+
+<h3>底层原理</h3>
+
+<p><strong>分类项目的关键步骤</strong>：
+1. <strong>问题定义</strong>：明确分类目标，如二分类（是/否）或多分类（猫/狗/鸟）。
+2. <strong>数据收集与预处理</strong>：包括数据清洗、特征工程、数据划分（训练集、验证集、测试集）。
+3. <strong>模型选择</strong>：根据数据特点选择模型，如逻辑回归、决策树、随机森林、神经网络等。
+4. <strong>训练与调优</strong>：通过交叉验证、超参数调优提升模型性能。
+5. <strong>评估与部署</strong>：使用准确率、精确率、召回率等指标评估模型，最终部署到生产环境。</p>
+
+<p><strong>数据不均衡的解决方法</strong>：
+1. <strong>重采样</strong>：
+   - <strong>过采样</strong>：增加少数类样本，如SMOTE（合成少数类过采样技术）。
+   - <strong>欠采样</strong>：减少多数类样本，如随机删除多数类样本。
+2. <strong>类别权重</strong>：在损失函数中为少数类分配更高的权重，迫使模型更关注少数类。
+3. <strong>算法选择</strong>：使用对不均衡数据更鲁棒的算法，如决策树、随机森林。
+4. <strong>数据增强</strong>：通过旋转、翻转等方式生成少数类样本（适用于图像数据）。
+5. <strong>异常检测</strong>：将问题转化为异常检测，如使用One-Class SVM。</p>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li><strong>评估指标</strong>：在不均衡数据中，准确率可能不适用，需关注精确率、召回率、F1分数、AUC-ROC等。</li>
+<li><strong>最新进展</strong>：如基于深度学习的生成对抗网络（GAN）用于生成少数类样本。</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<h3>分类项目示例（文本情感分析）</h3>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 示例：使用PyTorch实现文本情感分类</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch.nn</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nn</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">transformers</span><span class="w"> </span><span class="kn">import</span> <span class="n">BertTokenizer</span><span class="p">,</span> <span class="n">BertModel</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">SentimentClassifier</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">n_classes</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">(</span><span class="n">SentimentClassifier</span><span class="p">,</span> <span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">bert</span> <span class="o">=</span> <span class="n">BertModel</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span><span class="s1">&#39;bert-base-uncased&#39;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">drop</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Dropout</span><span class="p">(</span><span class="n">p</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">out</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">bert</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">hidden_size</span><span class="p">,</span> <span class="n">n_classes</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">input_ids</span><span class="p">,</span> <span class="n">attention_mask</span><span class="p">):</span>
+        <span class="n">outputs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">bert</span><span class="p">(</span><span class="n">input_ids</span><span class="o">=</span><span class="n">input_ids</span><span class="p">,</span> <span class="n">attention_mask</span><span class="o">=</span><span class="n">attention_mask</span><span class="p">)</span>
+        <span class="n">pooled_output</span> <span class="o">=</span> <span class="n">outputs</span><span class="o">.</span><span class="n">pooler_output</span>
+        <span class="n">output</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="n">pooled_output</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">out</span><span class="p">(</span><span class="n">output</span><span class="p">)</span>
+
+<span class="c1"># 数据不均衡处理示例：使用类别权重</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.utils.class_weight</span><span class="w"> </span><span class="kn">import</span> <span class="n">compute_class_weight</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="c1"># 假设labels是训练数据的标签</span>
+<span class="n">class_weights</span> <span class="o">=</span> <span class="n">compute_class_weight</span><span class="p">(</span><span class="s1">&#39;balanced&#39;</span><span class="p">,</span> <span class="n">classes</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">labels</span><span class="p">),</span> <span class="n">y</span><span class="o">=</span><span class="n">labels</span><span class="p">)</span>
+<span class="n">class_weights</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">(</span><span class="n">class_weights</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">float</span><span class="p">)</span>
+
+<span class="c1"># 在损失函数中使用权重</span>
+<span class="n">criterion</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">CrossEntropyLoss</span><span class="p">(</span><span class="n">weight</span><span class="o">=</span><span class="n">class_weights</span><span class="p">)</span>
+</code></pre>
+</div>
+
+<h3>数据不均衡处理示例（SMOTE）</h3>
+
+<div class="codehilite">
+<pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">imblearn.over_sampling</span><span class="w"> </span><span class="kn">import</span> <span class="n">SMOTE</span>
+
+<span class="n">smote</span> <span class="o">=</span> <span class="n">SMOTE</span><span class="p">(</span><span class="n">sampling_strategy</span><span class="o">=</span><span class="s1">&#39;minority&#39;</span><span class="p">)</span>
+<span class="n">X_resampled</span><span class="p">,</span> <span class="n">y_resampled</span> <span class="o">=</span> <span class="n">smote</span><span class="o">.</span><span class="n">fit_resample</span><span class="p">(</span><span class="n">X_train</span><span class="p">,</span> <span class="n">y_train</span><span class="p">)</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li><strong>分类项目</strong>：按步骤介绍项目，突出你的贡献和技术选择依据。</li>
+<li><strong>数据不均衡</strong>：展示多种解决方法，并说明在不同场景下的适用性。</li>
+</ul>
+
+<h2>5. 口语化总结（simple_answer）</h2>
+
+<p>"面试官您好，我之前做过一个文本情感分类项目，目标是判断用户评论的正负面情绪。我们用了BERT模型，通过微调在测试集上达到了90%的准确率。对于数据不均衡问题，我们尝试了过采样和类别权重的方法，最终选择了类别权重，因为过采样可能导致过拟合。在实际业务中，我们更关注召回率，因为漏掉负面评论的影响更大。"'
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">9.多分类的F1分数是怎么计算
+10.类别不平衡是用什么评估
+11.ragas忠实度都是怎么计算</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '9.多分类的F1分数是怎么计算',
+'response': '## 1. 问题拆解与考察核心
+这道题考察对分类模型评估指标的理解，特别是多分类场景下的F1分数计算。面试官想评估：
+- 你是否掌握二分类与多分类F1的区别
+- 能否解释宏平均(macro)和微平均(micro)的计算方式
+- 对类别不平衡问题的处理意识</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>F1分数是精确率(Precision)和召回率(Recall)的调和平均数，用于综合评估模型性能。多分类场景下主要有两种计算方式：</p>
+
+<h3>底层原理</h3>
+
+<ol>
+<li><p><strong>宏平均F1 (Macro-F1)</strong>：</p>
+
+<ul>
+<li>对每个类别单独计算F1（视为二分类）</li>
+<li>将所有类别的F1取算术平均</li>
+<li>公式：Macro-F1 = (F1_class1 + F1_class2 + ... + F1_classN) / N</li>
+<li>特点：平等看待每个类别，小类别影响大</li>
+</ul></li>
+<li><p><strong>微平均F1 (Micro-F1)</strong>：</p>
+
+<ul>
+<li>先汇总所有类别的TP/FP/FN</li>
+<li>用全局统计量计算单一F1</li>
+<li>公式：Micro-F1 = 2 * (Global_Precision * Global_Recall) / (Global_Precision + Global_Recall)</li>
+<li>特点：受大类别主导，类似准确率</li>
+</ul></li>
+</ol>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>加权F1 (Weighted-F1)：按类别样本量加权平均</li>
+<li>多分类混淆矩阵：N×N矩阵记录真实vs预测</li>
+<li>常见追问：如何选择macro/micro？(数据平衡用macro，不平衡用micro)</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.metrics</span><span class="w"> </span><span class="kn">import</span> <span class="n">f1_score</span>
+
+<span class="c1"># 示例数据</span>
+<span class="n">y_true</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span>
+<span class="n">y_pred</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span>
+
+<span class="c1"># 计算macro-F1</span>
+<span class="n">macro</span> <span class="o">=</span> <span class="n">f1_score</span><span class="p">(</span><span class="n">y_true</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">,</span> <span class="n">average</span><span class="o">=</span><span class="s1">&#39;macro&#39;</span><span class="p">)</span> 
+
+<span class="c1"># 计算micro-F1  </span>
+<span class="n">micro</span> <span class="o">=</span> <span class="n">f1_score</span><span class="p">(</span><span class="n">y_true</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">,</span> <span class="n">average</span><span class="o">=</span><span class="s1">&#39;micro&#39;</span><span class="p">)</span>
+
+<span class="c1"># 计算weighted-F1</span>
+<span class="n">weighted</span> <span class="o">=</span> <span class="n">f1_score</span><span class="p">(</span><span class="n">y_true</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">,</span> <span class="n">average</span><span class="o">=</span><span class="s1">&#39;weighted&#39;</span><span class="p">)</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>明确区分macro/micro的计算逻辑</li>
+<li>结合业务场景说明选择依据</li>
+<li>可补充sklearn的实际调用方法</li>
+</ul>
+
+<p>',
+'simple_answer': '"多分类F1主要有两种计算方式：宏平均是对每个类别单独算F1再平均，适合关注小类别；微平均是先汇总所有类别的TP/FP再算一个整体F1，更接近准确率。实际用sklearn的f1_score时，通过average参数选择macro或micro。"'
+}</p>
+
+<p>{
+'question': '10.类别不平衡是用什么评估',
+'response': '## 1. 问题拆解与考察核心
+此题考察对类别不平衡问题的评估指标选择能力。面试官想评估：
+- 是否了解传统指标的局限性
+- 掌握专门针对不平衡数据的评估方法
+- 能否根据场景选择合适的指标</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>类别不平衡时，准确率(Accuracy)会失效（如99%样本为负类，全预测负也能得99分），需要特殊指标：</p>
+
+<h3>底层原理</h3>
+
+<ol>
+<li><strong>F1-score</strong>：综合精确率和召回率</li>
+<li><strong>AUC-ROC</strong>：评估模型排序能力，不受阈值影响</li>
+<li><strong>PR曲线</strong>（精确率-召回率曲线）：特别适合极度不平衡数据</li>
+<li><strong>Cohen's Kappa</strong>：考虑随机猜测的修正指标</li>
+<li><strong>MCC</strong>（马修斯相关系数）：-1到1的全面指标</li>
+</ol>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>过采样/欠采样技术</li>
+<li>代价敏感学习</li>
+<li>常见追问：AUC和PR曲线如何选择？（负样本多选AUC，正样本极少选PR）</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.metrics</span><span class="w"> </span><span class="kn">import</span> <span class="n">roc_auc_score</span><span class="p">,</span> <span class="n">average_precision_score</span>
+
+<span class="c1"># 极度不平衡数据示例</span>
+<span class="n">y_true</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">]</span> 
+<span class="n">y_score</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.1</span><span class="p">,</span><span class="mf">0.2</span><span class="p">,</span><span class="mf">0.3</span><span class="p">,</span><span class="mf">0.4</span><span class="p">,</span><span class="mf">0.5</span><span class="p">,</span><span class="mf">0.6</span><span class="p">,</span><span class="mf">0.7</span><span class="p">,</span><span class="mf">0.8</span><span class="p">,</span><span class="mf">0.9</span><span class="p">,</span><span class="mf">0.95</span><span class="p">]</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;AUC:&quot;</span><span class="p">,</span> <span class="n">roc_auc_score</span><span class="p">(</span><span class="n">y_true</span><span class="p">,</span> <span class="n">y_score</span><span class="p">))</span> 
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;AP:&quot;</span><span class="p">,</span> <span class="n">average_precision_score</span><span class="p">(</span><span class="n">y_true</span><span class="p">,</span> <span class="n">y_score</span><span class="p">))</span> <span class="c1"># PR曲线下面积</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>先指出准确率为什么不适用</li>
+<li>列举3-4个专业指标并对比</li>
+<li>结合数据分布说明选择逻辑</li>
+</ul>
+
+<p>',
+'simple_answer': '"处理类别不平衡时，不能用准确率这种会被多数类主导的指标。我们常用F1、AUC-ROC（看排序能力）、PR曲线（正样本极少时更好）、或者MCC这种综合指标。比如信用卡欺诈检测，正样本可能只有0.1%，这时PR曲线就比AUC更敏感。"'
+}</p>
+
+<p>{
+'question': '11.ragas忠实度都是怎么计算',
+'response': '## 1. 问题拆解与考察核心
+此题考察对RAG评估框架最新进展的理解。面试官想评估：
+- 是否跟进LLM评估前沿技术
+- 能否解释ragas指标的实现细节
+- 对RAG系统评估的工程思维</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>Ragas（Retrieval-Augmented Generation Assessment）是专门评估RAG系统的开源框架，其忠实度(Faithfulness)衡量生成内容与检索证据的一致性。</p>
+
+<h3>底层原理（2024最新实现）</h3>
+
+<ol>
+<li><p><strong>忠实度计算流程</strong>：</p>
+
+<ul>
+<li>步骤1：用LLM提取生成回答中的事实陈述</li>
+<li>步骤2：对每个陈述，检查是否被检索到的上下文支持</li>
+<li>步骤3：计算支持陈述的比例作为分数</li>
+</ul></li>
+<li><p><strong>关键技术</strong>：</p>
+
+<ul>
+<li>使用指令模板让LLM执行事实分解和验证</li>
+<li>最新版默认采用gpt-4作为评判模型</li>
+<li>支持自定义阈值判定"支持/不支持"</li>
+</ul></li>
+<li><p><strong>数学表达</strong>：
+Faithfulness = (Supported Statements) / (Total Statements)</p></li>
+</ol>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>与Answer Relevance的区别（相关性vs真实性）</li>
+<li>人工评估的替代方案</li>
+<li>常见追问：如何降低评估成本？（可用较小模型或规则辅助）</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">ragas.metrics</span><span class="w"> </span><span class="kn">import</span> <span class="n">faithfulness</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ragas</span><span class="w"> </span><span class="kn">import</span> <span class="n">evaluate</span>
+
+<span class="c1"># 最新v0.1.0示例</span>
+<span class="n">dataset</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">&quot;question&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;量子纠缠是什么&quot;</span><span class="p">],</span>
+    <span class="s2">&quot;answer&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;量子纠缠是粒子间的超距作用&quot;</span><span class="p">],</span>
+    <span class="s2">&quot;contexts&quot;</span><span class="p">:</span> <span class="p">[[</span><span class="s2">&quot;量子纠缠指粒子状态关联，不受距离限制&quot;</span><span class="p">]]</span>
+<span class="p">}</span>
+
+<span class="n">score</span> <span class="o">=</span> <span class="n">evaluate</span><span class="p">(</span><span class="n">dataset</span><span class="p">,</span> <span class="n">metrics</span><span class="o">=</span><span class="p">[</span><span class="n">faithfulness</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">score</span><span class="p">[</span><span class="s2">&quot;faithfulness&quot;</span><span class="p">])</span>  <span class="c1"># 输出0.0-1.0</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>强调评估流程的自动化设计</li>
+<li>说明LLM在评估中的双重作用</li>
+<li>提及开源实现的可扩展性</li>
+</ul>
+
+<p>',
+'simple_answer': '"Ragas的忠实度是自动检查生成内容是否与检索证据一致。最新做法是用LLM（如GPT-4）先分解回答中的事实点，再逐个验证这些点是否出现在检索段落里，最后计算被支持事实的比例。比如生成3个主张中2个有依据，忠实度就是0.67。这个指标能有效发现模型胡编乱造的问题。"'
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

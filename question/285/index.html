@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">5.F1（分数）是怎么计算的呢？ 这样的计算方式有什么优缺点？</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '5.F1（分数）是怎么计算的呢？ 这样的计算方式有什么优缺点？',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察对机器学习评估指标的理解，特别是分类任务中的F1分数。面试官想评估：
+- 你是否掌握F1分数的计算方法和背后的数学原理。
+- 你能否分析F1分数的适用场景和局限性。
+- 你是否了解其他相关评估指标（如准确率、召回率、精确率）的区别。</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>F1分数是分类任务中常用的评估指标，它结合了精确率（Precision）和召回率（Recall）两个指标，通过调和平均数计算得出。通俗来说，F1分数是一个平衡了“查得准”和“查得全”的综合指标。</p>
+
+<h3>底层原理</h3>
+
+<p>F1分数的计算过程：
+1. <strong>精确率（Precision）</strong>：预测为正的样本中，实际为正的比例。公式为：Precision = TP / (TP + FP)
+2. <strong>召回率（Recall）</strong>：实际为正的样本中，预测为正的比例。公式为：Recall = TP / (TP + FN)
+3. <strong>F1分数</strong>：精确率和召回率的调和平均数。公式为：F1 = 2 * (Precision * Recall) / (Precision + Recall)</p>
+
+<p>其中：
+- TP（True Positive）：真正例，预测为正，实际为正。
+- FP（False Positive）：假正例，预测为正，实际为负。
+- FN（False Negative）：假负例，预测为负，实际为正。</p>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li><strong>调和平均数的意义</strong>：调和平均数对极端值更敏感，因此F1分数在精确率或召回率较低时会明显下降，这迫使模型在两者之间寻求平衡。</li>
+<li><strong>多分类场景</strong>：在多分类问题中，F1分数可以计算每个类别的F1后取平均（宏平均或微平均）。</li>
+<li><strong>Fβ分数</strong>：F1是Fβ的特例（β=1），β&gt;1时更重视召回率，β&lt;1时更重视精确率。</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 示例：计算F1分数</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.metrics</span><span class="w"> </span><span class="kn">import</span> <span class="n">precision_score</span><span class="p">,</span> <span class="n">recall_score</span><span class="p">,</span> <span class="n">f1_score</span>
+
+<span class="n">y_true</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span>  <span class="c1"># 实际标签</span>
+<span class="n">y_pred</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span>  <span class="c1"># 预测标签</span>
+
+<span class="n">precision</span> <span class="o">=</span> <span class="n">precision_score</span><span class="p">(</span><span class="n">y_true</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">)</span>
+<span class="n">recall</span> <span class="o">=</span> <span class="n">recall_score</span><span class="p">(</span><span class="n">y_true</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">)</span>
+<span class="n">f1</span> <span class="o">=</span> <span class="n">f1_score</span><span class="p">(</span><span class="n">y_true</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Precision: </span><span class="si">{</span><span class="n">precision</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">, Recall: </span><span class="si">{</span><span class="n">recall</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">, F1: </span><span class="si">{</span><span class="n">f1</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+<span class="c1"># 输出示例：</span>
+<span class="c1"># Precision: 0.75, Recall: 0.75, F1: 0.75</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li><strong>答题框架</strong>：先定义F1分数，再解释其计算过程，然后分析优缺点，最后对比其他指标。</li>
+<li><strong>注意事项</strong>：强调F1分数的适用场景（如类别不平衡时），避免只提公式不解释意义。</li>
+</ul>
+
+<h2>5. 优缺点分析</h2>
+
+<h3>优点：</h3>
+
+<ol>
+<li><strong>平衡性</strong>：F1分数同时考虑了精确率和召回率，避免了单一指标的片面性。</li>
+<li><strong>适用性</strong>：特别适合类别不平衡的数据集，因为准确率在这种情况下可能误导。</li>
+<li><strong>直观性</strong>：单一数值便于比较不同模型的性能。</li>
+</ol>
+
+<h3>缺点：</h3>
+
+<ol>
+<li><strong>忽略真负例</strong>：F1分数完全不考虑TN（True Negative），在某些场景下可能不全面。</li>
+<li><strong>调和平均的局限性</strong>：如果精确率或召回率有一个极低，F1分数会明显偏低，可能掩盖模型在某一方面的优势。</li>
+<li><strong>多分类复杂性</strong>：在多分类问题中，宏平均和微平均可能给出不同结论，需要谨慎选择。</li>
+</ol>
+
+<h2>6. 对比其他指标</h2>
+
+<ul>
+<li><strong>准确率（Accuracy）</strong>：(TP + TN) / (TP + TN + FP + FN)，简单但受类别分布影响大。</li>
+<li><strong>AUC-ROC</strong>：衡量模型在不同阈值下的整体性能，但计算复杂度较高。</li>
+<li><strong>PR曲线</strong>：更适合类别极度不平衡的场景，但缺乏单一数值指标。</li>
+</ul>
+
+<p>'simple_answer': '"面试官您好，F1分数是精确率和召回率的调和平均数，用来综合评估分类模型的性能。它的计算方式是2<em>(精确率</em>召回率)/(精确率+召回率)。优点是能平衡查准和查全，特别适合类别不平衡的场景；缺点是忽略了真负例，且对极端值敏感。比如在垃圾邮件检测中，我们既希望少误判正常邮件（高精确率），又希望多抓住垃圾邮件（高召回率），F1分数就能很好地衡量这种平衡。"'
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

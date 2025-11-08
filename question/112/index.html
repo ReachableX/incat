@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">20：你对ocr的了解
+21:你embding的维度是多少
+22：文档分快是怎么分的</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '20：你对OCR的了解',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察对OCR（光学字符识别）技术的理解。面试官想评估：
+- 你是否掌握OCR的基本概念和核心流程。
+- 你能否解释OCR中的关键技术（如文本检测、文本识别）。
+- 你对OCR在实际应用中的挑战和解决方案是否了解。</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>OCR（Optical Character Recognition，光学字符识别）是一种将图像中的文字转换为可编辑文本的技术。通俗来说，OCR就像“数字眼睛”，能“看懂”图片或文档中的文字，并将其转化为计算机可处理的格式。</p>
+
+<h3>底层原理</h3>
+
+<p>OCR的核心流程通常包括以下步骤：
+1. <strong>图像预处理</strong>：对输入图像进行去噪、二值化、倾斜校正等操作，以提高识别准确率。
+2. <strong>文本检测</strong>：定位图像中的文本区域，常见方法包括：
+   - 传统方法：基于边缘检测、连通区域分析等。
+   - 深度学习方法：如CTPN（Connectionist Text Proposal Network）、EAST（Efficient and Accurate Scene Text Detector）等。
+3. <strong>文本识别</strong>：将检测到的文本区域转换为字符序列，常见方法包括：
+   - 传统方法：基于模板匹配或特征提取。
+   - 深度学习方法：如CRNN（Convolutional Recurrent Neural Network）、Transformer-based模型（如TrOCR）。
+4. <strong>后处理</strong>：对识别结果进行校正，如拼写检查、语法修正等。</p>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li><strong>端到端OCR</strong>：现代OCR系统（如PaddleOCR、EasyOCR）通常采用端到端模型，将检测和识别合并为一个流程。</li>
+<li><strong>多语言支持</strong>：OCR需要处理不同语言的字符集，如中文、阿拉伯语等复杂文字。</li>
+<li><strong>挑战</strong>：光照不均、字体多样、背景复杂、手写体等场景会显著影响OCR性能。</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 示例：使用PaddleOCR进行文本识别</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">paddleocr</span><span class="w"> </span><span class="kn">import</span> <span class="n">PaddleOCR</span>
+
+<span class="c1"># 初始化OCR模型</span>
+<span class="n">ocr</span> <span class="o">=</span> <span class="n">PaddleOCR</span><span class="p">(</span><span class="n">use_angle_cls</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s1">&#39;ch&#39;</span><span class="p">)</span>
+
+<span class="c1"># 读取图像并识别</span>
+<span class="n">img_path</span> <span class="o">=</span> <span class="s1">&#39;example.jpg&#39;</span>
+<span class="n">result</span> <span class="o">=</span> <span class="n">ocr</span><span class="o">.</span><span class="n">ocr</span><span class="p">(</span><span class="n">img_path</span><span class="p">,</span> <span class="bp">cls</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="c1"># 输出识别结果</span>
+<span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">result</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">line</span><span class="p">)</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>答题框架：先定义OCR（What），再解释核心流程（How），最后讨论挑战和应用（Why）。</li>
+<li>注意事项：强调深度学习方法（如CNN、RNN、Transformer）在OCR中的重要性，并举例说明实际应用场景。</li>
+</ul>
+
+<h2>5. 口语化总结</h2>
+
+<p>"面试官您好，OCR是一种将图片中的文字转换为可编辑文本的技术。它的核心流程包括图像预处理、文本检测、文本识别和后处理。现代OCR通常使用深度学习模型，如CTPN或CRNN，来实现高精度的识别。OCR在文档数字化、车牌识别等场景有广泛应用，但也会面临光照、字体等挑战。"'
+}</p>
+
+<p>{
+'question': '21: 你embedding的维度是多少',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察对嵌入（embedding）维度的理解。面试官想评估：
+- 你是否了解embedding的概念及其在NLP或CV中的应用。
+- 你能否解释如何选择合适的embedding维度。
+- 你对不同模型或任务的embedding维度是否有实践经验。</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>Embedding（嵌入）是将离散对象（如单词、图像）映射到连续向量空间的技术。通俗来说，embedding就像“翻译器”，把文字或图片变成计算机能理解的数字向量。</p>
+
+<h3>底层原理</h3>
+
+<ul>
+<li><strong>维度选择</strong>：embedding的维度通常取决于具体任务和模型：
+<ul>
+<li><strong>NLP任务</strong>：常见维度为128、256、512或768（如BERT-base的embedding维度为768）。</li>
+<li><strong>CV任务</strong>：如ResNet的embedding维度可能为2048（最后一层的特征向量）。</li>
+</ul></li>
+<li><strong>影响因素</strong>：
+<ul>
+<li>维度太低：可能导致信息丢失，模型性能下降。</li>
+<li>维度太高：可能增加计算成本，引发过拟合。</li>
+</ul></li>
+</ul>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li><strong>预训练模型</strong>：如BERT、GPT等大型模型的embedding维度固定（如BERT-base为768）。</li>
+<li><strong>自定义embedding</strong>：在小规模任务中，可通过实验选择最佳维度（如尝试64、128、256等）。</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 示例：使用Hugging Face加载BERT模型并查看embedding维度</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">transformers</span><span class="w"> </span><span class="kn">import</span> <span class="n">BertModel</span>
+
+<span class="n">model</span> <span class="o">=</span> <span class="n">BertModel</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span><span class="s1">&#39;bert-base-uncased&#39;</span><span class="p">)</span>
+<span class="n">embedding_dim</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">hidden_size</span>  <span class="c1"># 输出768</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;BERT的embedding维度是：</span><span class="si">{</span><span class="n">embedding_dim</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>答题框架：先定义embedding（What），再解释维度选择原则（How），最后结合实际案例（Why）。</li>
+<li>注意事项：强调维度的选择是权衡性能和计算成本的结果，可以提及具体模型（如BERT、Word2Vec）的维度。</li>
+</ul>
+
+<h2>5. 口语化总结</h2>
+
+<p>"面试官您好，embedding的维度取决于具体任务和模型。比如BERT-base的embedding维度是768，而Word2Vec常用300维。维度过低可能丢失信息，过高则增加计算成本。在实际项目中，我们会根据任务需求和数据规模选择合适的维度，或者直接使用预训练模型的固定维度。"'
+}</p>
+
+<p>{
+'question': '22：文档分块是怎么分的',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察对文档分块（chunking）技术的理解。面试官想评估：
+- 你是否掌握文档分块的基本方法和应用场景。
+- 你能否解释不同分块策略的优缺点。
+- 你对最新技术（如基于LLM的分块）是否了解。</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>文档分块是将长文档分割为较小、更易处理的片段（chunks）的过程。通俗来说，就像把一本书分成章节或段落，方便后续处理（如检索、分析）。</p>
+
+<h3>底层原理</h3>
+
+<p>常见的文档分块方法：
+1. <strong>固定大小分块</strong>：
+   - 按字符或token数量均分（如每500字一块）。
+   - 优点：简单易实现。
+   - 缺点：可能切断语义连贯性。
+2. <strong>滑动窗口分块</strong>：
+   - 重叠分块（如窗口大小500，步长300）。
+   - 优点：减少信息丢失。
+   - 缺点：增加计算量。
+3. <strong>基于语义分块</strong>：
+   - 使用NLP技术（如句子分割、主题检测）划分。
+   - 优点：保留语义完整性。
+   - 缺点：实现复杂。
+4. <strong>基于LLM的分块</strong>：
+   - 利用大语言模型（如GPT）理解文档结构并分块。
+   - 优点：智能化程度高。
+   - 缺点：成本高。</p>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li><strong>最新技术</strong>：LangChain等框架支持动态分块，结合语义和上下文信息。</li>
+<li><strong>应用场景</strong>：RAG（检索增强生成）中，分块质量直接影响检索效果。</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 示例：使用LangChain进行文档分块</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">langchain.text_splitter</span><span class="w"> </span><span class="kn">import</span> <span class="n">RecursiveCharacterTextSplitter</span>
+
+<span class="n">text</span> <span class="o">=</span> <span class="s2">&quot;这是一个长文档...&quot;</span>  <span class="c1"># 假设文档内容</span>
+<span class="n">text_splitter</span> <span class="o">=</span> <span class="n">RecursiveCharacterTextSplitter</span><span class="p">(</span>
+    <span class="n">chunk_size</span><span class="o">=</span><span class="mi">500</span><span class="p">,</span>
+    <span class="n">chunk_overlap</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span>
+    <span class="n">length_function</span><span class="o">=</span><span class="nb">len</span>
+<span class="p">)</span>
+<span class="n">chunks</span> <span class="o">=</span> <span class="n">text_splitter</span><span class="o">.</span><span class="n">split_text</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;分块数量：</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">chunks</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>答题框架：先定义文档分块（What），再对比不同方法（How），最后讨论应用场景（Why）。</li>
+<li>注意事项：强调分块策略需根据下游任务（如检索、生成）选择，可提及RAG等热门应用。</li>
+</ul>
+
+<h2>5. 口语化总结</h2>
+
+<p>"面试官您好，文档分块是把长文档切成小段的技术。常见方法有固定大小分块、滑动窗口和基于语义的分块。最新技术会用LLM智能分块，比如LangChain的工具。分块策略要看具体任务，比如RAG需要平衡块大小和语义完整性。"'
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

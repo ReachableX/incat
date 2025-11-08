@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">12、说一下第二个项目
+13、项目中最难的部分是什么，检测的部分是通过什么方式实现的</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '12、说一下第二个项目\n13、项目中最难的部分是什么，检测的部分是通过什么方式实现的',
+'response': '## 1. 问题拆解与考察核心
+这两个问题主要考察：
+- <strong>项目经验真实性</strong>：通过细节描述验证项目是否真实参与
+- <strong>技术深度</strong>：对项目难点和技术选型的理解是否透彻
+- <strong>问题解决能力</strong>：如何应对技术挑战并实现方案
+- <strong>技术前瞻性</strong>：是否关注行业最新技术动态</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>12. 第二个项目说明</h3>
+
+<p>建议采用STAR法则结构化描述：
+- <strong>Situation</strong>：项目背景（如：电商平台的智能推荐系统）
+- <strong>Task</strong>：你的具体职责（如：负责用户行为预测模块）
+- <strong>Action</strong>：关键技术方案（如：使用Transformer+GraphNN融合多模态数据）
+- <strong>Result</strong>：量化成果（如：点击率提升15%）</p>
+
+<h3>13. 项目难点与检测实现</h3>
+
+<h4>难点分析</h4>
+
+<p>典型难点可能包括：
+1. <strong>数据层面</strong>：多源异构数据对齐（如用户点击流与商品知识图谱）
+2. <strong>算法层面</strong>：实时性要求与模型精度的平衡
+3. <strong>工程层面</strong>：高并发场景下的服务稳定性</p>
+
+<h4>检测实现方式（2023年主流方案）</h4>
+
+<ol>
+<li><p><strong>基于深度学习的方案</strong>：</p>
+
+<ul>
+<li>目标检测：YOLOv8（Ultralytics最新版本）</li>
+<li>图像分割：Segment Anything Model（SAM）</li>
+<li>多模态检测：CLIP引导的跨模态对齐</li>
+</ul></li>
+<li><p><strong>传统CV+深度学习融合</strong>：</p>
+
+<ul>
+<li>特征提取：OpenCV的DNN模块+ONNX Runtime</li>
+<li>后处理：NMS改进方案（如Cluster-NMS）</li>
+</ul></li>
+<li><p><strong>边缘计算方案</strong>：</p>
+
+<ul>
+<li>TensorRT量化部署</li>
+<li>模型蒸馏（如Tiny-YOLO）</li>
+</ul></li>
+</ol>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 示例：基于YOLOv8的实时检测代码片段</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ultralytics</span><span class="w"> </span><span class="kn">import</span> <span class="n">YOLO</span>
+
+<span class="c1"># 加载最新发布的YOLOv8s模型</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">YOLO</span><span class="p">(</span><span class="s1">&#39;yolov8s.pt&#39;</span><span class="p">)</span>  <span class="c1"># 官方预训练模型</span>
+
+<span class="c1"># 实时检测实现</span>
+<span class="n">results</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">track</span><span class="p">(</span>
+    <span class="n">source</span><span class="o">=</span><span class="s2">&quot;rtsp://example.com/stream&quot;</span><span class="p">,</span>  <span class="c1"># 视频流输入</span>
+    <span class="n">conf</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span>  <span class="c1"># 置信度阈值</span>
+    <span class="n">iou</span><span class="o">=</span><span class="mf">0.45</span><span class="p">,</span>  <span class="c1"># NMS阈值</span>
+    <span class="n">show</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>  <span class="c1"># 实时显示</span>
+    <span class="n">tracker</span><span class="o">=</span><span class="s2">&quot;bytetrack.yaml&quot;</span>  <span class="c1"># 使用ByteTrack多目标跟踪</span>
+<span class="p">)</span>
+
+<span class="c1"># 工业部署建议：</span>
+<span class="c1"># 1. 使用Triton Inference Server进行模型服务化</span>
+<span class="c1"># 2. 通过OpenVINO优化Intel CPU推理</span>
+<span class="c1"># 3. 使用Prometheus+Grafana监控服务指标</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ol>
+<li><p><strong>项目描述技巧</strong>：</p>
+
+<ul>
+<li>使用"我们"体现团队协作</li>
+<li>准备3个关键数据指标</li>
+<li>突出技术决策的权衡过程</li>
+</ul></li>
+<li><p><strong>难点回答框架</strong>：</p>
+
+<ul>
+<li>问题现象 → 根因分析 → 解决方案 → 验证结果</li>
+<li>对比至少两种技术方案的选型理由</li>
+</ul></li>
+<li><p><strong>技术细节准备</strong>：</p>
+
+<ul>
+<li>最新论文成果（如2023 CVPR/ICML）</li>
+<li>主流开源框架的版本特性</li>
+<li>行业标杆企业的技术白皮书</li>
+</ul></li>
+</ol>
+
+<h2>5. 口语化总结</h2>
+
+<p>"第二个项目是某电商平台的智能推荐系统，我主要负责用户行为预测模块。我们创新性地将Transformer与图神经网络结合，解决了跨场景用户兴趣建模问题，最终使推荐点击率提升15%。</p>
+
+<p>项目中最具挑战的是实时行为检测部分，我们测试了YOLOv8和ByteTrack的最新组合方案。难点在于如何平衡检测精度与延迟，最终通过TensorRT量化和多级缓存机制，在RTX3090上实现了200FPS的处理速度。这个方案比传统Faster R-CNN快8倍，同时保持了95%的mAP精度。"</p>
+
+<p>注意：以上为示例模板，请根据实际项目经历调整具体内容，避免虚构技术细节。2023年可重点关注的真实技术包括：
+- 检测方向：YOLO-NAS（Neural Architecture Search）
+- 部署方向：TensorRT-LLM（大模型优化）
+- 多模态方向：OpenFlamingo（开源多模态对话模型）
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

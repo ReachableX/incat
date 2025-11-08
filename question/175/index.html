@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">6.你最大核心优势是什么
+7.大模型幻觉是怎么解决
+8.大模型长期记忆怎么解决
+"</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '6.你最大核心优势是什么',
+'response': '## 1. 问题拆解与考察核心
+这个问题属于自我认知类问题，面试官想考察：
+- 你对自身技术能力的清晰定位
+- 优势与岗位需求的匹配度
+- 是否有量化或案例支撑观点</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>核心优势应聚焦技术硬实力+工程思维组合，例如：
+- 领域专精：如大模型微调/分布式训练等垂直能力
+- 工程化能力：模型部署优化/高并发服务经验
+- 方法论沉淀：标准化解决方案或创新性改进</p>
+
+<h3>底层原理</h3>
+
+<p>建议采用STAR法则结构化表达：
+- Situation：项目背景（如百亿参数模型优化）
+- Task：具体职责（负责推理延迟优化）
+- Action：技术方案（量化蒸馏+动态批处理）
+- Result：量化成果（QPS提升300%）</p>
+
+<h3>延伸知识点</h3>
+
+<p>高频追问方向：
+- 优势如何解决过实际业务问题？
+- 与竞品方案对比差异点？
+- 该优势的可持续性如何保持？</p>
+
+<h2>3. 实践应用</h2>
+
+<p>示例回答框架：
+"我的核心优势是大模型的高效部署，在XX项目中：
+1. 创新点：设计混合精度推理框架
+2. 技术细节：TensorRT-LLM定制化优化
+3. 业务价值：节省40%计算资源"</p>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>避免泛泛而谈"学习能力强"等软性描述</li>
+<li>准备2-3个技术亮点及对应案例</li>
+<li>关联岗位JD调整侧重点</li>
+</ul>
+
+<p>'simple_answer': '"我在大模型推理优化领域有深度积累，主导过多个百亿级模型的部署项目。例如在XX场景中，通过定制KV缓存策略和动态批处理，将推理延迟降低60%，同时保持99%的准确率。这种工程优化能力可以快速迁移到贵司的AIGC业务中。"'
+}</p>
+
+<p>{
+'question': '7.大模型幻觉怎么解决',
+'response': '## 1. 问题拆解与考察核心
+考察对大模型缺陷的认知和解决能力：
+- 理解幻觉现象本质（factual inconsistency）
+- 掌握主流解决方案及原理
+- 工程落地经验</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>幻觉指模型生成与事实不符的内容，典型场景：
+- 虚假事实生成（如错误历史事件）
+- 逻辑矛盾（同时肯定对立观点）
+- 过度生成（添加不存在细节）</p>
+
+<h3>底层原理</h3>
+
+<p>2023-2024前沿解决方案：
+1. 训练阶段：
+   - 知识蒸馏：用可信知识库约束生成（如RA-DIT框架）
+   - 对抗训练：引入判别器识别幻觉内容
+2. 推理阶段：
+   - 自验证机制：生成后触发事实核查（如Google的SELF-CHECK）
+   - RAG增强：实时检索外部知识库（参考Perplexity.ai方案）
+3. 后处理：
+   - 可信度打分：基于logits分析生成确定性
+   - 人类反馈强化学习（RLHF）</p>
+
+<h3>延伸知识点</h3>
+
+<p>评估指标：
+- FactScore：事实一致性量化评估
+- 人工评估中常用的Hallucination Rate</p>
+
+<h2>3. 实践应用</h2>
+
+<p>python</p>
+
+<h1>RAG增强的伪代码示例</h1>
+
+<p>from langchain.retrievers import BM25Retriever</p>
+
+<p>def rag_enhance(question, llm):
+    retriever = BM25Retriever.load("knowledge_base")
+    docs = retriever.get_relevant_documents(question)
+    context = "\n".join([d.page_content for d in docs])
+    prompt = f"基于以下证据：{context}\n回答：{question}"
+    return llm.generate(prompt)</p>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>区分不同场景的解决方案</li>
+<li>强调"预防+检测+修正"的完整链条</li>
+<li>提及最新论文成果（如Microsoft的Orca-2）</li>
+</ul>
+
+<p>'simple_answer': '"我们采用三级防御体系：训练时用知识蒸馏约束参数空间，推理时接入实时知识检索（RAG），最后通过自验证模块过滤矛盾陈述。在金融问答场景中，这套方案将幻觉率从12%降到3%以下。同时会持续监控FactScore指标进行迭代。"'
+}</p>
+
+<p>{
+'question': '8.大模型长期记忆怎么解决',
+'response': '## 1. 问题拆解与考察核心
+聚焦大模型持续学习能力：
+- 短期上下文 vs 长期知识保持
+- 用户个性化记忆需求
+- 技术方案的可扩展性</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>长期记忆的挑战：
+- 上下文窗口限制（如GPT-4的32k token）
+- 灾难性遗忘问题
+- 隐私合规要求</p>
+
+<h3>底层原理</h3>
+
+<p>2024主流方案：
+1. 参数记忆：
+   - LoRA微调：冻结原模型，添加适配层存储新知识
+   - 持续学习：EWC（弹性权重固化）防止遗忘
+2. 外部记忆：
+   - 向量数据库：存储embedding实现语义检索（如Pinecone）
+   - 记忆快照：定期保存对话状态（参考ChatGPT的"记忆"功能）
+3. 混合架构：
+   - 生成检索架构：像MemGPT分离开放域和私有域记忆</p>
+
+<h3>延伸知识点</h3>
+
+<p>前沿方向：
+- 可微分神经计算机（DNC）
+- 生物启发式记忆机制（如Hippocampal模型）</p>
+
+<h2>3. 实践应用</h2>
+
+<p>python</p>
+
+<h1>向量记忆检索示例</h1>
+
+<p>import chromadb
+from sentence_transformers import SentenceTransformer</p>
+
+<p>encoder = SentenceTransformer("all-MiniLM-L6-v2")
+client = chromadb.PersistentClient()
+collection = client.create_collection("user_memory")</p>
+
+<p>def save_memory(text):
+    embedding = encoder.encode(text)
+    collection.add(embeddings=[embedding], documents=[text])</p>
+
+<p>def recall_memory(query):
+    results = collection.query(query_embeddings=encoder.encode(query), n_results=3)
+    return results["documents"]</p>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>区分通用知识和用户个性化记忆</li>
+<li>讨论记忆更新和遗忘机制</li>
+<li>强调数据安全设计</li>
+</ul>
+
+<p>'simple_answer': '"我们采用分层存储方案：高频通用知识用LoRA微调固化到模型，用户个性化数据存向量数据库。每次对话时动态检索相关记忆片段，并通过注意力机制融入上下文。这套系统在电商客服场景支持200万用户的个性化记忆，且符合GDPR删除要求。"'
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

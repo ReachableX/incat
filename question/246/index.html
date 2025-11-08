@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">5. 什么是MCP？
+6. 你们RAG项目怎么切块？切子块的目的是什么？</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '5. 什么是MCP？\n6. 你们RAG项目怎么切块？切子块的目的是什么？',
+'response': '## 1. 问题拆解与考察核心\n这两个问题分别考察对AI领域特定术语的理解（MCP）和RAG（检索增强生成）项目的工程实践能力。面试官意图：\n- <strong>MCP</strong>：评估是否了解多模态计算平台或相关技术概念（需根据上下文确认具体含义）。\n- <strong>RAG切块</strong>：考察对文档预处理、信息检索优化的实际经验，以及技术选型的合理性。\n\n## 2. 分层讲解\n### 问题5：MCP\n#### 基础概念\nMCP在不同上下文中有多种含义，需结合面试场景判断：\n1. <strong>多模态计算平台（Multimodal Computing Platform）</strong>：支持文本、图像、语音等多模态数据处理的AI平台（如微软的Multimodal Conversational Platform）。\n2. <strong>任务控制协议（Mission Control Protocol）</strong>：机器人或自动驾驶领域的通信协议。\n3. <strong>其他可能</strong>：如“模型压缩协议”（Model Compression Protocol）等。\n\n#### 底层原理（以多模态平台为例）\n- <strong>核心功能</strong>：统一处理不同模态数据的输入/输出，通过跨模态对齐（如CLIP模型）实现联合推理。\n- <strong>技术栈</strong>：通常包含特征提取器（ResNet/ViT for图像，BERT for文本）、融合模块（注意力机制）和任务头。\n\n#### 延伸知识点\n- 若面试涉及多模态，可能追问：跨模态检索、模态对齐的损失函数（如对比学习）。\n\n### 问题6：RAG切块\n#### 基础概念\nRAG（Retrieval-Augmented Generation）中，切块（Chunking）指将原始文档分割为适合检索的子块，是影响检索效果的关键步骤。\n\n#### 底层原理\n- <strong>常见切块方法</strong>：\n  1. <strong>固定长度切分</strong>：按字符/词数均分（如512 tokens），简单但可能破坏语义。\n  2. <strong>滑动窗口</strong>：重叠切分避免边界信息丢失（如窗口512，步长256）。\n  3. <strong>基于语义分割</strong>：用NLP模型（如spaCy）按句子/段落切分，保留完整语义。\n  4. <strong>自适应切块</strong>：结合规则与模型（如LLM判断分割点）。\n- <strong>切块目的</strong>：\n  1. <strong>提升检索效率</strong>：小块更易索引和匹配查询。\n  2. <strong>保证信息密度</strong>：避免过长文本引入噪声。\n  3. <strong>适配模型输入</strong>：符合LLM的上下文长度限制（如GPT-4的32k tokens）。\n\n#### 延伸知识点\n- <strong>评估指标</strong>：检索召回率、块内信息冗余度。\n- <strong>高级优化</strong>：动态切块（根据查询调整块大小）、层次化索引（粗粒度→细粒度检索）。\n\n## 3. 实践应用\n### RAG切块代码示例（Python）\n<code>python\nfrom langchain.text_splitter import RecursiveCharacterTextSplitter\n\n# 示例：递归按字符切分（保留段落）\ntext_splitter = RecursiveCharacterTextSplitter(\n    chunk_size=500,  # 目标块大小\n    chunk_overlap=50,  # 块间重叠\n    separators=["\\n\\n", "\\n", "。"])  # 优先按段落/句子分割\n\ndocs = ["长文档文本内容..."]\nsplits = text_splitter.split_documents(docs)\n\n# 实际工程中可能结合NLP库（如spaCy）进行语义分割\n</code>\n\n## 4. 应试技巧总结\n- <strong>MCP</strong>：先确认上下文，再选择最相关的解释；若无明确场景，可反问澄清。\n- <strong>RAG切块<em>*：按“方法→目的→优化”框架回答，强调业务适配性（如医疗文档需保留完整段落）。\n\n## 5. 口语化总结（simple_answer）\n</strong>问题5<strong>：\n"面试官您好，MCP通常指多模态计算平台，比如能同时处理文本和图片的AI系统。不过具体含义要看场景，也可能是任务控制协议等其他缩写。"\n\n</strong>问题6</em>*：\n"在我们的RAG项目中，切块会根据文档类型选择不同策略。比如技术手册用固定长度切分，而法律合同则按条款分割。目的是让检索更精准——太小会丢失上下文，太大又降低效率。我们还会测试重叠切分或语义分割，最终选召回率最高的方案。"'
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

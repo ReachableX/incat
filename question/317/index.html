@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">"1. 介绍RAG项目
+2. 是否做过大模型微调，遇到过什么困难？</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '1. 介绍RAG项目 2. 是否做过大模型微调，遇到过什么困难？',
+'response': '## 1. 问题拆解与考察核心
+这两个问题分别考察：
+1. <strong>RAG项目</strong>：评估你对检索增强生成（Retrieval-Augmented Generation）技术的理解，包括其设计动机、核心组件和实际应用能力。
+2. <strong>大模型微调</strong>：考察你的实践经验，特别是对微调流程、问题定位和解决能力的掌握。</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>问题1：RAG项目</h3>
+
+<h4>基础概念</h4>
+
+<p>RAG（检索增强生成）是一种结合信息检索与文本生成的技术，通过从外部知识库检索相关文档片段，再结合生成模型（如GPT）产生更准确的回答。通俗来说，它让大模型"先查资料再答题"，解决传统生成模型可能产生幻觉（编造事实）的问题。</p>
+
+<h4>底层原理</h4>
+
+<ul>
+<li><strong>双阶段流程</strong>：
+<ol>
+<li><strong>检索阶段</strong>：使用稠密检索（如DPR）或稀疏检索（如BM25）从知识库中找出与问题相关的文档。</li>
+<li><strong>生成阶段</strong>：将检索到的文档与问题拼接，输入生成模型得到最终回答。</li>
+</ol></li>
+<li><strong>关键设计</strong>：
+<ul>
+<li>检索器与生成器的联合优化（如Facebook的原始RAG论文）</li>
+<li>动态知识更新（无需重新训练模型即可更新知识库）</li>
+</ul></li>
+<li><strong>案例</strong>：在医疗问答中，RAG可先检索最新医学论文，再生成符合当前研究的回答。</li>
+</ul>
+
+<h4>延伸知识点</h4>
+
+<ul>
+<li>与纯生成模型的对比：RAG比纯GPT-3更少出现事实性错误（如Meta的实验显示事实准确性提升15%+）</li>
+<li>常见变体：FiD（Fusion-in-Decoder）、REPLUG等改进架构</li>
+<li>工程挑战：检索延迟与生成质量的平衡、知识库的冷启动问题</li>
+</ul>
+
+<h3>问题2：大模型微调</h3>
+
+<h4>常见困难与解决方案</h4>
+
+<ol>
+<li><p><strong>显存不足</strong>：</p>
+
+<ul>
+<li>现象：训练时OOM（Out of Memory）错误</li>
+<li>解决方案：使用LoRA（低秩适配）、QLoRA（量化+LoRA）或梯度检查点技术</li>
+<li>案例：在单卡A100上微调LLaMA-7B时，QLoRA可将显存需求从80GB降至&lt;24GB</li>
+</ul></li>
+<li><p><strong>灾难性遗忘</strong>：</p>
+
+<ul>
+<li>现象：微调后模型丢失原有能力</li>
+<li>解决方案：采用Adapter模块或Prefix Tuning保留原始参数</li>
+<li>最新实践：2023年Google提出的"Mixout"正则化方法</li>
+</ul></li>
+<li><p><strong>数据质量敏感</strong>：</p>
+
+<ul>
+<li>现象：微调效果波动大</li>
+<li>解决方案：严格的数据清洗+课程学习（Curriculum Learning）</li>
+<li>工具：使用CleanLab自动检测标注错误</li>
+</ul></li>
+<li><p><strong>评估指标选择</strong>：</p>
+
+<ul>
+<li>挑战：传统NLP指标（如BLEU）与人工评估不一致</li>
+<li>最新方案：采用LLM-as-a-Judge（如GPT-4自动评分）</li>
+</ul></li>
+</ol>
+
+<h2>3. 实践应用</h2>
+
+<h3>RAG示例（伪代码）</h3>
+
+<div class="codehilite">
+<pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">transformers</span><span class="w"> </span><span class="kn">import</span> <span class="n">RagTokenizer</span><span class="p">,</span> <span class="n">RagRetriever</span><span class="p">,</span> <span class="n">RagSequenceForGeneration</span>
+
+<span class="c1"># 初始化RAG模型</span>
+<span class="n">tokenizer</span> <span class="o">=</span> <span class="n">RagTokenizer</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span><span class="s2">&quot;facebook/rag-sequence-nq&quot;</span><span class="p">)</span>
+<span class="n">retriever</span> <span class="o">=</span> <span class="n">RagRetriever</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span><span class="s2">&quot;facebook/rag-sequence-nq&quot;</span><span class="p">,</span> <span class="n">index_name</span><span class="o">=</span><span class="s2">&quot;exact&quot;</span><span class="p">)</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">RagSequenceForGeneration</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span><span class="s2">&quot;facebook/rag-sequence-nq&quot;</span><span class="p">,</span> <span class="n">retriever</span><span class="o">=</span><span class="n">retriever</span><span class="p">)</span>
+
+<span class="c1"># 使用流程</span>
+<span class="n">input_text</span> <span class="o">=</span> <span class="s2">&quot;爱因斯坦什么时候获得诺贝尔奖？&quot;</span>
+<span class="n">input_ids</span> <span class="o">=</span> <span class="n">tokenizer</span><span class="p">(</span><span class="n">input_text</span><span class="p">,</span> <span class="n">return_tensors</span><span class="o">=</span><span class="s2">&quot;pt&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">input_ids</span>
+<span class="n">outputs</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">generate</span><span class="p">(</span><span class="n">input_ids</span><span class="p">)</span>  <span class="c1"># 自动完成检索+生成</span>
+<span class="n">answer</span> <span class="o">=</span> <span class="n">tokenizer</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="n">outputs</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">skip_special_tokens</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</code></pre>
+</div>
+
+<h3>微调示例（LoRA代码片段）</h3>
+
+<div class="codehilite">
+<pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">peft</span><span class="w"> </span><span class="kn">import</span> <span class="n">LoraConfig</span><span class="p">,</span> <span class="n">get_peft_model</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">transformers</span><span class="w"> </span><span class="kn">import</span> <span class="n">AutoModelForCausalLM</span>
+
+<span class="n">model</span> <span class="o">=</span> <span class="n">AutoModelForCausalLM</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span><span class="s2">&quot;meta-llama/Llama-2-7b&quot;</span><span class="p">)</span>
+<span class="n">lora_config</span> <span class="o">=</span> <span class="n">LoraConfig</span><span class="p">(</span>
+    <span class="n">r</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span>  <span class="c1"># 低秩维度</span>
+    <span class="n">target_modules</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;q_proj&quot;</span><span class="p">,</span> <span class="s2">&quot;v_proj&quot;</span><span class="p">],</span>  <span class="c1"># 仅调整注意力部分</span>
+<span class="p">)</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">get_peft_model</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">lora_config</span><span class="p">)</span>
+<span class="c1"># 然后正常训练，仅约0.1%参数可训练</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li><strong>RAG回答框架</strong>：定义→技术组成→优势对比→应用案例</li>
+<li><strong>微调问题回答</strong>：按"现象-原因-解决方案"结构，重点展示debug思路</li>
+<li>最新动态：可提及2024年趋势如RAG与Agent的结合、MoE架构的微调优化</li>
+</ul>
+
+<h2>5. 口语化总结</h2>
+
+<p>"1. RAG项目方面，我们构建了一个检索+生成的系统，比如用户问医学问题时，会先搜索权威文献，再用GPT生成易懂的回答。相比纯生成模型，这种方案显著减少了事实错误。</p>
+
+<ol start="2">
+<li>微调大模型时，最头疼的是显存爆炸和效果不稳定。我们用了LoRA技术只调部分参数，还设计了数据清洗流水线。最近发现用GPT-4自动评估生成质量比人工更高效。"'
+}</li>
+</ol>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">14、BGE-M3的它的召回就是很低，怎么去提升它的召回率？"
+"1.如何进行多文档提取</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': 'BGE-M3的召回率很低，怎么去提升它的召回率？如何进行多文档提取？',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察对BGE-M3模型（BAAI General Embedding-M3）在实际应用中的性能优化能力。面试官想评估：
+- 你是否理解召回率（Recall）在检索任务中的意义及影响因素
+- 你能否针对具体模型（BGE-M3）提出有效的优化方案
+- 你对多文档提取技术的掌握程度（如分块、排序、融合等）</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>召回率（Recall）衡量模型检索到相关结果的能力，计算为：正确检索到的相关文档数 / 所有相关文档数。BGE-M3是BAAI开源的通用嵌入模型，支持多语言、多粒度文本表示。</p>
+
+<h3>底层原理</h3>
+
+<p>召回率低的可能原因及解决方案：
+1. <strong>嵌入质量不足</strong>：
+   - 原因：预训练数据分布与业务场景不匹配
+   - 解决方案：领域适配微调（Domain Adaptation Fine-tuning），使用业务数据继续训练模型</p>
+
+<ol start="2">
+<li><p><strong>检索策略单一</strong>：</p>
+
+<ul>
+<li>原因：仅依赖稠密检索（Dense Retrieval）</li>
+<li>解决方案：采用混合检索（Hybrid Retrieval）：
+<ul>
+<li>稠密检索：BGE-M3生成嵌入向量，计算余弦相似度</li>
+<li>稀疏检索：同时使用BM25等传统方法</li>
+<li>结果融合：通过RRF（Reciprocal Rank Fusion）等算法合并结果</li>
+</ul></li>
+</ul></li>
+<li><p><strong>分块策略不当</strong>：</p>
+
+<ul>
+<li>原因：文档切割方式导致语义碎片化</li>
+<li>解决方案：动态分块（Dynamic Chunking）：
+<ul>
+<li>按语义边界分块（如段落/章节）</li>
+<li>重叠分块（Overlapping Chunks）避免边界信息丢失</li>
+<li>实验不同块大小（如256/512 tokens）</li>
+</ul></li>
+</ul></li>
+<li><p><strong>后处理不足</strong>：</p>
+
+<ul>
+<li>原因：直接返回原始相似度排序</li>
+<li>解决方案：重排序（Re-ranking）：
+<ul>
+<li>使用交叉编码器（Cross-Encoder）对候选文档精排</li>
+<li>示例：BGE-M3 + bge-reranker-large组合</li>
+</ul></li>
+</ul></li>
+</ol>
+
+<h3>多文档提取技术（2024年最新实践）</h3>
+
+<ol>
+<li><p><strong>层次化检索</strong>：</p>
+
+<ul>
+<li>第一层：快速召回（如BM25+稠密检索）</li>
+<li>第二层：精确筛选（重排序模型）</li>
+<li>第三层：证据融合（如生成式摘要）</li>
+</ul></li>
+<li><p><strong>多向量表示</strong>：</p>
+
+<ul>
+<li>技术：ColBERT-style多向量编码</li>
+<li>实现：对文档不同片段分别编码，匹配时计算MaxSim分数</li>
+</ul></li>
+<li><p><strong>图结构增强</strong>：</p>
+
+<ul>
+<li>构建文档关系图（基于引用/共现等）</li>
+<li>使用GNN进行社区发现，扩展相关文档</li>
+</ul></li>
+</ol>
+
+<h2>3. 实践应用</h2>
+
+<p>python</p>
+
+<h1>混合检索示例（伪代码）</h1>
+
+<p>from rank_bm25 import BM25Okapi
+from sentence_transformers import CrossEncoder
+import numpy as np</p>
+
+<p>def hybrid_retrieval(query, docs, bge_model):
+    # 稀疏检索
+    tokenized_docs = [doc.split() for doc in docs]
+    bm25 = BM25Okapi(tokenized_docs)
+    sparse_scores = bm25.get_scores(query.split())</p>
+
+<pre><code># 稠密检索
+dense_embeddings = bge_model.encode(docs)
+query_embedding = bge_model.encode(query)
+dense_scores = np.dot(dense_embeddings, query_embedding)
+
+# 融合（加权平均）
+combined_scores = 0.4*sparse_scores + 0.6*dense_scores
+return np.argsort(combined_scores)[::-1]
+</code></pre>
+
+<h1>重排序示例</h1>
+
+<p>reranker = CrossEncoder("BAAI/bge-reranker-large")
+top_k = hybrid_retrieval(query, docs, bge_model)[:100]
+rerank_scores = reranker.predict([(query, docs[i]) for i in top_k])
+final_ranking = sorted(zip(top_k, rerank_scores), key=lambda x: x[1], reverse=True)</p>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>答题框架：先诊断原因（数据/模型/流程），再分级解决方案（预处理/检索/后处理）</li>
+<li>技术亮点：强调混合检索、动态分块、重排序等工业界最佳实践</li>
+<li>数据思维：建议通过bad case分析确定主要问题（如长尾查询效果差）</li>
+</ul>
+
+<h2>5. 口语化总结</h2>
+
+<p>"针对BGE-M3召回率低的问题，我们首先可以检查嵌入质量是否需要领域适配微调。实际应用中推荐混合检索策略，比如同时用BM25和BGE的向量检索，再用RRF算法融合结果。对于长文档，采用重叠分块（比如每块512token重叠128）能显著改善边界效应。最后通过bge-reranker等模型对Top100结果重排序，这是当前业界提升召回率的完整方案。"
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">12-这个项目有做记忆功能吗？</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '这个项目有做记忆功能吗？',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察候选人对项目功能设计的理解，以及是否具备扩展性思维。面试官想评估：
+- 你对项目核心功能的掌握程度
+- 是否考虑过用户需求中的记忆场景（如历史记录/个性化推荐）
+- 对技术实现方案的熟悉度（如数据库存储/缓存机制）</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>记忆功能通常指系统记录用户历史行为或偏好数据，用于实现：
+- 状态持久化（如保存未完成的操作）
+- 个性化服务（如推荐系统）
+- 效率优化（如缓存高频访问数据）</p>
+
+<h3>技术实现方案</h3>
+
+<p>根据项目类型不同，常见实现方式包括：
+1. <strong>前端存储</strong>：
+   - localStorage/sessionStorage（浏览器端）
+   - Cookie（小规模数据）
+2. <strong>后端存储</strong>：
+   - 数据库（MySQL/MongoDB等结构化存储）
+   - 缓存系统（Redis/Memcached）
+3. <strong>AI模型记忆</strong>：
+   - 向量数据库（如存储对话历史）
+   - 微调模型参数（如LLM的持续学习）</p>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>数据安全：敏感信息需要加密存储</li>
+<li>隐私合规：需符合GDPR等数据保护法规</li>
+<li>性能权衡：记忆粒度与系统负载的平衡</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<p>以Web项目为例的伪代码实现：</p>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 后端记忆功能示例（Flask框架）</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">flask</span><span class="w"> </span><span class="kn">import</span> <span class="n">Flask</span><span class="p">,</span> <span class="n">request</span><span class="p">,</span> <span class="n">session</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">redis</span>
+
+<span class="n">app</span> <span class="o">=</span> <span class="n">Flask</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
+<span class="n">app</span><span class="o">.</span><span class="n">secret_key</span> <span class="o">=</span> <span class="s1">&#39;your_secret_key&#39;</span>
+<span class="n">r</span> <span class="o">=</span> <span class="n">redis</span><span class="o">.</span><span class="n">Redis</span><span class="p">(</span><span class="n">host</span><span class="o">=</span><span class="s1">&#39;localhost&#39;</span><span class="p">,</span> <span class="n">port</span><span class="o">=</span><span class="mi">6379</span><span class="p">)</span>
+
+<span class="nd">@app</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s1">&#39;/save_preference&#39;</span><span class="p">,</span> <span class="n">methods</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;POST&#39;</span><span class="p">])</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">save_preference</span><span class="p">():</span>
+    <span class="n">user_id</span> <span class="o">=</span> <span class="n">session</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;user_id&#39;</span><span class="p">)</span>
+    <span class="n">preference</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">json</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;preference&#39;</span><span class="p">)</span>
+
+    <span class="c1"># 存储到Redis（有效期7天）</span>
+    <span class="n">r</span><span class="o">.</span><span class="n">setex</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;user:</span><span class="si">{</span><span class="n">user_id</span><span class="si">}</span><span class="s1">:preference&#39;</span><span class="p">,</span> <span class="mi">604800</span><span class="p">,</span> <span class="n">preference</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">{</span><span class="s1">&#39;status&#39;</span><span class="p">:</span> <span class="s1">&#39;success&#39;</span><span class="p">}</span>
+
+<span class="nd">@app</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s1">&#39;/get_recommendation&#39;</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_recommendation</span><span class="p">():</span>
+    <span class="n">user_id</span> <span class="o">=</span> <span class="n">session</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;user_id&#39;</span><span class="p">)</span>
+    <span class="c1"># 读取记忆的偏好</span>
+    <span class="n">preference</span> <span class="o">=</span> <span class="n">r</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;user:</span><span class="si">{</span><span class="n">user_id</span><span class="si">}</span><span class="s1">:preference&#39;</span><span class="p">)</span>
+    <span class="c1"># 基于偏好生成推荐逻辑...</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>回答结构：
+<ol>
+<li>明确项目现状（有无该功能）</li>
+<li>如有：说明实现方案和技术选型</li>
+<li>如无：提出合理扩展方案</li>
+</ol></li>
+<li>加分项：提及数据安全、性能优化等细节</li>
+</ul>
+
+<h2>5. 口语化总结</h2>
+
+<p>"目前项目的基础版本尚未加入记忆功能，但从架构设计上我们已经预留了扩展接口。如果需要实现，我会建议采用Redis缓存高频访问数据+MySQL持久化存储的方案，这样既能保证响应速度，又能满足数据可靠性要求。同时我们会严格遵循隐私保护规范，对敏感信息进行加密处理。"'
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">"强子面经：
+1、什么时候接触的大模型？用过哪些大模型？项目中用了哪些？（无论小模型，大模型）</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '什么时候接触的大模型？用过哪些大模型？项目中用了哪些？',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察：
+- 你对大模型技术发展的关注度和实践经验
+- 实际项目中应用大模型的能力（选型、调优、落地）
+- 技术敏感度（是否跟进最新技术动态）</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>大模型通常指参数量超过10亿的预训练语言模型（如GPT-3、PaLM），通过海量数据和算力训练，具备强大的泛化能力。与之相对的小模型（如BERT-base）参数量较小，更适合特定任务微调。</p>
+
+<h3>技术演进时间线（2023年更新）</h3>
+
+<ul>
+<li>2018-2019：Transformer架构普及（BERT/GPT-1）</li>
+<li>2020：GPT-3（1750亿参数）引爆大模型热潮</li>
+<li>2021-2022：多模态大模型兴起（CLIP/DALL-E）</li>
+<li>2023：开源生态爆发（LLaMA、ChatGLM、Falcon）</li>
+</ul>
+
+<h3>典型模型分类</h3>
+
+<table>
+<thead>
+<tr>
+  <th>类型</th>
+  <th>代表模型</th>
+  <th>特点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>闭源商用</td>
+  <td>GPT-4、Claude 2</td>
+  <td>性能强但API受限</td>
+</tr>
+<tr>
+  <td>开源可部署</td>
+  <td>LLaMA 2、ChatGLM2-6B</td>
+  <td>可私有化部署，适合企业定制</td>
+</tr>
+<tr>
+  <td>垂直领域</td>
+  <td>Med-PaLM、BloombergGPT</td>
+  <td>针对特定场景优化</td>
+</tr>
+</tbody>
+</table>
+
+<h2>3. 实践应用</h2>
+
+<h3>项目案例模板</h3>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 示例：使用Hugging Face Pipeline快速验证大模型能力</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">transformers</span><span class="w"> </span><span class="kn">import</span> <span class="n">pipeline</span>
+
+<span class="c1"># 1. 文本生成（如GPT类模型）</span>
+<span class="n">generator</span> <span class="o">=</span> <span class="n">pipeline</span><span class="p">(</span><span class="s1">&#39;text-generation&#39;</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="s1">&#39;gpt2&#39;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">generator</span><span class="p">(</span><span class="s2">&quot;人工智能将&quot;</span><span class="p">,</span> <span class="n">max_length</span><span class="o">=</span><span class="mi">50</span><span class="p">))</span>
+
+<span class="c1"># 2. 对话系统（如LLaMA-2）</span>
+<span class="n">chatbot</span> <span class="o">=</span> <span class="n">pipeline</span><span class="p">(</span><span class="s1">&#39;conversational&#39;</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="s1">&#39;meta-llama/Llama-2-7b-chat-hf&#39;</span><span class="p">)</span>
+
+<span class="c1"># 实际项目需考虑：</span>
+<span class="c1"># - 模型量化（bitsandbytes库）</span>
+<span class="c1"># - 提示工程（prompt template）</span>
+<span class="c1"># - 评估指标（BLEU/ROUGE）</span>
+</code></pre>
+</div>
+
+<h3>工程化要点</h3>
+
+<ol>
+<li><strong>推理优化</strong>：
+<ul>
+<li>使用vLLM加速推理</li>
+<li>Triton推理服务器部署</li>
+</ul></li>
+<li><strong>微调方法</strong>：
+<ul>
+<li>LoRA低秩适配</li>
+<li>QLoRA量化微调</li>
+</ul></li>
+<li><strong>最新工具链</strong>：
+<ul>
+<li>LangChain构建应用</li>
+<li>AutoGPTQ量化</li>
+</ul></li>
+</ol>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>时间线要真实：如果是2023年面试，说"2021年开始关注GPT-3"比"很早接触"更可信</li>
+<li>模型选择逻辑：说明为什么选某模型（如"选ChatGLM因中文支持好"）</li>
+<li>突出技术细节：提到量化/微调具体方法比单纯说"用过"更有说服力</li>
+</ul>
+
+<h2>5. 口语化回答模板</h2>
+
+<p>"我是从2021年GPT-3发布时开始系统学习大模型的，实际工作中主要分三个阶段：
+1. 探索期：通过Hugging Face试用过GPT-2和BERT-base，搭建过智能客服原型
+2. 项目期：在2022年电商项目中用LoRA微调过LLaMA-1处理商品评论情感分析
+3. 生产期：当前正在基于ChatGLM2-6B搭建内部知识库系统，使用vLLM优化推理速度</p>
+
+<p>最近也在跟进LangChain和AutoGPTQ这些新工具，尝试将7B模型部署到消费级显卡上。"
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

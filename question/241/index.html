@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">7、稀疏向量检索和BM25相比有什么区别（他说稀疏向量本质是词频统计）</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '稀疏向量检索和BM25相比有什么区别（他说稀疏向量本质是词频统计）',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察对信息检索技术的理解，特别是稀疏向量检索和BM25算法的区别。面试官想评估：
+- 你是否理解稀疏向量检索和BM25的基本原理。
+- 你能否解释两者在检索效果、计算方式和应用场景上的差异。
+- 你对现代检索技术的演进是否有了解。</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<ul>
+<li><strong>稀疏向量检索</strong>：基于词频统计的检索方法，将文档和查询表示为高维稀疏向量（维度对应词汇表中的词，值为词频或TF-IDF权重），通过计算向量相似度（如余弦相似度）进行匹配。本质是词袋模型的扩展。</li>
+<li><strong>BM25</strong>：一种概率检索模型，基于词频和文档长度进行加权评分，是TF-IDF的改进版本，更注重词频饱和性和文档长度归一化。</li>
+</ul>
+
+<h3>底层原理</h3>
+
+<ul>
+<li><p><strong>稀疏向量检索</strong>：</p>
+
+<ul>
+<li>向量化：文档和查询被表示为稀疏向量，通常使用TF-IDF（词频-逆文档频率）加权。</li>
+<li>相似度计算：常用余弦相似度衡量向量间的夹角，值越大越相似。</li>
+<li>优点：实现简单，可扩展性强，适合大规模检索。</li>
+<li>缺点：忽略词序和语义信息，仅依赖词频统计。</li>
+</ul></li>
+<li><p><strong>BM25</strong>：</p>
+
+<ul>
+<li>评分公式：BM25的评分函数为：
+[
+\text{score}(D, Q) = \sum_{i=1}^{n} \text{IDF}(q_i) \cdot \frac{f(q_i, D) \cdot (k_1 + 1)}{f(q_i, D) + k_1 \cdot (1 - b + b \cdot \frac{|D|}{\text{avgdl}})}
+]
+其中：
+<ul>
+<li>(f(q_i, D))是词(q_i)在文档(D)中的词频，</li>
+<li>(|D|)是文档长度，</li>
+<li>(\text{avgdl})是平均文档长度，</li>
+<li>(k_1)和(b)是超参数（通常(k_1 \in [1.2, 2.0]), (b \approx 0.75)）。</li>
+</ul></li>
+<li>特点：
+<ul>
+<li>引入词频饱和性：词频对评分的影响有上限（通过(k_1)控制）。</li>
+<li>文档长度归一化：惩罚长文档（通过(b)控制）。</li>
+</ul></li>
+<li>优点：比TF-IDF更鲁棒，尤其在长文档和词频分布不均的场景。</li>
+</ul></li>
+</ul>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li><strong>稀疏向量检索的现代改进</strong>：
+<ul>
+<li><strong>BM25F</strong>：BM25的变种，支持多字段加权（如标题、正文）。</li>
+<li><strong>Splade</strong>：基于神经网络的稀疏向量检索，通过BERT等模型预测词的重要性，生成更优的稀疏向量。</li>
+</ul></li>
+<li><strong>与稠密向量检索的对比</strong>：
+<ul>
+<li>稀疏向量：可解释性强，适合精确匹配（如关键词搜索）。</li>
+<li>稠密向量（如BERT向量）：捕捉语义相似性，适合语义搜索。</li>
+</ul></li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 示例：稀疏向量检索 vs BM25（基于Elasticsearch的伪代码）</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.feature_extraction.text</span><span class="w"> </span><span class="kn">import</span> <span class="n">TfidfVectorizer</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">rank_bm25</span><span class="w"> </span><span class="kn">import</span> <span class="n">BM25Okapi</span>
+
+<span class="c1"># 稀疏向量检索（TF-IDF + 余弦相似度）</span>
+<span class="n">corpus</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;猫追老鼠&quot;</span><span class="p">,</span> <span class="s2">&quot;狗啃骨头&quot;</span><span class="p">]</span>
+<span class="n">vectorizer</span> <span class="o">=</span> <span class="n">TfidfVectorizer</span><span class="p">()</span>
+<span class="n">tfidf_matrix</span> <span class="o">=</span> <span class="n">vectorizer</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="n">corpus</span><span class="p">)</span>
+<span class="n">query</span> <span class="o">=</span> <span class="s2">&quot;老鼠&quot;</span>
+<span class="n">query_vec</span> <span class="o">=</span> <span class="n">vectorizer</span><span class="o">.</span><span class="n">transform</span><span class="p">([</span><span class="n">query</span><span class="p">])</span>
+<span class="n">cosine_similarities</span> <span class="o">=</span> <span class="p">(</span><span class="n">tfidf_matrix</span> <span class="o">*</span> <span class="n">query_vec</span><span class="o">.</span><span class="n">T</span><span class="p">)</span><span class="o">.</span><span class="n">toarray</span><span class="p">()</span><span class="o">.</span><span class="n">flatten</span><span class="p">()</span>
+
+<span class="c1"># BM25</span>
+<span class="n">tokenized_corpus</span> <span class="o">=</span> <span class="p">[</span><span class="n">doc</span><span class="o">.</span><span class="n">split</span><span class="p">()</span> <span class="k">for</span> <span class="n">doc</span> <span class="ow">in</span> <span class="n">corpus</span><span class="p">]</span>
+<span class="n">bm25</span> <span class="o">=</span> <span class="n">BM25Okapi</span><span class="p">(</span><span class="n">tokenized_corpus</span><span class="p">)</span>
+<span class="n">query_tokens</span> <span class="o">=</span> <span class="n">query</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>
+<span class="n">bm25_scores</span> <span class="o">=</span> <span class="n">bm25</span><span class="o">.</span><span class="n">get_scores</span><span class="p">(</span><span class="n">query_tokens</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;TF-IDF相似度:&quot;</span><span class="p">,</span> <span class="n">cosine_similarities</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;BM25评分:&quot;</span><span class="p">,</span> <span class="n">bm25_scores</span><span class="p">)</span>
+</code></pre>
+</div>
+
+<p>工程场景：
+- <strong>稀疏向量检索</strong>：适用于搜索引擎的初筛阶段（如Elasticsearch的默认配置）。
+- <strong>BM25</strong>：更精细的排序，常用于搜索引擎的结果排序（如Lucene的默认算法）。</p>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>答题框架：
+<ol>
+<li>定义两者（稀疏向量是词频统计，BM25是概率模型）。</li>
+<li>对比核心差异（BM25引入词频饱和和长度归一化）。</li>
+<li>说明应用场景（稀疏向量适合大规模初筛，BM25适合精细排序）。</li>
+<li>提及现代改进（如Splade）。</li>
+</ol></li>
+<li>注意事项：避免混淆稀疏向量与稠密向量；准备BM25公式的解释。',
+'simple_answer': '"面试官您好，稀疏向量检索和BM25都是基于词频统计的方法，但BM25更高级。稀疏向量直接用TF-IDF加权计算余弦相似度，而BM25通过公式对词频和文档长度做了归一化，避免长文档或高频词的偏差。比如，BM25会限制一个词反复出现对评分的影响，同时考虑文档是否过长。现在还有一些混合方法，比如用神经网络优化稀疏向量（如Splade），结合了两者的优点。"'
+}</li>
+</ul>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

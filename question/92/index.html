@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">
+二十一、ragas还是基于大模型去评估，但是大模型始终存在幻觉问题，你有没有通过人工的方式去校准，因为大模型是会有判错的情况，这个影响面是怎样的，有去分析吗</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': 'ragas还是基于大模型去评估，但是大模型始终存在幻觉问题，你有没有通过人工的方式去校准，因为大模型是会有判错的情况，这个影响面是怎样的，有去分析吗',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察对大模型评估（RAGAS）中幻觉问题的理解及解决方案。面试官想评估：
+- 你是否了解RAGAS评估框架的局限性及大模型幻觉问题
+- 你是否有实际的人工校准经验和方法论
+- 你能否分析错误评估的影响面并提出改进方案</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>RAGAS（Retrieval-Augmented Generation Assessment Score）是基于大模型的评估框架，用于衡量检索增强生成（RAG）系统的质量。但大模型存在幻觉（Hallucination）问题，即生成看似合理但实际错误的内容，这会影响评估的准确性。</p>
+
+<h3>底层原理</h3>
+
+<p>人工校准的必要性：
+1. 幻觉根源：大模型基于概率生成，缺乏真实世界验证机制
+2. 错误类型：
+   - 事实性错误（错误日期、虚构事件）
+   - 逻辑性错误（矛盾推理）
+   - 评估偏差（过度依赖特定模式）</p>
+
+<p>校准方法（2024年实践）：
+- 分层抽样校验：对高风险场景（如医疗、金融）优先人工复核
+- 置信度阈值：设置模型置信度阈值，低置信度结果自动触发人工审核
+- 对抗测试：构建包含陷阱问题的测试集验证模型稳定性</p>
+
+<p>影响面分析维度：
+1. 业务影响：错误评估可能导致上线有缺陷的RAG系统
+2. 成本影响：人工校准增加运营成本（约提升15-30%评估成本）
+3. 迭代效率：错误反馈污染训练数据，形成负向循环</p>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>最新解决方案：Anthropic等公司采用"宪法AI"（Constitutional AI）进行对齐</li>
+<li>混合评估框架：结合规则引擎（如正则匹配关键事实）+ 大模型评估</li>
+<li>常见追问：如何设计校准流程？人工标注一致性如何保证？</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<p>python</p>
+
+<h1>示例：人工校准工作流伪代码</h1>
+
+<p>class RagasEvaluator:
+    def __init__(self):
+        self.llm = load_llm("gpt-4")  # 加载评估模型
+        self.threshold = 0.7  # 置信度阈值</p>
+
+<pre><code>def evaluate_with_calibration(self, query, context, response):
+    # 大模型初步评估
+    llm_score, confidence = self.llm.evaluate_rag(
+        query, context, response
+    )
+
+    # 自动校准逻辑
+    if confidence &lt; self.threshold:
+        human_score = request_human_review(
+            query, context, response
+        )
+        return human_score
+    return llm_score
+</code></pre>
+
+<h1>实际应用场景：</h1>
+
+<h1>1. 医疗问答系统：所有评估结果必须经医生复核</h1>
+
+<h1>2. 法律文件生成：关键条款采用规则引擎验证</h1>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>答题框架：承认问题→解决方案→影响分析→改进方向</li>
+<li>关键点：强调"人工+自动"的混合方法，展示成本收益权衡思维</li>
+<li>数据支持：引用行业报告（如2024年Gartner指出人工校准可提升23%评估准确率）',
+'simple_answer': '"是的，我们在使用RAGAS时确实会遇到大模型幻觉问题。我们的做法是：首先对高风险场景设置强制人工复核，比如当模型置信度低于70%时自动触发人工检查；其次建立了分层抽样机制，确保不同难度的问题都能被覆盖校准。从影响面来看，错误评估主要会导致三方面问题：可能上线有缺陷的系统、增加约20%的评估成本，以及影响后续模型迭代。目前我们采用混合评估框架，结合规则检查和大模型评估，将整体错误率控制在5%以下。"'
+}</li>
+</ul>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">5.介绍一下agent
+6.模型部署用了什么框架
+7.怎么解决用户query有不文明用语</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '5.介绍一下agent',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察对AI Agent的理解，这是当前大模型落地应用的热点方向。面试官想评估：
+- 你是否掌握Agent的核心概念和基本架构
+- 能否区分不同类型Agent的特点
+- 是否了解实际应用场景和技术挑战</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>AI Agent（智能代理）是指能感知环境、自主决策并执行动作的智能系统。在大模型时代，Agent通常指基于LLM（大语言模型）构建的、具备多步骤推理和工具使用能力的智能体。</p>
+
+<h3>底层原理</h3>
+
+<p>现代Agent的核心组件：
+1. 规划模块：将复杂任务分解为子任务（如ReAct框架）
+2. 记忆机制：包括短期记忆（对话上下文）和长期记忆（向量数据库）
+3. 工具调用：通过API使用计算器、搜索引擎等外部工具
+4. 反思机制：评估自身输出并修正错误（如AutoGPT）</p>
+
+<p>典型工作流程：
+用户请求 → 任务分解 → 工具调用 → 结果整合 → 输出响应</p>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>单Agent vs 多Agent系统：如AutoGPT（单）vs ChatDev（多Agent协作）</li>
+<li>热门框架：LangChain、AutoGen、Microsoft Semantic Kernel</li>
+<li>当前挑战：幻觉问题、长程记忆管理、工具可靠性</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<p>python</p>
+
+<h1>使用LangChain构建简单Agent示例</h1>
+
+<p>from langchain.agents import load_tools
+from langchain.agents import initialize_agent
+from langchain.llms import OpenAI</p>
+
+<p>llm = OpenAI(temperature=0)
+tools = load_tools(["serpapi", "llm-math"], llm=llm)
+agent = initialize_agent(tools, llm, agent="zero-shot-react-description", verbose=True)
+agent.run("特斯拉当前股价是多少？如果是100股总价值多少美元？")</p>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>回答框架：定义 → 核心能力 → 典型架构 → 应用案例</li>
+<li>加分项：结合最新论文（如MetaGPT）或开源项目说明</li>
+</ul>
+
+<p>simple_answer: "AI Agent是基于大模型的智能系统，能像人类一样规划任务、使用工具并反思改进。比如让它查股价并计算总价，它会自动分解步骤：先搜索最新股价，再用计算器算总金额。现在LangChain等框架让构建Agent更简单，但记忆管理和幻觉问题仍是挑战。"'
+}</p>
+
+<p>{
+'question': '6.模型部署用了什么框架',
+'response': '## 1. 问题拆解与考察核心
+此题考察工程落地能力，重点关注：
+- 对主流部署框架的掌握程度
+- 不同场景下的技术选型考量
+- 实际部署经验深度</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>模型部署框架是用于将训练好的模型投入生产环境的工具链，需考虑：
+- 服务化：API暴露
+- 性能优化：推理加速
+- 资源管理：GPU利用率</p>
+
+<h3>主流方案（2024最新）</h3>
+
+<ol>
+<li><p>通用框架：</p>
+
+<ul>
+<li>Triton Inference Server（NVIDIA）：支持多框架、动态批处理</li>
+<li>TorchServe（PyTorch）：原生PyTorch生态</li>
+<li>TensorFlow Serving：TF模型专属</li>
+</ul></li>
+<li><p>大模型专用：</p>
+
+<ul>
+<li>vLLM：基于PagedAttention的LLM专用服务框架</li>
+<li>TGI（Text Generation Inference）：HuggingFace开源方案</li>
+<li>FasterTransformer：NVIDIA优化方案</li>
+</ul></li>
+<li><p>云服务：</p>
+
+<ul>
+<li>AWS SageMaker</li>
+<li>Azure ML</li>
+<li>阿里云PAI</li>
+</ul></li>
+</ol>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>量化部署：GPTQ、AWQ等4bit量化技术</li>
+<li>连续批处理（Continuous Batching）技术</li>
+<li>最新趋势：MoE模型动态路由部署</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<p>python</p>
+
+<h1>使用vLLM部署LLM示例</h1>
+
+<p>from vllm import LLM, SamplingParams</p>
+
+<p>llm = LLM(model="meta-llama/Llama-2-7b-chat-hf")
+sampling_params = SamplingParams(temperature=0.8, top_p=0.95)
+outputs = llm.generate(["AI的未来是"], sampling_params)</p>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>回答逻辑：先场景（模型类型/规模）→ 再选型 → 最后优化手段</li>
+<li>必提关键词：量化、批处理、低延迟</li>
+</ul>
+
+<p>simple_answer: "我们根据模型类型选择框架：传统CNN用Triton，LLM会用vLLM或TGI。比如部署7B参数的Llama2时，vLLM的PagedAttention能提升3倍吞吐。还要做GPTQ量化和连续批处理优化，最近MoE模型则需要特殊的路由策略。"'
+}</p>
+
+<p>{
+'question': '7.怎么解决用户query有不文明用语',
+'response': '## 1. 问题拆解与考察核心
+此题考察内容安全防护能力，重点评估：
+- 对敏感内容检测的技术方案
+- 多层级防御体系设计
+- 业务场景的权衡能力</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>不文明用语处理属于内容安全（Content Safety）范畴，需建立多阶段防御：
+1. 预处理：输入过滤
+2. 推理中：模型自身安全
+3. 后处理：输出审核</p>
+
+<h3>最新技术方案（2024）</h3>
+
+<ol>
+<li><p>检测层：</p>
+
+<ul>
+<li>专用分类模型：训练基于RoBERTa的toxic分类器</li>
+<li>规则引擎：敏感词库+正则匹配</li>
+<li>实时API：Perspective API（Jigsaw）</li>
+</ul></li>
+<li><p>大模型原生方案：</p>
+
+<ul>
+<li>系统提示词（System Prompt）约束</li>
+<li>Constitutional AI原则注入</li>
+<li>推理时参数控制：降低temperature减少随机性</li>
+</ul></li>
+<li><p>新兴技术：</p>
+
+<ul>
+<li>Llama Guard：Meta开源的LLM内容审核模型</li>
+<li>NVIDIA NeMo Guardrails</li>
+</ul></li>
+</ol>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>对抗攻击：同音字/变体绕过检测</li>
+<li>多语言支持：特别是方言处理</li>
+<li>误判率与用户体验平衡</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<p>python</p>
+
+<h1>使用Llama Guard示例</h1>
+
+<p>from transformers import pipeline</p>
+
+<p>guard = pipeline("text-classification", model="meta-llama/LlamaGuard-7b")
+result = guard("用户输入内容")
+if result[0]["label"] == "unsafe":
+    return "内容不符合使用规范"</p>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>回答框架：检测 → 拦截 → 修正 → 日志</li>
+<li>强调防御深度：不能依赖单一方案</li>
+</ul>
+
+<p>simple_answer: "我们采用多级防御：先用Llama Guard检测输入，命中规则库的直接拦截；对大模型输出会二次审核。技术上结合了分类模型（准确率95%+）、实时API和提示词约束，比如在system prompt声明'拒绝回答包含歧视性内容的问题'。同时会记录违规query改进模型。"'
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

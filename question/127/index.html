@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">12.你了解搜索算法吗？
+13.问薪资，要薪资的理由
+14.什么时候能到岗</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '12.你了解搜索算法吗？',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察对搜索算法的理解和应用能力。面试官想评估：
+- 你是否掌握常见的搜索算法及其适用场景。
+- 你能否分析不同搜索算法的优缺点。
+- 你对实际工程中搜索算法的优化是否有经验。</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>搜索算法是用来在数据集中查找特定元素或满足特定条件的元素的一类算法。常见的搜索算法包括：
+- 线性搜索：逐个检查每个元素，直到找到目标。
+- 二分搜索：在有序数组中，通过不断缩小范围来快速定位目标。
+- 哈希搜索：利用哈希表实现O(1)时间复杂度的查找。
+- 深度优先搜索（DFS）和广度优先搜索（BFS）：用于图和树的遍历。</p>
+
+<h3>底层原理</h3>
+
+<ul>
+<li>线性搜索：简单但效率低，时间复杂度O(n)。</li>
+<li>二分搜索：要求数据有序，时间复杂度O(log n)。</li>
+<li>哈希搜索：通过哈希函数将键映射到存储位置，理想情况下时间复杂度O(1)，但可能有哈希冲突。</li>
+<li>DFS和BFS：DFS通过递归或栈实现，适合寻找所有解；BFS通过队列实现，适合寻找最短路径。</li>
+</ul>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>高级搜索算法：如A*算法（结合BFS和启发式函数）、跳表（加速有序链表的搜索）。</li>
+<li>实际应用：数据库索引（B树、B+树）、搜索引擎（倒排索引）、推荐系统（近邻搜索）。</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 二分搜索示例</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">binary_search</span><span class="p">(</span><span class="n">arr</span><span class="p">,</span> <span class="n">target</span><span class="p">):</span>
+    <span class="n">left</span><span class="p">,</span> <span class="n">right</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">arr</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span>
+    <span class="k">while</span> <span class="n">left</span> <span class="o">&lt;=</span> <span class="n">right</span><span class="p">:</span>
+        <span class="n">mid</span> <span class="o">=</span> <span class="p">(</span><span class="n">left</span> <span class="o">+</span> <span class="n">right</span><span class="p">)</span> <span class="o">//</span> <span class="mi">2</span>
+        <span class="k">if</span> <span class="n">arr</span><span class="p">[</span><span class="n">mid</span><span class="p">]</span> <span class="o">==</span> <span class="n">target</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">mid</span>
+        <span class="k">elif</span> <span class="n">arr</span><span class="p">[</span><span class="n">mid</span><span class="p">]</span> <span class="o">&lt;</span> <span class="n">target</span><span class="p">:</span>
+            <span class="n">left</span> <span class="o">=</span> <span class="n">mid</span> <span class="o">+</span> <span class="mi">1</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">right</span> <span class="o">=</span> <span class="n">mid</span> <span class="o">-</span> <span class="mi">1</span>
+    <span class="k">return</span> <span class="o">-</span><span class="mi">1</span>
+
+<span class="c1"># 哈希搜索示例（使用Python字典）</span>
+<span class="n">hash_table</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;apple&#39;</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s1">&#39;banana&#39;</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s1">&#39;cherry&#39;</span><span class="p">:</span> <span class="mi">3</span><span class="p">}</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">hash_table</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;banana&#39;</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">))</span>  <span class="c1"># 输出2</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>答题框架：先分类介绍常见算法，再分析优缺点，最后结合实际应用。</li>
+<li>注意事项：强调算法的时间复杂度和适用场景，避免泛泛而谈。</li>
+</ul>
+
+<p>'simple_answer': '"面试官您好，我了解常见的搜索算法，比如线性搜索、二分搜索、哈希搜索，以及DFS和BFS。二分搜索适合有序数据，哈希搜索适合快速查找，而DFS和BFS常用于图和树的遍历。在实际项目中，我会根据数据特点和需求选择合适的算法，比如用哈希表加速查询或用A*算法优化路径规划。"'
+}</p>
+
+<p>{
+'question': '13.问薪资，要薪资的理由',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察你的薪资期望是否合理，以及你对自身价值的认知。面试官想评估：
+- 你是否有清晰的职业规划和薪资预期。
+- 你能否合理证明自己的薪资要求。
+- 你对市场行情和公司薪资结构的了解程度。</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>薪资谈判是面试中的重要环节，合理的薪资要求应基于：
+- 个人能力与经验：你的技术栈、项目经验、解决问题的能力。
+- 市场行情：同行业、同岗位的薪资水平。
+- 公司情况：公司的规模、行业地位、福利待遇。</p>
+
+<h3>底层原理</h3>
+
+<ul>
+<li>薪资构成：基本工资、奖金、股票、福利等。</li>
+<li>谈判策略：先了解公司薪资范围，再结合自身情况提出合理要求。</li>
+<li>理由支撑：用具体数据（如过往薪资、市场调研）或成果（如项目贡献、技术突破）证明。</li>
+</ul>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>常见追问：你目前的薪资是多少？你还有其他offer吗？你的最低接受薪资是多少？</li>
+<li>避坑指南：避免过早透露具体数字，可先询问公司薪资范围；避免夸大或低估自己。</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<ul>
+<li>示例回答：
+<ul>
+<li>"基于我的5年Java开发经验和在上一家公司主导的高并发项目，我希望薪资在30-40万之间。"</li>
+<li>"我了解到贵公司该岗位的薪资范围是25-35万，我的期望是35万，因为我在分布式系统方面有独特经验。"</li>
+</ul></li>
+</ul>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>答题框架：先表达对岗位的兴趣，再结合能力和市场行情提出薪资，最后说明理由。</li>
+<li>注意事项：保持自信但不过分强硬，准备具体案例支撑。</li>
+</ul>
+
+<p>'simple_answer': '"面试官您好，我的期望薪资是XX万，这是基于我的X年经验、技术能力（如擅长高并发架构）和市场行情综合考虑的。在上一家公司，我主导的项目提升了系统性能30%，因此我认为这个薪资是合理的。当然，我也愿意听取贵公司的薪资结构。"'
+}</p>
+
+<p>{
+'question': '14.什么时候能到岗',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察你的入职时间是否满足公司需求。面试官想评估：
+- 你是否有明确的离职计划或待业状态。
+- 你能否快速融入团队并开始工作。
+- 你对岗位的迫切程度。</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>到岗时间通常取决于：
+- 当前状态：在职（需离职交接）、待业、自由职业等。
+- 公司需求：紧急招聘还是常规招聘。
+- 个人安排：搬家、家庭因素等。</p>
+
+<h3>底层原理</h3>
+
+<ul>
+<li>在职情况：通常需要1个月交接，但可协商缩短。</li>
+<li>待业情况：可立即到岗或短期内（如1-2周）。</li>
+<li>公司紧急需求：可表达愿意优先考虑入职。</li>
+</ul>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>常见追问：你能提前入职吗？如果项目紧急，你能加班吗？</li>
+<li>避坑指南：避免模糊回答（如"随时"），应给出具体时间；避免承诺无法实现的时间。</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<ul>
+<li>示例回答：
+<ul>
+<li>"如果我收到offer，可以在1个月内完成离职交接并到岗。如果需要提前，我可以协商缩短交接时间。"</li>
+<li>"我目前待业，可以在一周内到岗。"</li>
+</ul></li>
+</ul>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>答题框架：先说明当前状态，再给出具体到岗时间，最后表达灵活性。</li>
+<li>注意事项：诚实回答，避免因虚假承诺影响信誉。</li>
+</ul>
+
+<p>'simple_answer': '"面试官您好，如果我收到offer，可以在X周内到岗。目前我在职，需要X周完成交接，但如果有紧急需求，我可以协商提前。我非常期待加入贵公司，会优先安排入职事宜。"'
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

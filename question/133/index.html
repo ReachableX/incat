@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">2.说一下你了解哪些python的web开发框架
+3.你会数据标注吗？怎么做的</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '2.说一下你了解哪些python的web开发框架',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察候选人对Python生态中Web开发框架的熟悉程度，面试官想评估：
+- 你对主流框架的掌握广度（如Django、Flask等）
+- 对不同框架适用场景的理解（全栈 vs 微服务）
+- 是否有实际项目经验或深入原理认知</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>Python的Web框架主要分为两类：
+1. <strong>全栈框架</strong>：提供完整解决方案（ORM、模板引擎、认证等），典型代表是Django
+2. <strong>微框架</strong>：轻量级核心，需组合其他库（如Flask、FastAPI）</p>
+
+<h3>底层原理与特点</h3>
+
+<h4>Django</h4>
+
+<ul>
+<li><strong>设计哲学</strong>："Batteries-included"（开箱即用）</li>
+<li><strong>核心组件</strong>：
+<ul>
+<li>ORM（数据库抽象层）</li>
+<li>Admin后台（自动生成管理界面）</li>
+<li>内置模板引擎</li>
+</ul></li>
+<li><strong>适用场景</strong>：快速开发内容管理系统（CMS）、企业级应用</li>
+</ul>
+
+<h4>Flask</h4>
+
+<ul>
+<li><strong>设计哲学</strong>：微内核+可扩展</li>
+<li><strong>核心特点</strong>：
+<ul>
+<li>依赖Werkzeug（WSGI工具库）和Jinja2（模板引擎）</li>
+<li>通过Blueprint实现模块化</li>
+</ul></li>
+<li><strong>适用场景</strong>：API服务、小型应用、需要高度定制的项目</li>
+</ul>
+
+<h4>FastAPI</h4>
+
+<ul>
+<li><strong>现代特性</strong>：
+<ul>
+<li>基于ASGI（异步支持）</li>
+<li>自动生成OpenAPI文档</li>
+<li>数据验证依赖Pydantic</li>
+</ul></li>
+<li><strong>性能优势</strong>：媲美Node.js和Go的吞吐量</li>
+</ul>
+
+<h4>其他框架</h4>
+
+<ul>
+<li>Tornado：异步非阻塞，适合长连接场景（如聊天室）</li>
+<li>Sanic：类似Flask的异步框架</li>
+<li>Pyramid：灵活性介于Django和Flask之间</li>
+</ul>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>WSGI vs ASGI协议区别</li>
+<li>RESTful API设计规范</li>
+<li>ORM性能优化（如select_related/prefetch_related）</li>
+<li>常见追问：Django中间件工作原理、Flask上下文机制</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># FastAPI示例（现代API开发）</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fastapi</span><span class="w"> </span><span class="kn">import</span> <span class="n">FastAPI</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pydantic</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseModel</span>
+
+<span class="n">app</span> <span class="o">=</span> <span class="n">FastAPI</span><span class="p">()</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Item</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+    <span class="n">name</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">price</span><span class="p">:</span> <span class="nb">float</span>
+
+<span class="nd">@app</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="s2">&quot;/items/&quot;</span><span class="p">)</span>
+<span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">create_item</span><span class="p">(</span><span class="n">item</span><span class="p">:</span> <span class="n">Item</span><span class="p">):</span>
+    <span class="k">return</span> <span class="p">{</span><span class="s2">&quot;item_name&quot;</span><span class="p">:</span> <span class="n">item</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="s2">&quot;message&quot;</span><span class="p">:</span> <span class="s2">&quot;created&quot;</span><span class="p">}</span>
+
+<span class="c1"># Django示例（全栈开发）</span>
+<span class="c1"># models.py</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">django.db</span><span class="w"> </span><span class="kn">import</span> <span class="n">models</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Product</span><span class="p">(</span><span class="n">models</span><span class="o">.</span><span class="n">Model</span><span class="p">):</span>
+    <span class="n">name</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">CharField</span><span class="p">(</span><span class="n">max_length</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>
+    <span class="n">price</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">DecimalField</span><span class="p">(</span><span class="n">max_digits</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">decimal_places</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+
+<span class="c1"># views.py</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">django.http</span><span class="w"> </span><span class="kn">import</span> <span class="n">JsonResponse</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">product_list</span><span class="p">(</span><span class="n">request</span><span class="p">):</span>
+    <span class="n">products</span> <span class="o">=</span> <span class="n">Product</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
+    <span class="n">data</span> <span class="o">=</span> <span class="p">[{</span><span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="n">p</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="s2">&quot;price&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">price</span><span class="p">)}</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">products</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">JsonResponse</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">safe</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>回答结构：按分类（全栈/微框架）→ 典型框架 → 特点对比 → 使用场景</li>
+<li>加分项：提及框架底层依赖（如Werkzeug）、性能优化经验</li>
+<li>避免：仅罗列名称而不解释差异</li>
+</ul>
+
+<h2>5. 口语化总结</h2>
+
+<p>"Python的Web框架我主要用过Django、Flask和FastAPI。Django适合需要快速搭建的全栈项目，比如带后台的管理系统；Flask更轻量，适合灵活定制API服务；FastAPI则是现在开发高性能REST API的首选，它的异步支持和自动文档生成特别实用。不同项目需求下会选择不同的框架组合。"'
+}</p>
+
+<p>{
+'question': '3.你会数据标注吗？怎么做的',
+'response': '## 1. 问题拆解与考察核心
+这个问题考察候选人在AI数据准备环节的实践经验，面试官关注：
+- 是否理解数据标注的完整流程和质量控制方法
+- 对标注工具和标注规范的熟悉程度
+- 能否结合具体场景（如NLP/CV）说明标注要点</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>数据标注是为原始数据添加标签的过程，是监督学习的关键环节。常见类型包括：
+- 分类标注（文本/图像分类）
+- 实体识别（NER）
+- 目标检测（Bounding Box）
+- 语义分割（Pixel-level）</p>
+
+<h3>标注全流程</h3>
+
+<ol>
+<li><p><strong>需求分析</strong>：</p>
+
+<ul>
+<li>明确任务类型（如情感分析、物体检测）</li>
+<li>确定标签体系（层级化标签需特殊设计）</li>
+</ul></li>
+<li><p><strong>标注工具选型</strong>：</p>
+
+<ul>
+<li>开源工具：LabelImg（CV）、Prodigy（NLP）、CVAT</li>
+<li>商业平台：Scale AI、Labelbox</li>
+<li>自研工具：针对特殊需求的定制开发</li>
+</ul></li>
+<li><p><strong>标注实施</strong>：</p>
+
+<ul>
+<li>多人协作时的一致性控制（通过标注手册）</li>
+<li>质量校验方法（抽样复核、交叉验证）</li>
+<li>迭代优化（处理边界案例）</li>
+</ul></li>
+<li><p><strong>数据增强</strong>（可选）：</p>
+
+<ul>
+<li>文本：回译、同义词替换</li>
+<li>图像：旋转、色彩变换</li>
+</ul></li>
+</ol>
+
+<h3>最新技术动态（2023）</h3>
+
+<ul>
+<li>半自动标注：使用预训练模型（如SAM分割模型）生成初标</li>
+<li>主动学习：通过模型不确定性选择高价值样本标注</li>
+<li>众包质量控制：结合统计分析和异常检测</li>
+</ul>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>标注成本估算（时间/资金）</li>
+<li>数据隐私合规（GDPR处理）</li>
+<li>常见追问：如何处理标注歧义？怎样设计高效的标注界面？</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 使用Snorkel进行弱监督标注（替代部分人工）</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">snorkel.labeling</span><span class="w"> </span><span class="kn">import</span> <span class="n">labeling_function</span>
+
+<span class="nd">@labeling_function</span><span class="p">()</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">lf_contains_positive</span><span class="p">(</span><span class="n">text</span><span class="p">):</span>
+    <span class="k">return</span> <span class="mi">1</span> <span class="k">if</span> <span class="s2">&quot;excellent&quot;</span> <span class="ow">in</span> <span class="n">text</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="k">else</span> <span class="mi">0</span>
+
+<span class="c1"># 使用albumentations进行图像增强</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">albumentations</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">A</span>
+<span class="n">transform</span> <span class="o">=</span> <span class="n">A</span><span class="o">.</span><span class="n">Compose</span><span class="p">([</span>
+    <span class="n">A</span><span class="o">.</span><span class="n">RandomRotate90</span><span class="p">(),</span>
+    <span class="n">A</span><span class="o">.</span><span class="n">HorizontalFlip</span><span class="p">(</span><span class="n">p</span><span class="o">=</span><span class="mf">0.5</span><span class="p">),</span>
+    <span class="n">A</span><span class="o">.</span><span class="n">RandomBrightnessContrast</span><span class="p">(</span><span class="n">p</span><span class="o">=</span><span class="mf">0.2</span><span class="p">),</span>
+<span class="p">])</span>
+
+<span class="c1"># 实际项目中的标注规范示例（NER场景）</span>
+<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">标注规则：</span>
+<span class="sd">1. 人名：包含头衔（如&quot;张医生&quot;）</span>
+<span class="sd">2. 不标注代词（&quot;他/她&quot;）</span>
+<span class="sd">3. 重叠实体取最长匹配</span>
+<span class="sd">例外情况：</span>
+<span class="sd">- 英文名按整体标注（&quot;John Smith&quot;作为一个实体）</span>
+<span class="sd">&quot;&quot;&quot;</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>回答框架：流程说明 → 工具经验 → 质量控制 → 技术趋势</li>
+<li>突出亮点：处理复杂标注的经验、效率优化方法</li>
+<li>避免：仅描述基础操作不提方法论</li>
+</ul>
+
+<h2>5. 口语化总结</h2>
+
+<p>"数据标注我会从需求分析开始，先明确任务类型和标签体系。实际操作中用过LabelStudio等工具，特别注重制定详细的标注规范来保证一致性。现在更倾向于用半自动方式，比如先用预训练模型做初标再人工修正，能提升3-5倍效率。最近还在研究通过主动学习来优化标注样本选择，减少30%以上的标注量。"'
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

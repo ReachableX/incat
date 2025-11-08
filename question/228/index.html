@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">9、模型微调分类有哪些？
+10、假设有一类数据量比较少，你怎么去解决？</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '9、模型微调分类有哪些？',
+'response': '## 1. 问题拆解与考察核心\n这道题主要考察对模型微调（Fine-tuning）技术的掌握程度。面试官想评估：\n- 你是否了解不同场景下的微调方法分类\n- 能否根据任务需求选择合适的微调策略\n- 对前沿微调技术（如参数高效微调）的熟悉程度\n\n## 2. 分层讲解\n### 基础概念\n模型微调是指在预训练模型（如BERT、ViT）基础上，用特定任务的数据进行二次训练，使其适应新任务。根据微调范围和策略不同，主要分为以下几类：\n\n### 底层原理\n1. <strong>全参数微调（Full Fine-tuning）</strong>\n   - 特点：调整模型所有参数\n   - 适用场景：任务数据充足且与预训练数据分布差异大\n   - 案例：用医疗文本微调BERT时，需要全面调整模型\n\n2. <strong>部分参数微调</strong>\n   - <strong>顶层微调（Top Layers Fine-tuning）</strong>：仅调整最后几层（如NLP中常见调整最后1-3个Transformer层）\n   - <strong>特定模块微调</strong>：只调整特定组件（如注意力层/分类头）\n   - 适用场景：任务数据较少或与预训练数据相似\n\n3. <strong>参数高效微调（Parameter-Efficient Fine-tuning, PEFT）</strong>\n   - <strong>Adapter</strong>：在Transformer层间插入小型网络模块（仅训练新增参数）\n   - <strong>LoRA（Low-Rank Adaptation）</strong>：用低秩矩阵分解模拟参数更新（如2023年流行的QLoRA）\n   - <strong>Prefix-tuning</strong>：在输入前添加可训练的前缀token\n   - 优势：大幅减少训练参数量（可节省90%+），适合资源受限场景\n\n4. <strong>提示微调（Prompt-based Fine-tuning）</strong>\n   - 通过设计模板（如"这句话的情感是[MASK]"）将任务转化为预训练任务形式\n   - 典型方法：PET、P-tuning v2\n\n### 延伸知识点\n- 最新趋势：2023年QLoRA成为主流，可在单卡上微调650亿参数模型\n- 混合微调：结合多种策略（如LoRA+顶层微调）\n- 领域自适应：先进行领域预训练再微调（Domain-adaptive Pretraining）\n\n## 3. 实践应用\n<code>python\n# 示例：使用Hugging Face的PEFT库实现LoRA微调\nfrom transformers import AutoModelForSequenceClassification\nfrom peft import LoraConfig, get_peft_model\n\n# 加载预训练模型\nmodel = AutoModelForSequenceClassification.from_pretrained("bert-base-uncased")\n\n# 配置LoRA\nlora_config = LoraConfig(\n    r=8,  # 低秩矩阵的维度\n    lora_alpha=16,\n    target_modules=["query", "value"],  # 只对注意力层的Q/V矩阵微调\n    lora_dropout=0.1,\n    bias="none"\n)\n\n# 应用LoRA\nmodel = get_peft_model(model, lora_config)\nmodel.print_trainable_parameters()  # 通常可训练参数&lt;1%\n</code>\n\n## 4. 应试技巧总结\n- 答题框架：先分类（全参数/部分/PEFT），再说明每类典型方法和适用场景\n- 加分项：提及最新技术（如QLoRA）和实际应用经验\n- 避免：混淆微调（Fine-tuning）与特征提取（Feature Extraction）',
+'simple_answer': '"模型微调主要分四类：第一是全参数微调，适合数据量大的场景；第二是部分参数微调，比如只调最后几层；第三是参数高效微调，像LoRA这种新技术，用很少参数就能达到不错效果；最后是提示微调，通过设计模板让模型更好理解任务。现在大模型时代，参数高效微调（如QLoRA）特别流行，能在消费级显卡上微调超大模型。"'
+}
+```</p>
+
+<p><code>json
+{
+'question': '10、假设有一类数据量比较少，你怎么去解决？',
+'response': '## 1. 问题拆解与考察核心\n这道题考察数据不均衡场景下的解决方案。面试官想评估：\n- 你对数据增强技术的掌握\n- 能否结合模型层面改进\n- 对前沿小样本学习方法的了解\n\n## 2. 分层讲解\n### 基础概念\n处理少量数据的关键思路：\n1. 增加数据量（数据层面）\n2. 改进模型学习方式（算法层面）\n3. 利用外部知识（迁移学习）\n\n### 底层原理\n#### 数据层面\n- **传统数据增强**：\n  - 图像：旋转/裁剪/颜色变换\n  - 文本：同义词替换/回译/EDA（Easy Data Augmentation）\n- **高级增强**：\n  - 基于GAN生成（如Diffusion模型生成图像）\n  - 混合样本（Mixup/CutMix）：线性组合样本增强多样性\n\n#### 算法层面\n- **损失函数调整**：\n  - 类别加权损失（Class-weighted Loss）\n  - Focal Loss：降低易分类样本的权重\n- **采样策略**：\n  - 过采样少数类（如SMOTE）\n  - 欠采样多数类\n\n#### 迁移学习\n- **预训练+微调**：使用大规模预训练模型（如BERT/ViT）\n- **小样本学习**：\n  - 元学习（MAML/Prototypical Networks）\n  - 提示学习（Prompt-tuning）\n\n### 延伸知识点\n- 最新进展：\n  - 2023年大语言模型的少样本提示（Few-shot Prompting）\n  - 对比学习增强小样本泛化能力\n- 评估注意：需用保留的测试集验证增强效果\n\n## 3. 实践应用\n</code>python\n# 示例：用imbalanced-learn库处理类别不平衡\nfrom imblearn.over_sampling import SMOTE\nfrom sklearn.ensemble import RandomForestClassifier\n\n# 假设X_train, y_train是原始数据\nsmote = SMOTE(sampling_strategy=\'minority\')\nX_resampled, y_resampled = smote.fit_resample(X_train, y_train)\n\n# 使用加权随机森林\nmodel = RandomForestClassifier(class_weight=\'balanced\')\nmodel.fit(X_resampled, y_resampled)\n```\n\n## 4. 应试技巧总结\n- 答题框架：分数据/算法/迁移学习三个维度展开\n- 加分项：结合具体场景（如医疗图像/金融文本）说明方法选择\n- 避免：只提过采样而不考虑过拟合风险',
+'simple_answer': '"我会从三个方向解决：首先做数据增强，比如用GAN生成新样本或文本回译；其次调整模型，比如给少数类更高损失权重或使用过采样；最后用迁移学习，比如加载预训练模型做微调。现在大模型时代，还可以用Few-shot Prompting直接激发模型能力。实际工作中，我通常会组合多种方法，比如SMOTE过采样+对比学习微调。"'
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">Bert模型八分类的具体类别？怎么实现置信度和复杂度检测的？85%置信度是怎么得出的？</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': 'Bert模型八分类的具体类别？怎么实现置信度和复杂度检测的？85%置信度是怎么得出的？',
+'response': '## 1. 问题拆解与考察核心
+这道题考察三个关键点：
+1. <strong>多分类任务设计</strong>：BERT模型在具体业务场景中的分类能力应用
+2. <strong>不确定性量化</strong>：模型置信度评估的工程实现方法
+3. <strong>阈值设定依据</strong>：业务场景中置信度阈值的合理性判断</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<h4>八分类类别</h4>
+
+<p>BERT的八分类具体类别完全取决于业务场景，常见配置包括：
+- 情感分析（正面/负面/中性 + 细分情绪）
+- 意图识别（咨询/投诉/购买等）
+- 新闻分类（政治/经济/体育等）
+- 医疗文本分类（疾病类型/症状描述等）</p>
+
+<p><strong>关键点</strong>：类别必须满足MECE原则（互斥且穷尽），需通过业务需求分析和数据分布确定。</p>
+
+<h3>底层原理</h3>
+
+<h4>置信度检测</h4>
+
+<ol>
+<li><p><strong>Softmax概率</strong>：</p>
+
+<ul>
+<li>直接取模型最后一层softmax输出的最大概率值</li>
+<li>优点：计算简单；缺点：易受模型校准度影响</li>
+</ul></li>
+<li><p><strong>蒙特卡洛Dropout</strong>：</p>
+
+<ul>
+<li>预测时保持Dropout开启，进行T次前向传播</li>
+<li>计算预测结果的方差作为不确定性指标</li>
+<li>实现代码片段：
+<div class="codehilite">
+<pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">mc_dropout_confidence</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="nb">input</span><span class="p">,</span> <span class="n">T</span><span class="o">=</span><span class="mi">10</span><span class="p">):</span>
+    <span class="n">model</span><span class="o">.</span><span class="n">train</span><span class="p">()</span>  <span class="c1"># 保持dropout激活</span>
+    <span class="n">outputs</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">stack</span><span class="p">([</span><span class="n">model</span><span class="p">(</span><span class="nb">input</span><span class="p">)</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">T</span><span class="p">)])</span>
+    <span class="n">probs</span> <span class="o">=</span> <span class="n">F</span><span class="o">.</span><span class="n">softmax</span><span class="p">(</span><span class="n">outputs</span><span class="p">,</span> <span class="n">dim</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">probs</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">probs</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>  <span class="c1"># 均值作为预测，标准差作为置信度</span>
+</code></pre>
+</div></li>
+</ul></li>
+<li><p><strong>温度缩放校准</strong>：</p>
+
+<ul>
+<li>在验证集上学习温度参数T来校准softmax输出</li>
+<li>公式：q_i = exp(z_i/T)/∑exp(z_j/T)</li>
+</ul></li>
+</ol>
+
+<h4>复杂度检测</h4>
+
+<ol>
+<li><p><strong>输入特征分析</strong>：</p>
+
+<ul>
+<li>文本长度</li>
+<li>罕见词比例</li>
+<li>句法复杂度（依存树深度等）</li>
+</ul></li>
+<li><p><strong>模型内部信号</strong>：</p>
+
+<ul>
+<li>注意力权重熵值</li>
+<li>各层激活值的L2范数</li>
+<li>梯度变化幅度</li>
+</ul></li>
+</ol>
+
+<h3>延伸知识点</h3>
+
+<h4>85%置信度得出方法</h4>
+
+<ol>
+<li><p><strong>业务需求驱动</strong>：</p>
+
+<ul>
+<li>通过精确率-召回率曲线选择平衡点</li>
+<li>例如医疗场景需要更高置信度（&gt;95%），而推荐系统可能接受70%</li>
+</ul></li>
+<li><p><strong>统计方法</strong>：</p>
+
+<ul>
+<li>在验证集上计算模型预测正确的样本的置信度分布</li>
+<li>选择覆盖85%正确预测的置信度阈值</li>
+</ul></li>
+<li><p><strong>模型校准</strong>：</p>
+
+<ul>
+<li>使用Platt Scaling或Isotonic Regression校准后</li>
+<li>确保置信度与实际正确率匹配（如85%置信度≈85%准确率）</li>
+</ul></li>
+</ol>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 综合置信度评估示例</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.calibration</span><span class="w"> </span><span class="kn">import</span> <span class="n">calibration_curve</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">evaluate_confidence</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">val_loader</span><span class="p">):</span>
+    <span class="n">all_probs</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">all_labels</span> <span class="o">=</span> <span class="p">[]</span>
+
+    <span class="k">for</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="ow">in</span> <span class="n">val_loader</span><span class="p">:</span>
+        <span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
+            <span class="n">logits</span> <span class="o">=</span> <span class="n">model</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+            <span class="n">probs</span> <span class="o">=</span> <span class="n">F</span><span class="o">.</span><span class="n">softmax</span><span class="p">(</span><span class="n">logits</span><span class="p">,</span> <span class="n">dim</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
+            <span class="n">all_probs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">probs</span><span class="p">)</span>
+            <span class="n">all_labels</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
+
+    <span class="n">probs</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">cat</span><span class="p">(</span><span class="n">all_probs</span><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">dim</span><span class="o">=</span><span class="mi">1</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span>
+    <span class="n">labels</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">cat</span><span class="p">(</span><span class="n">all_labels</span><span class="p">)</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span>
+
+    <span class="c1"># 计算校准曲线</span>
+    <span class="n">prob_true</span><span class="p">,</span> <span class="n">prob_pred</span> <span class="o">=</span> <span class="n">calibration_curve</span><span class="p">(</span><span class="n">labels</span><span class="p">,</span> <span class="n">probs</span><span class="p">,</span> <span class="n">n_bins</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+
+    <span class="c1"># 寻找最佳阈值</span>
+    <span class="n">precision</span><span class="p">,</span> <span class="n">recall</span><span class="p">,</span> <span class="n">thresholds</span> <span class="o">=</span> <span class="n">precision_recall_curve</span><span class="p">(</span><span class="n">labels</span><span class="p">,</span> <span class="n">probs</span><span class="p">)</span>
+    <span class="n">f1_scores</span> <span class="o">=</span> <span class="mi">2</span><span class="o">*</span><span class="n">precision</span><span class="o">*</span><span class="n">recall</span><span class="o">/</span><span class="p">(</span><span class="n">precision</span><span class="o">+</span><span class="n">recall</span><span class="p">)</span>
+    <span class="n">best_thresh</span> <span class="o">=</span> <span class="n">thresholds</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="n">f1_scores</span><span class="p">)]</span>
+
+    <span class="k">return</span> <span class="n">best_thresh</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ol>
+<li><p><strong>分类类别回答</strong>：</p>
+
+<ul>
+<li>强调业务场景决定类别</li>
+<li>举例说明不同领域的分类体系</li>
+</ul></li>
+<li><p><strong>置信度部分</strong>：</p>
+
+<ul>
+<li>区分单一预测置信度 vs 模型全局校准</li>
+<li>提及最新方法（如Dirichlet校准）</li>
+</ul></li>
+<li><p><strong>阈值设定</strong>：</p>
+
+<ul>
+<li>结合业务指标（如F1-score）和统计验证</li>
+<li>说明可解释性比固定数值更重要</li>
+</ul></li>
+<li><p><strong>延伸准备</strong>：</p>
+
+<ul>
+<li>对比不同不确定性估计方法（贝叶斯NN vs 深度学习）</li>
+<li>准备模型校准的实际案例',
+'simple_answer': '关于BERT八分类的具体类别，这完全取决于业务需求，比如在电商场景可能是咨询、售后、物流等8种用户意图。置信度检测通常用softmax概率或蒙特卡洛dropout，85%的阈值一般通过验证集上的准确率-置信度曲线确定，要保证当模型给出85%置信度时实际正确率确实达到85%。实际工程中我们还会用温度缩放等方法来校准置信度，使其更可靠。'
+}</li>
+</ul></li>
+</ol>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

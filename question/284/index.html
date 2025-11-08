@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">4.我们在对模型进行微调的时候，我们怎么去评估模型微调之后的效果好坏呢？</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '我们在对模型进行微调的时候，我们怎么去评估模型微调之后的效果好坏呢？',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察对模型微调评估的理解和实践能力。面试官想评估：
+- 你是否掌握模型评估的基本指标和方法。
+- 你能否根据任务类型选择合适的评估策略。
+- 你是否了解如何通过评估结果指导模型优化。</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>模型微调后的评估是为了验证模型在特定任务上的性能表现。评估通常包括：
+- <strong>任务相关指标</strong>：如分类任务的准确率、召回率、F1分数；回归任务的MSE、MAE等。
+- <strong>泛化能力</strong>：通过验证集和测试集评估模型在未见数据上的表现。
+- <strong>效率指标</strong>：如推理速度、内存占用等。</p>
+
+<h3>底层原理</h3>
+
+<p>评估模型微调效果的核心原理：
+- <strong>数据划分</strong>：通常将数据分为训练集、验证集和测试集。验证集用于调参，测试集用于最终评估。
+- <strong>指标选择</strong>：根据任务类型选择合适指标。例如，在类别不平衡的分类任务中，F1分数比准确率更有参考价值。
+- <strong>对比基线</strong>：与预训练模型或简单模型（如随机猜测）对比，确保微调确实带来了提升。</p>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li><strong>交叉验证</strong>：在小数据集上，使用k折交叉验证提高评估的可靠性。</li>
+<li><strong>领域特定指标</strong>：如NLP中的BLEU、ROUGE；CV中的mAP、IoU等。</li>
+<li><strong>模型鲁棒性</strong>：通过对抗样本或数据扰动测试模型的稳定性。</li>
+<li><strong>过拟合检测</strong>：如果训练集表现远好于验证集，可能出现过拟合。</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 示例：使用sklearn评估分类模型</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.metrics</span><span class="w"> </span><span class="kn">import</span> <span class="n">accuracy_score</span><span class="p">,</span> <span class="n">f1_score</span><span class="p">,</span> <span class="n">classification_report</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.model_selection</span><span class="w"> </span><span class="kn">import</span> <span class="n">train_test_split</span>
+
+<span class="c1"># 假设X是特征，y是标签</span>
+<span class="n">X_train</span><span class="p">,</span> <span class="n">X_test</span><span class="p">,</span> <span class="n">y_train</span><span class="p">,</span> <span class="n">y_test</span> <span class="o">=</span> <span class="n">train_test_split</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">test_size</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
+
+<span class="c1"># 微调模型（伪代码）</span>
+<span class="n">model</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_train</span><span class="p">,</span> <span class="n">y_train</span><span class="p">)</span>
+
+<span class="c1"># 评估模型</span>
+<span class="n">y_pred</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">X_test</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Accuracy:&quot;</span><span class="p">,</span> <span class="n">accuracy_score</span><span class="p">(</span><span class="n">y_test</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;F1 Score:&quot;</span><span class="p">,</span> <span class="n">f1_score</span><span class="p">(</span><span class="n">y_test</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">,</span> <span class="n">average</span><span class="o">=</span><span class="s1">&#39;weighted&#39;</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">classification_report</span><span class="p">(</span><span class="n">y_test</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">))</span>
+
+<span class="c1"># 对于生成任务（如文本生成），可以使用BLEU等指标</span>
+<span class="c1"># from nltk.translate.bleu_score import sentence_bleu</span>
+</code></pre>
+</div>
+
+<p>工程场景：在实际项目中，除了标准指标，还需考虑业务需求。例如，在推荐系统中，可能需要评估点击率或转化率。</p>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>答题框架：先说明评估的基本流程（数据划分、指标选择），再具体介绍不同任务的评估方法，最后强调业务适配性。</li>
+<li>注意事项：避免只提准确率；准备解释为什么选择某些指标；展示对过拟合和泛化的理解。</li>
+</ul>
+
+<h2>5. 口语化总结（simple_answer）</h2>
+
+<p>"评估微调效果时，我会分三步走：首先确保数据划分合理，用验证集调参，测试集做最终评估；然后根据任务类型选指标，比如分类看F1，生成任务用BLEU；最后对比基线模型和业务需求。特别要注意过拟合问题，如果训练集分数高但验证集差，就需要调整正则化或数据增强。实际项目中，还要考虑推理速度和资源消耗是否满足上线要求。"'
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

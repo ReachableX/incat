@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">8.lora原理
+9.有新数据来了，怎么存储进milvus
+10.RAG是怎么评估的</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '8. LoRA原理',
+'response': '## 1. 问题拆解与考察核心
+这道题考察对大模型高效微调技术的理解，重点评估：
+- 是否掌握LoRA（Low-Rank Adaptation）的核心思想和数学原理
+- 能否解释LoRA如何解决全参数微调的计算资源问题
+- 是否了解LoRA的实际应用场景和优势</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>LoRA是一种针对大语言模型（如GPT-3）的高效微调技术。传统微调需要更新模型所有参数，消耗大量计算资源。而LoRA通过冻结预训练模型权重，只训练少量低秩矩阵来近似参数更新，大幅降低计算成本。</p>
+
+<h3>底层原理</h3>
+
+<ol>
+<li>核心思想：假设模型微调时的权重变化ΔW具有低秩特性（即可以用小矩阵分解表示）</li>
+<li>数学实现：
+<ul>
+<li>原始权重矩阵W∈ℝ^{d×k}</li>
+<li>定义两个小矩阵：A∈ℝ^{d×r}和B∈ℝ^{r×k}（r≪min(d,k)）</li>
+<li>前向传播时：h = Wx + BAx</li>
+<li>只训练A和B，保持W冻结</li>
+</ul></li>
+<li>为什么有效：
+<ul>
+<li>参数量从d×k降到(d+k)×r（例如r=8时减少1000倍）</li>
+<li>保持模型原有知识不被破坏</li>
+<li>多个任务可共用基础模型，只需切换不同的LoRA模块</li>
+</ul></li>
+</ol>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>秩的选择：通常r=4/8/16，需平衡效果和效率</li>
+<li>适用场景：适配器（Adapter）的替代方案，特别适合多任务场景</li>
+<li>最新进展：QLoRA（量化+LoRA）、DoRA（权重分解LoRA）</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<p>python</p>
+
+<h1>LoRA层的PyTorch实现示例</h1>
+
+<p>import torch
+import torch.nn as nn</p>
+
+<p>class LoRALayer(nn.Module):
+    def __init__(self, base_layer, rank=8):
+        super().__init__()
+        self.base_layer = base_layer  # 原始预训练层
+        self.base_layer.requires_grad_(False)  # 冻结参数</p>
+
+<pre><code>    # 初始化LoRA矩阵
+    d, k = base_layer.weight.shape
+    self.A = nn.Parameter(torch.randn(d, rank))
+    self.B = nn.Parameter(torch.zeros(rank, k))
+
+def forward(self, x):
+    return self.base_layer(x) + (x @ self.A.T @ self.B.T)
+</code></pre>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>强调"冻结大模型+训练小矩阵"的核心设计</li>
+<li>对比全参数微调、Adapter等方法</li>
+<li>准备实际案例（如用LoRA微调LLM进行客服问答）',
+'simple_answer': '"LoRA的原理是通过冻结大模型参数，只训练两个小矩阵来近似参数更新。比如在GPT-3微调时，原本要更新1750亿参数，用LoRA可能只需训练几百万参数。具体实现是在原始权重旁添加低秩矩阵A和B，前向传播时输出变为Wx+BAx。这样既节省资源，又能保留预训练知识，适合需要频繁切换任务的场景。"'
+}</li>
+</ul>
+
+<p>{
+'question': '9. 有新数据来了，怎么存储进Milvus',
+'response': '## 1. 问题拆解与考察核心
+此题考察向量数据库的实时更新能力，重点评估：
+- Milvus数据写入的完整流程掌握程度
+- 对数据一致性、索引重建等工程问题的理解
+- 实际场景中的优化技巧</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>Milvus存储新数据主要涉及三个步骤：
+1. 向量化：将原始数据（文本/图像等）通过embedding模型转为向量
+2. 数据准备：组织成Milvus支持的格式（如JSON、numpy数组）
+3. 写入操作：通过insert接口将数据写入集合（Collection）</p>
+
+<h3>底层原理</h3>
+
+<ol>
+<li>写入流程：
+<ul>
+<li>客户端通过gRPC/RESTful API发送插入请求</li>
+<li>代理节点将数据路由到数据节点</li>
+<li>数据先写入日志系统（WAL）确保可靠性</li>
+<li>最终写入对象存储和增量日志</li>
+</ul></li>
+<li>索引处理：
+<ul>
+<li>小规模插入：直接更新增量索引</li>
+<li>大规模插入：触发索引自动重建（可配置阈值）</li>
+</ul></li>
+<li>一致性级别：
+<ul>
+<li>支持强一致性（立即可见）和最终一致性（延迟可见）</li>
+</ul></li>
+</ol>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>批量写入优化：建议每次插入2-5MB数据</li>
+<li>自动刷新策略：可设置auto_flush_interval</li>
+<li>最新特性：2.3版本支持动态schema和JSON字段</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<p>python
+from pymilvus import connections, Collection</p>
+
+<h1>1. 连接Milvus</h1>
+
+<p>connections.connect("default", host="localhost", port="19530")</p>
+
+<h1>2. 获取集合</h1>
+
+<p>collection = Collection("book")  </p>
+
+<h1>3. 准备数据（假设已有向量）</h1>
+
+<p>new_data = [
+    [i for i in range(1024)],  # 向量
+    ["new_title"],             # 标量字段
+    [1999]                     # 标量字段
+]</p>
+
+<h1>4. 插入数据</h1>
+
+<p>mr = collection.insert(new_data)</p>
+
+<h1>5. 可选：立即刷新使可搜索</h1>
+
+<p>collection.flush()  </p>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>强调完整流程：向量化→格式转换→写入→刷新</li>
+<li>提及性能优化点：批量写入、自动刷新配置</li>
+<li>准备异常处理案例（如重复数据去重）',
+'simple_answer': '"在Milvus存储新数据主要分三步：首先用embedding模型把数据转成向量，然后组织成Milvus支持的格式（比如numpy数组），最后通过insert接口写入指定集合。实际使用时要注意批量写入效率，建议每次插入2-5MB数据。写入后如果需要立即查询，要手动调用flush()。Milvus内部会自动处理索引更新，大规模插入时会触发索引重建。"'
+}</li>
+</ul>
+
+<p>{
+'question': '10. RAG是怎么评估的',
+'response': '## 1. 问题拆解与考察核心
+此题考察RAG（检索增强生成）系统的评估方法论，重点评估：
+- 是否掌握RAG评估的多维度指标体系
+- 对最新评估工具和benchmark的了解
+- 实际业务场景中的评估实践经验</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>RAG评估需要从三个层面进行：
+1. 检索模块：评估召回的相关文档质量
+2. 生成模块：评估最终回答的准确性
+3. 端到端系统：评估整体用户体验</p>
+
+<h3>底层原理（2024最新实践）</h3>
+
+<ol>
+<li><p>检索评估指标：</p>
+
+<ul>
+<li>Hit Rate@k：前k个结果中包含正确答案的比例</li>
+<li>MRR（平均倒数排名）：正确答案排名的倒数均值</li>
+<li>新增：Context Relevance（LlamaIndex提出）评估上下文相关性</li>
+</ul></li>
+<li><p>生成评估指标：</p>
+
+<ul>
+<li>Faithfulness：回答是否忠实于检索内容</li>
+<li>Answer Relevance：回答与问题的相关度</li>
+<li>使用LLM评估器：如GPT-4作为裁判打分</li>
+</ul></li>
+<li><p>端到端评估：</p>
+
+<ul>
+<li>RAGAS框架（专为RAG设计）：从上下文相关性、答案可信度等8个维度评估</li>
+<li>TruLens：可视化跟踪评估指标</li>
+<li>人工评估：设计细粒度评分卡（0-5分制）</li>
+</ul></li>
+</ol>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>最新benchmark：
+<ul>
+<li>ARES：使用合成数据自动评估</li>
+<li>Haystack的RAG评估模块</li>
+</ul></li>
+<li>工业实践：
+<ul>
+<li>微软建议A/B测试对比基线模型</li>
+<li>LangChain提供评估回调函数</li>
+</ul></li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<p>python</p>
+
+<h1>使用RAGAS进行评估的示例</h1>
+
+<p>from ragas import evaluate
+from datasets import Dataset</p>
+
+<h1>准备评估数据</h1>
+
+<p>data = {
+    "question": ["量子计算是什么"],
+    "answer": ["利用量子比特进行计算的技术"],
+    "contexts": [["量子比特可以同时表示0和1"]],
+    "ground_truth": ["利用量子力学原理的计算方式"]
+}
+dataset = Dataset.from_dict(data)</p>
+
+<h1>运行评估</h1>
+
+<p>result = evaluate(
+    dataset,
+    metrics=[
+        "answer_relevancy",
+        "faithfulness",
+        "context_recall"
+    ]
+)
+print(result)</p>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>区分模块评估和端到端评估</li>
+<li>提及传统指标和LLM评估新趋势</li>
+<li>准备实际案例（如医疗问答系统的评估方案）',
+'simple_answer': '"RAG评估现在主要分三块：检索看Hit Rate和MRR这些指标，生成部分用Faithfulness和Answer Relevance衡量，还有端到端的工具像RAGAS。最新趋势是用GPT-4当裁判打分，比如微软的ARES benchmark就用合成数据自动评估。我们项目里会先用RAGAS跑基础指标，再让人工按5分制细评，最后A/B测试对比效果。"'
+}</li>
+</ul>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">21、介绍一下LoRA微调
+22、如果一个7B模型全参微调的显卡占用怎么计算</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '21、介绍一下LoRA微调',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察对大模型高效微调技术的理解。面试官想评估：
+- 你是否掌握LoRA的核心思想和优势
+- 能否解释其底层实现原理
+- 是否了解实际应用场景和效果</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>LoRA（Low-Rank Adaptation）是一种参数高效的微调方法，由微软在2021年提出。它通过冻结预训练模型的原始参数，仅训练少量低秩矩阵来适配下游任务，显著减少计算资源和显存需求。</p>
+
+<h3>底层原理</h3>
+
+<p>核心设计：
+1. 低秩分解：在原始权重矩阵W旁添加两个小矩阵A和B（B×A的秩r远小于W的维度）
+   - 前向传播公式：h = Wx + BAx
+2. 训练时：只更新A和B的参数，冻结W
+3. 推理时：可将BA合并回W，不增加额外计算量</p>
+
+<p>优势分析：
+- 显存节省：7B模型全参微调需存储优化器状态（约模型参数的2-3倍），而LoRA仅需存储新增的小矩阵
+- 计算高效：梯度计算仅针对低秩矩阵
+- 效果接近全参微调：论文显示在多个NLP任务上达到95%以上全参微调效果</p>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>适配场景：特别适合大模型（如LLaMA、GPT-3）在消费级显卡上的微调</li>
+<li>参数选择：秩r通常取4-64，过大失去效率优势，过小影响效果</li>
+<li>常见变体：QLoRA（4bit量化+LoRA）、AdaLoRA（动态调整秩）</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<p>python</p>
+
+<h1>LoRA层的PyTorch实现示例</h1>
+
+<p>class LoRALayer(torch.nn.Module):
+    def __init__(self, in_dim, out_dim, rank=8):
+        super().__init__()
+        self.lora_A = nn.Parameter(torch.randn(in_dim, rank))
+        self.lora_B = nn.Parameter(torch.zeros(rank, out_dim))</p>
+
+<pre><code>def forward(self, x, original_weight):
+    return x @ (original_weight + self.lora_B @ self.lora_A)
+</code></pre>
+
+<h1>实际应用推荐使用HuggingFace PEFT库</h1>
+
+<p>from peft import get_peft_model, LoraConfig
+peft_config = LoraConfig(
+    task_type="CAUSAL_LM",
+    r=8,
+    lora_alpha=32,
+    target_modules=["q_proj", "v_proj"]
+)
+model = get_peft_model(model, peft_config)</p>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>回答框架：先说定义→解释为什么有效→对比传统方法→举例应用</li>
+<li>重点突出：参数效率、效果保持、工业落地价值</li>
+</ul>
+
+<h2>5. 口语化总结</h2>
+
+<p>"LoRA是一种聪明的大模型微调方法，它不动原始参数，而是加一些小型矩阵来调整模型行为。比如70亿参数的模型，全微调需要8张A100，用LoRA可能1张就能跑。关键是在很多任务上效果几乎不打折，部署时还能把新参数合并回去，特别适合资源有限的情况。"'
+}</p>
+
+<p>{
+'question': '22、如果一个7B模型全参微调的显卡占用怎么计算',
+'response': '## 1. 问题拆解与考察核心
+这道题考察对大模型训练资源估算的工程能力。面试官想评估：
+- 是否掌握显存占用的核心影响因素
+- 能否结合最新优化技术进行估算
+- 是否了解实际训练中的取舍权衡</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念（2023年技术实况）</h3>
+
+<p>7B模型指70亿参数量的模型（如LLaMA-7B）。全参微调时显存占用主要来自：
+1. 模型参数：FP16下每个参数占2字节
+2. 优化器状态：Adam优化器需存储参数、动量、方差
+3. 梯度：与参数量相同
+4. 激活值：与batch size和序列长度相关</p>
+
+<h3>精确计算方法（以PyTorch+FSDP为例）</h3>
+
+<ol>
+<li><p>基础占用：</p>
+
+<ul>
+<li>参数：7B × 2B = 14GB（FP16）</li>
+<li>梯度：7B × 2B = 14GB</li>
+<li>Adam状态：7B × (4B+4B) = 56GB（参数+动量+方差）
+→ 理论最低需求：84GB</li>
+</ul></li>
+<li><p>实际优化技术：</p>
+
+<ul>
+<li>FSDP（完全分片数据并行）：通过ZeRO-3优化可将状态分片到多卡</li>
+<li>8bit优化器：将优化器状态压缩到8bit（如bitsandbytes库）</li>
+<li>梯度检查点：用时间换空间，减少激活值存储</li>
+</ul></li>
+<li><p>2023年实测数据：</p>
+
+<ul>
+<li>无优化：需8×A100-80GB（纯FSDP）</li>
+<li>8bit优化+FSDP：可降至4×A100-80GB</li>
+<li>最新ColossalAI方案：3×A100-80GB</li>
+</ul></li>
+</ol>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>batch size影响：每增加1k tokens的batch约需0.5GB显存（2048序列长度）</li>
+<li>混合精度训练：AMP可减少激活值占用</li>
+<li>硬件考量：A100的40GB和80GB版本实际可用约38GB/75GB</li>
+</ul>
+
+<h2>3. 实践参考</h2>
+
+<p>python</p>
+
+<h1>使用bitsandbytes的8bit优化器示例</h1>
+
+<p>import bitsandbytes as bnb
+optimizer = bnb.optim.Adam8bit(model.parameters(), lr=1e-5)</p>
+
+<h1>FSDP配置示例（PyTorch 2.0+）</h1>
+
+<p>from torch.distributed.fsdp import FullyShardedDataParallel as FSDP
+model = FSDP(
+    model,
+    mixed_precision=True,
+    sharding_strategy=torch.distributed.fsdp.ShardingStrategy.FULL_SHARD
+)</p>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>回答框架：先列理论计算→说明实际约束→介绍优化方案→给出典型配置</li>
+<li>注意数据更新：2022年前认为7B需8卡，现在最优方案已变化</li>
+</ul>
+
+<h2>5. 口语化总结</h2>
+
+<p>"以LLaMA-7B为例，理论显存需求约84GB（参数+梯度+优化器状态），但实际通过FSDP分片和8bit优化器，现在4张A100-80GB就能跑。如果加上梯度检查点等技术，可能进一步降到3张。不过batch size不能太大，一般每卡batch=1，序列长度2048比较稳妥。"
+'
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">6.你用过哪些大模型？ 是通过官网的API调用的吗？</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '你用过哪些大模型？ 是通过官网的API调用的吗？',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察候选人对当前主流大模型的实践经验和工程能力。面试官想评估：
+- 你对大模型生态的了解程度（如OpenAI、Anthropic、国内厂商等）
+- 实际调用API的工程经验（接口使用、参数调优等）
+- 是否具备本地部署或微调的经验（加分项）</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>大模型通常指参数量超过百亿的预训练语言模型（如GPT-4、Claude、LLaMA等），提供文本生成、对话、代码补全等能力。调用方式主要分为：
+1. 官方API：通过云服务调用（如OpenAI API）
+2. 开源模型：本地部署（如LLaMA-2、ChatGLM3）
+3. 微调框架：基于开源模型做领域适配（如LoRA、P-Tuning）</p>
+
+<h3>底层原理</h3>
+
+<ul>
+<li>API调用：通过HTTP请求与厂商服务器交互，通常按token计费。优势是免维护，但存在数据隐私和延迟问题。</li>
+<li>本地部署：需自行处理计算资源（如A100显卡）和推理优化（量化、vLLM等）。适合数据敏感场景，但成本较高。</li>
+<li>延伸知识点：当前（2024年）主流模型包括：
+<ul>
+<li>国际：GPT-4 Turbo（OpenAI）、Claude 3（Anthropic）、Gemini（Google）</li>
+<li>国内：文心一言（百度）、通义千问（阿里）、混元（腾讯）</li>
+</ul></li>
+</ul>
+
+<h3>实践应用</h3>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># OpenAI API调用示例（需安装openai库）</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">openai</span>
+
+<span class="n">response</span> <span class="o">=</span> <span class="n">openai</span><span class="o">.</span><span class="n">ChatCompletion</span><span class="o">.</span><span class="n">create</span><span class="p">(</span>
+    <span class="n">model</span><span class="o">=</span><span class="s2">&quot;gpt-4-turbo&quot;</span><span class="p">,</span>  <span class="c1"># 2024年最新模型</span>
+    <span class="n">messages</span><span class="o">=</span><span class="p">[{</span><span class="s2">&quot;role&quot;</span><span class="p">:</span> <span class="s2">&quot;user&quot;</span><span class="p">,</span> <span class="s2">&quot;content&quot;</span><span class="p">:</span> <span class="s2">&quot;解释量子计算&quot;</span><span class="p">}],</span>
+    <span class="n">temperature</span><span class="o">=</span><span class="mf">0.7</span>  <span class="c1"># 控制生成随机性</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">response</span><span class="o">.</span><span class="n">choices</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">message</span><span class="o">.</span><span class="n">content</span><span class="p">)</span>
+
+<span class="c1"># 国内API示例（以百度文心一言为例）</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">requests</span>
+
+<span class="n">url</span> <span class="o">=</span> <span class="s2">&quot;https://aip.baidubce.com/rpc/2.0/ai_custom/v1/wenxinworkshop/chat/completions&quot;</span>
+<span class="n">params</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;access_token&quot;</span><span class="p">:</span> <span class="s2">&quot;YOUR_TOKEN&quot;</span><span class="p">}</span>
+<span class="n">data</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;messages&quot;</span><span class="p">:</span> <span class="p">[{</span><span class="s2">&quot;role&quot;</span><span class="p">:</span> <span class="s2">&quot;user&quot;</span><span class="p">,</span> <span class="s2">&quot;content&quot;</span><span class="p">:</span> <span class="s2">&quot;写一首春天的诗&quot;</span><span class="p">}]}</span>
+<span class="n">response</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">params</span><span class="o">=</span><span class="n">params</span><span class="p">,</span> <span class="n">json</span><span class="o">=</span><span class="n">data</span><span class="p">)</span><span class="o">.</span><span class="n">json</span><span class="p">()</span>
+</code></pre>
+</div>
+
+<h2>3. 应试技巧总结</h2>
+
+<ul>
+<li>回答框架：先列举具体模型名称和厂商，再说明调用方式（API/本地），最后补充实际应用场景。</li>
+<li>加分项：提及API调优（如temperature设置）、流量控制、错误处理等工程细节。</li>
+<li>注意事项：避免虚假夸大，国内面试可侧重国产模型经验。',</li>
+</ul>
+
+<p>'simple_answer': '"我用过OpenAI的GPT-4 Turbo和Claude 3的API开发过智能客服系统，主要通过官方API调用，会针对业务场景调整temperature和max_tokens参数。国内项目中使用过百度的文心一言API处理中文文本生成。另外在本地测试过LLaMA-2-70B的开源模型，用vLLM加速推理。不同场景会选择不同方案——API适合快速上线，本地部署则用于数据敏感任务。"'
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

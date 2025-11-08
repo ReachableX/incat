@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">11.在出现loss偏高的情况下应该检查哪些超参数呢？
+12.模型的训练性能评估指标有哪些？</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '11.在出现loss偏高的情况下应该检查哪些超参数呢？',
+'response': '## 1. 问题拆解与考察核心
+这道题考察的是深度学习模型调优的实践经验。面试官想评估：
+- 你对常见超参数的理解及其对模型训练的影响。
+- 你是否有系统性的调参思路，能够快速定位问题。
+- 你对模型训练过程中loss变化的敏感度。</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>当模型训练过程中loss偏高时，通常意味着模型难以从数据中学习到有效的模式。这时需要检查的超参数主要包括：
+1. 学习率（Learning Rate）：控制参数更新的步长。
+2. 批量大小（Batch Size）：每次迭代使用的样本数量。
+3. 优化器选择（Optimizer）：如SGD、Adam等。
+4. 权重初始化（Weight Initialization）：如Xavier、He初始化。
+5. 正则化参数（Regularization）：如L1/L2正则化系数、Dropout率。</p>
+
+<h3>底层原理</h3>
+
+<ul>
+<li><strong>学习率</strong>：过高会导致loss震荡甚至发散，过低则收敛缓慢。一般从1e-3到1e-5尝试。</li>
+<li><strong>批量大小</strong>：过小可能导致训练不稳定，过大则可能陷入局部最优。通常选择32-256。</li>
+<li><strong>优化器</strong>：Adam通常对学习率不敏感，SGD需要更精细的调整。</li>
+<li><strong>权重初始化</strong>：不当的初始化可能导致梯度消失或爆炸。</li>
+<li><strong>正则化</strong>：过强的正则化会限制模型容量，导致欠拟合。</li>
+</ul>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>学习率调度（Learning Rate Scheduling）：如余弦退火、Warmup。</li>
+<li>梯度裁剪（Gradient Clipping）：防止梯度爆炸。</li>
+<li>早停（Early Stopping）：防止过拟合。</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 示例：使用PyTorch调整超参数</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch.nn</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nn</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch.optim</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">optim</span>
+
+<span class="n">model</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+<span class="n">optimizer</span> <span class="o">=</span> <span class="n">optim</span><span class="o">.</span><span class="n">Adam</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">parameters</span><span class="p">(),</span> <span class="n">lr</span><span class="o">=</span><span class="mf">0.001</span><span class="p">)</span>  <span class="c1"># 调整学习率</span>
+<span class="n">criterion</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">MSELoss</span><span class="p">()</span>
+
+<span class="c1"># 训练循环</span>
+<span class="k">for</span> <span class="n">epoch</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">100</span><span class="p">):</span>
+    <span class="n">optimizer</span><span class="o">.</span><span class="n">zero_grad</span><span class="p">()</span>
+    <span class="n">outputs</span> <span class="o">=</span> <span class="n">model</span><span class="p">(</span><span class="n">inputs</span><span class="p">)</span>
+    <span class="n">loss</span> <span class="o">=</span> <span class="n">criterion</span><span class="p">(</span><span class="n">outputs</span><span class="p">,</span> <span class="n">targets</span><span class="p">)</span>
+    <span class="n">loss</span><span class="o">.</span><span class="n">backward</span><span class="p">()</span>
+    <span class="n">torch</span><span class="o">.</span><span class="n">nn</span><span class="o">.</span><span class="n">utils</span><span class="o">.</span><span class="n">clip_grad_norm_</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">parameters</span><span class="p">(),</span> <span class="mf">1.0</span><span class="p">)</span>  <span class="c1"># 梯度裁剪</span>
+    <span class="n">optimizer</span><span class="o">.</span><span class="n">step</span><span class="p">()</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>答题框架：先列出关键超参数，再解释每个参数的影响，最后给出调整建议。</li>
+<li>注意事项：强调系统性，避免只关注单一参数。</li>
+</ul>
+
+<p>\'simple_answer\': \'"当loss偏高时，我会首先检查学习率是否合适，过高或过低都会影响收敛。然后看批量大小，太大可能导致模型陷入局部最优。优化器的选择也很重要，Adam通常更鲁棒。此外，权重初始化和正则化参数也需要检查，确保模型有足够的容量学习数据。"\'
+}</p>
+
+<p>{
+'question': '12.模型的训练性能评估指标有哪些？',
+'response': '## 1. 问题拆解与考察核心
+这道题考察的是对模型评估的全面理解。面试官想评估：
+- 你是否熟悉不同任务（分类、回归等）的评估指标。
+- 你能否根据业务场景选择合适的指标。
+- 你对模型性能的全面评估能力。</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>模型性能评估指标因任务类型而异：
+1. <strong>分类任务</strong>：
+   - 准确率（Accuracy）：正确预测的比例。
+   - 精确率（Precision）、召回率（Recall）、F1分数：用于不平衡数据。
+   - AUC-ROC：衡量分类器整体性能。
+2. <strong>回归任务</strong>：
+   - 均方误差（MSE）、均方根误差（RMSE）。
+   - 平均绝对误差（MAE）。
+   - R²分数：解释方差的比例。
+3. <strong>其他任务</strong>：
+   - 目标检测：mAP（平均精度）。
+   - 生成模型：IS（Inception Score）、FID（Frechet Inception Distance）。</p>
+
+<h3>底层原理</h3>
+
+<ul>
+<li><strong>分类指标</strong>：精确率关注预测为正的样本中有多少是真的正样本，召回率关注真实为正的样本中有多少被预测为正。</li>
+<li><strong>回归指标</strong>：MSE对异常值敏感，MAE更鲁棒。</li>
+<li><strong>AUC-ROC</strong>：通过不同阈值下的TPR和FPR计算曲线下面积。</li>
+</ul>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>多分类任务的宏平均（Macro-average）和微平均（Micro-average）。</li>
+<li>自定义指标：如业务相关的KPI。</li>
+<li>在线评估：A/B测试。</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 示例：使用sklearn计算分类指标</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.metrics</span><span class="w"> </span><span class="kn">import</span> <span class="n">accuracy_score</span><span class="p">,</span> <span class="n">precision_score</span><span class="p">,</span> <span class="n">recall_score</span><span class="p">,</span> <span class="n">f1_score</span><span class="p">,</span> <span class="n">roc_auc_score</span>
+
+<span class="n">y_true</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span>
+<span class="n">y_pred</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Accuracy:&quot;</span><span class="p">,</span> <span class="n">accuracy_score</span><span class="p">(</span><span class="n">y_true</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Precision:&quot;</span><span class="p">,</span> <span class="n">precision_score</span><span class="p">(</span><span class="n">y_true</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Recall:&quot;</span><span class="p">,</span> <span class="n">recall_score</span><span class="p">(</span><span class="n">y_true</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;F1:&quot;</span><span class="p">,</span> <span class="n">f1_score</span><span class="p">(</span><span class="n">y_true</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;AUC-ROC:&quot;</span><span class="p">,</span> <span class="n">roc_auc_score</span><span class="p">(</span><span class="n">y_true</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">))</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>答题框架：按任务类型分类，解释每个指标的含义和适用场景。</li>
+<li>注意事项：强调根据业务需求选择指标，而不是盲目追求单一指标。</li>
+</ul>
+
+<p>\'simple_answer\': \'"模型评估指标取决于任务类型。分类任务常用准确率、精确率、召回率和F1分数，特别是数据不平衡时。回归任务则用MSE、MAE等。对于更复杂的任务如目标检测，会用mAP。关键是选择与业务目标一致的指标，比如在医疗诊断中召回率可能比准确率更重要。"\'
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

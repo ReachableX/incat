@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">10.pandas种如果表头在第二行该怎么处理？
+11.有没有写过API，说一下你是怎么写的</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': 'pandas中如果表头在第二行该怎么处理？',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察对pandas数据读取和预处理的能力。面试官想评估：
+- 你是否熟悉pandas的read_csv/excel等函数的参数使用
+- 能否灵活处理非标准格式数据文件
+- 对数据清洗流程的掌握程度</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>当CSV/Excel等文件表头不在第一行时（比如第二行是真正的列名，第一行可能是文件说明），需要特殊处理才能正确读取数据。pandas提供了多种参数来处理这种情况。</p>
+
+<h3>底层原理</h3>
+
+<p>关键参数说明：
+- <code>header</code>：指定作为列名的行号（从0开始计数）
+- <code>skiprows</code>：跳过指定行数的数据
+- <code>names</code>：手动指定列名列表</p>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>如果前几行都是无用信息，可以组合使用skiprows和header</li>
+<li>读取后建议用<code>df.head()</code>立即验证列名是否正确</li>
+<li>常见追问：如何处理多级表头（MultiIndex）或混合格式文件</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="c1"># 方法1：直接指定header参数</span>
+<span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">&quot;data.csv&quot;</span><span class="p">,</span> <span class="n">header</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>  <span class="c1"># 使用第2行作为列名</span>
+
+<span class="c1"># 方法2：跳过首行后指定header</span>
+<span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">&quot;data.csv&quot;</span><span class="p">,</span> <span class="n">skiprows</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">header</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span> 
+
+<span class="c1"># 方法3：手动指定列名（适合需要重命名的情况）</span>
+<span class="n">column_names</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;col1&quot;</span><span class="p">,</span> <span class="s2">&quot;col2&quot;</span><span class="p">,</span> <span class="s2">&quot;col3&quot;</span><span class="p">]</span>
+<span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">&quot;data.csv&quot;</span><span class="p">,</span> <span class="n">skiprows</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">header</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">names</span><span class="o">=</span><span class="n">column_names</span><span class="p">)</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>优先展示header参数的使用</li>
+<li>如果文件结构复杂，可以分步说明处理逻辑</li>
+<li>强调读取后的数据验证步骤</li>
+</ul>
+
+<p>simple_answer: "处理这种情况主要有三种方法：最简单的是在read_csv时设置header=1，这样pandas会用第二行作为列名；如果第一行需要完全跳过，可以用skiprows=1配合header=0；如果需要自定义列名，可以结合names参数手动指定。我通常会先用df.head()快速检查列名是否正确。"'
+}</p>
+
+<p>{
+'question': '有没有写过API，说一下你是怎么写的',
+'response': '## 1. 问题拆解与考察核心
+这道题考察实际工程能力，面试官想了解：
+- 是否具备完整的API开发经验
+- 对RESTful规范的理解程度
+- 对现代API开发工具链的熟悉度
+- 接口设计思维和安全性考虑</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>API（应用程序接口）是系统间交互的契约，现代Web开发主要采用RESTful风格的HTTP API。一个完整的API开发需要考虑：
+- 路由设计（URL规范）
+- 请求方法（GET/POST/PUT/DELETE）
+- 状态码使用
+- 数据格式（通常用JSON）
+- 认证授权（JWT/OAuth等）</p>
+
+<h3>底层原理</h3>
+
+<p>现代API开发最佳实践：
+1. 使用框架（如Flask/FastAPI/Django REST framework）
+2. 分层架构（路由层->业务逻辑层->数据访问层）
+3. 文档化（Swagger/OpenAPI）
+4. 版本控制（/v1/路径或请求头）
+5. 限流和监控</p>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>最新趋势：GraphQL API、gRPC</li>
+<li>性能优化：缓存策略、异步处理</li>
+<li>安全防护：输入验证、防SQL注入</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<p>以FastAPI为例（当前最流行的Python API框架之一）：</p>
+
+<div class="codehilite">
+<pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">fastapi</span><span class="w"> </span><span class="kn">import</span> <span class="n">FastAPI</span><span class="p">,</span> <span class="n">HTTPException</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pydantic</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseModel</span>
+
+<span class="n">app</span> <span class="o">=</span> <span class="n">FastAPI</span><span class="p">()</span>
+
+<span class="c1"># 数据模型定义</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Item</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+    <span class="n">name</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">price</span><span class="p">:</span> <span class="nb">float</span>
+
+<span class="c1"># 内存数据库</span>
+<span class="n">fake_db</span> <span class="o">=</span> <span class="p">[]</span>
+
+<span class="c1"># 创建资源的API</span>
+<span class="nd">@app</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="s2">&quot;/items/&quot;</span><span class="p">)</span>
+<span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">create_item</span><span class="p">(</span><span class="n">item</span><span class="p">:</span> <span class="n">Item</span><span class="p">):</span>
+    <span class="n">fake_db</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">item</span><span class="o">.</span><span class="n">dict</span><span class="p">())</span>
+    <span class="k">return</span> <span class="p">{</span><span class="s2">&quot;status&quot;</span><span class="p">:</span> <span class="s2">&quot;created&quot;</span><span class="p">,</span> <span class="s2">&quot;id&quot;</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">fake_db</span><span class="p">)</span><span class="o">-</span><span class="mi">1</span><span class="p">}</span>
+
+<span class="c1"># 查询资源的API</span>
+<span class="nd">@app</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;/items/</span><span class="si">{item_id}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">read_item</span><span class="p">(</span><span class="n">item_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">item_id</span> <span class="o">&gt;=</span> <span class="nb">len</span><span class="p">(</span><span class="n">fake_db</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="n">HTTPException</span><span class="p">(</span><span class="n">status_code</span><span class="o">=</span><span class="mi">404</span><span class="p">,</span> <span class="n">detail</span><span class="o">=</span><span class="s2">&quot;Item not found&quot;</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">fake_db</span><span class="p">[</span><span class="n">item_id</span><span class="p">]</span>
+
+<span class="c1"># 自动生成文档：访问 /docs 即可查看交互式文档</span>
+</code></pre>
+</div>
+
+<p>工程实践补充：
+1. 通常会使用数据库（如PostgreSQL）
+2. 添加中间件处理跨域、认证等
+3. 使用uvicorn等ASGI服务器部署
+4. 编写单元测试和集成测试</p>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>按实际项目经验描述，避免虚构</li>
+<li>突出设计思路而不仅是代码</li>
+<li>展示对全流程的理解（开发->测试->部署->监控）</li>
+<li>可以对比不同框架的选择理由</li>
+</ul>
+
+<p>simple_answer: "我最近用FastAPI开发过商品管理的RESTful API。首先设计符合规范的URL路由，比如/items/用于商品操作。使用Pydantic定义数据模型确保输入校验，用装饰器声明路由和请求方法。实现了JWT认证中间件，所有接口都返回标准化的JSON响应。用Swagger自动生成文档，最后用uvicorn部署在Docker容器里。在性能方面，对查询接口加了Redis缓存。"'
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

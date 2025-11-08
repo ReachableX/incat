@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">22.DeepSeek和bert分别是基于transformer中的什么模型去搭建的？"</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': 'DeepSeek和BERT分别是基于Transformer中的什么模型去搭建的？',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察对Transformer架构变体的理解，以及当前主流大模型的技术选型。面试官想评估：
+- 你是否清楚BERT和DeepSeek这类模型在Transformer架构中的定位
+- 能否区分编码器（Encoder）和解码器（Decoder）的应用场景
+- 对前沿模型架构的跟踪是否及时（特别是国产大模型DeepSeek）</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>Transformer原始论文提出编码器-解码器结构：
+- <strong>编码器</strong>（左半部分）：擅长理解任务，如文本分类、实体识别
+- <strong>解码器</strong>（右半部分）：擅长生成任务，如文本生成、翻译</p>
+
+<p>主流模型都是这两部分的变体组合：
+- <strong>BERT</strong>：纯编码器结构
+- <strong>GPT系列</strong>：纯解码器结构
+- <strong>T5/BART</strong>：完整编码器-解码器
+- <strong>DeepSeek</strong>：最新技术采用解码器结构（类似GPT）</p>
+
+<h3>底层原理</h3>
+
+<h4>BERT的架构选择</h4>
+
+<ul>
+<li>基于Transformer的<strong>编码器堆叠</strong>（原始论文的左侧部分）</li>
+<li>使用双向注意力：能同时看到上下文（更适合理解任务）</li>
+<li>典型案例：12层编码器（Base版），每层包含：
+<ul>
+<li>自注意力子层</li>
+<li>前馈神经网络子层</li>
+<li>残差连接和LayerNorm</li>
+</ul></li>
+</ul>
+
+<h4>DeepSeek的架构选择</h4>
+
+<ul>
+<li>基于Transformer的<strong>解码器堆叠</strong>（原始论文的右侧部分）</li>
+<li>使用因果注意力（Causal Attention）：只能看到左侧上下文（保证生成连贯性）</li>
+<li>技术演进：
+<ul>
+<li>采用类似GPT-4的纯解码器架构</li>
+<li>引入旋转位置编码（RoPE）等改进</li>
+<li>支持超长上下文（128K tokens）</li>
+</ul></li>
+</ul>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li><p><strong>关键区别</strong>：</p>
+
+<table>
+<thead>
+<tr>
+  <th>特性</th>
+  <th>BERT</th>
+  <th>DeepSeek</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>架构</td>
+  <td>编码器</td>
+  <td>解码器</td>
+</tr>
+<tr>
+  <td>注意力</td>
+  <td>双向</td>
+  <td>因果（单向）</td>
+</tr>
+<tr>
+  <td>典型任务</td>
+  <td>分类/理解</td>
+  <td>生成/创作</td>
+</tr>
+<tr>
+  <td>位置编码</td>
+  <td>绝对位置</td>
+  <td>旋转位置(RoPE)</td>
+</tr>
+</tbody>
+</table></li>
+<li><p>最新趋势：国产大模型（如DeepSeek、ChatGLM）普遍采用解码器架构+位置编码改进</p></li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># BERT的典型使用示例（Hugging Face库）</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">transformers</span><span class="w"> </span><span class="kn">import</span> <span class="n">BertModel</span>
+<span class="n">bert</span> <span class="o">=</span> <span class="n">BertModel</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span><span class="s2">&quot;bert-base-uncased&quot;</span><span class="p">)</span>  <span class="c1"># 12层编码器</span>
+
+<span class="c1"># DeepSeek的典型使用示例（截至2024年）</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">transformers</span><span class="w"> </span><span class="kn">import</span> <span class="n">AutoModelForCausalLM</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">AutoModelForCausalLM</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span><span class="s2">&quot;deepseek-ai/deepseek-llm&quot;</span><span class="p">)</span>  <span class="c1"># 解码器架构</span>
+</code></pre>
+</div>
+
+<p>工程建议：
+- 理解任务选模型：分类用BERT，生成用DeepSeek/GPT
+- 注意计算资源：解码器模型通常需要更多显存</p>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>答题框架：先说原始Transformer结构 → 分别说明BERT和DeepSeek的选择 → 对比差异 → 补充应用场景</li>
+<li>加分项：提及位置编码改进（如RoPE）、国产模型进展</li>
+<li>避坑点：不要混淆编码器/解码器的注意力机制差异</li>
+</ul>
+
+<h2>5. 口语化总结</h2>
+
+<p>"面试官好，BERT和DeepSeek虽然都基于Transformer，但架构选择不同：
+1. BERT只用编码器部分，适合文本理解任务，它的注意力是双向的，能同时看到全文；
+2. DeepSeek是类似GPT的解码器架构，适合文本生成，采用因果注意力（只能看左侧内容），还加入了旋转位置编码等新技术。
+现在国产大模型像DeepSeek、通义千问基本都是走解码器路线，因为生成能力对实际应用更重要。"'
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

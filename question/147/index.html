@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">8-用户意图识别是怎么做的？为什么需要这样一个模型去识别意图？</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '用户意图识别是怎么做的？为什么需要这样一个模型去识别意图？',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察对自然语言处理（NLP）中意图识别任务的理解。面试官想评估：
+- 你是否掌握意图识别的基本流程和技术方案。
+- 你能否解释意图识别在实际应用中的重要性。
+- 你对当前主流方法（如预训练模型、多任务学习）的了解程度。</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>用户意图识别（Intent Recognition）是NLP的核心任务之一，旨在理解用户输入（如文本、语音）背后的目的或意图。例如，用户说“明天北京的天气怎么样？”，意图是“查询天气”。常见的应用场景包括智能客服、语音助手和搜索推荐系统。</p>
+
+<h3>底层原理</h3>
+
+<h4>技术实现（2023年主流方案）</h4>
+
+<ol>
+<li><p><strong>基于预训练模型的方法</strong>：</p>
+
+<ul>
+<li>使用BERT、RoBERTa等预训练语言模型作为基础，通过微调（Fine-tuning）适应特定领域的意图分类任务。</li>
+<li>输入文本经过Transformer编码后，通过分类层（如全连接层+Softmax）输出意图类别。</li>
+<li>优势：利用大规模预训练知识，对小样本数据表现优异。</li>
+</ul></li>
+<li><p><strong>多任务学习</strong>：</p>
+
+<ul>
+<li>联合训练意图识别和槽位填充（Slot Filling），例如“播放周杰伦的歌”中，“播放”是意图，“周杰伦”是歌手槽位。</li>
+<li>模型共享底层特征，提升泛化能力。</li>
+</ul></li>
+<li><p><strong>少样本学习</strong>：</p>
+
+<ul>
+<li>针对新意图快速适配，采用Prompt Learning或对比学习（Contrastive Learning）。</li>
+<li>例如：通过模板“用户想[MASK]”引导模型预测意图。</li>
+</ul></li>
+</ol>
+
+<h4>为什么需要意图识别？</h4>
+
+<ol>
+<li><strong>提升交互效率</strong>：直接理解用户需求，避免多轮澄清（如客服场景）。</li>
+<li><strong>个性化服务</strong>：根据意图推荐相关功能（如语音助手识别“订机票”后直接跳转预订页面）。</li>
+<li><strong>商业价值</strong>：电商中识别“比价”意图可触发优惠策略，提高转化率。</li>
+</ol>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li><strong>数据挑战</strong>：长尾分布（少数意图占据大部分样本）、语义歧义（“帮我保存”可能是保存文件或收藏内容）。</li>
+<li><strong>评估指标</strong>：准确率（Accuracy）、F1值（尤其类别不均衡时）、意图混淆矩阵。</li>
+<li><strong>最新趋势</strong>：大语言模型（如GPT-4）的零样本意图识别、基于用户行为的跨模态意图理解（结合点击流、停留时间等）。</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 示例：基于Hugging Face的意图识别微调（简化版）</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">transformers</span><span class="w"> </span><span class="kn">import</span> <span class="n">BertTokenizer</span><span class="p">,</span> <span class="n">BertForSequenceClassification</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+
+<span class="c1"># 加载预训练模型和分词器</span>
+<span class="n">model_name</span> <span class="o">=</span> <span class="s1">&#39;bert-base-uncased&#39;</span>
+<span class="n">tokenizer</span> <span class="o">=</span> <span class="n">BertTokenizer</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span><span class="n">model_name</span><span class="p">)</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">BertForSequenceClassification</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span><span class="n">model_name</span><span class="p">,</span> <span class="n">num_labels</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>  <span class="c1"># 假设5种意图</span>
+
+<span class="c1"># 输入处理</span>
+<span class="n">text</span> <span class="o">=</span> <span class="s2">&quot;Can I cancel my order?&quot;</span>
+<span class="n">inputs</span> <span class="o">=</span> <span class="n">tokenizer</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">return_tensors</span><span class="o">=</span><span class="s2">&quot;pt&quot;</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">truncation</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="c1"># 预测</span>
+<span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
+    <span class="n">outputs</span> <span class="o">=</span> <span class="n">model</span><span class="p">(</span><span class="o">**</span><span class="n">inputs</span><span class="p">)</span>
+    <span class="n">predicted_class</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="n">outputs</span><span class="o">.</span><span class="n">logits</span><span class="p">)</span><span class="o">.</span><span class="n">item</span><span class="p">()</span>
+
+<span class="n">intent_labels</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;cancel_order&quot;</span><span class="p">,</span> <span class="s2">&quot;track_delivery&quot;</span><span class="p">,</span> <span class="s2">&quot;ask_refund&quot;</span><span class="p">,</span> <span class="s2">&quot;change_address&quot;</span><span class="p">,</span> <span class="s2">&quot;other&quot;</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Predicted intent: </span><span class="si">{</span><span class="n">intent_labels</span><span class="p">[</span><span class="n">predicted_class</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</code></pre>
+</div>
+
+<p><strong>工程场景</strong>：
+- 实际部署需考虑实时性（如BERT模型蒸馏为TinyBERT）、多语言支持（mBERT或XLM-R）。
+- 处理用户表述多样性（如“我不要了”和“请终止订单”同为取消意图）。</p>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>答题框架：先定义意图识别（What），再说明技术方案（How），最后强调价值（Why）。</li>
+<li>注意事项：
+<ul>
+<li>区分意图识别与情感分析、实体识别的差异。</li>
+<li>提及数据标注成本（可通过主动学习降低）。</li>
+<li>准备实际案例（如智能音箱的意图处理流程）。</li>
+</ul></li>
+</ul>
+
+<h2>5. 口语化总结（simple_answer）</h2>
+
+<p>"用户意图识别就是让AI明白用户想干什么，比如把‘热死了’识别成‘开空调’。现在一般用BERT这类预训练模型，先理解句子再分类。需要它主要是因为：
+1. 能减少用户反复解释的麻烦，像客服系统能直接转接对应部门；
+2. 能主动提供服务，比如识别到‘订酒店’就弹出日历让选日期。
+最近还流行用ChatGPT这种大模型做零样本识别，对新意图适应更快。"'
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

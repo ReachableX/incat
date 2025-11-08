@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">4.这个API的话，它怎么实现依赖注入呢？</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '这个API的话，它怎么实现依赖注入呢？',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察对依赖注入（Dependency Injection, DI）在API设计中的实际应用能力。面试官想评估：
+- 你是否理解依赖注入的核心概念及其优势（如解耦、可测试性）。
+- 你能否在API层面实现依赖注入（框架选择/手动实现）。
+- 你对现代DI工具链（如Spring、Dagger、FastAPI的DI系统）的熟悉程度。</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>依赖注入是一种设计模式，将对象的依赖关系从内部创建改为外部注入。对于API而言：
+- 传统方式：API内部直接实例化所需服务（强耦合，难测试）。
+- DI方式：API声明需要哪些服务，由外部容器（如框架）提供实例（松耦合，易替换）。</p>
+
+<h3>底层原理</h3>
+
+<p>API实现DI的典型方式（以Python FastAPI为例）：
+1. <strong>依赖声明</strong>：通过函数参数或装饰器声明依赖项（如数据库连接、配置服务）。
+2. <strong>容器管理</strong>：DI容器负责创建和缓存依赖实例（生命周期管理）。
+3. <strong>注入时机</strong>：在API请求处理前，容器自动注入已声明的依赖。</p>
+
+<p>关键优势：
+- <strong>解耦</strong>：API不关心依赖的具体实现（如MySQL换MongoDB无需改API代码）。
+- <strong>可测试</strong>：测试时可注入Mock对象（如模拟数据库）。
+- <strong>复用性</strong>：同一依赖可被多个API共享（如认证服务）。</p>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li><strong>DI实现层级</strong>：
+<ul>
+<li>框架级（如Spring Boot的<code>@Autowired</code>）</li>
+<li>库级（如Python的<code>dependency-injector</code>）</li>
+<li>手动实现（基于闭包/构造函数）</li>
+</ul></li>
+<li><strong>生命周期控制</strong>：
+<ul>
+<li>Singleton（单例，全局共享）</li>
+<li>Request-scoped（每次请求新建）</li>
+</ul></li>
+<li><strong>常见追问</strong>：
+<ul>
+<li>DI与Service Locator模式的区别</li>
+<li>循环依赖的解决方案（如懒加载/接口拆分）</li>
+</ul></li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 示例1：FastAPI内置DI系统</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fastapi</span><span class="w"> </span><span class="kn">import</span> <span class="n">FastAPI</span><span class="p">,</span> <span class="n">Depends</span>
+
+<span class="n">app</span> <span class="o">=</span> <span class="n">FastAPI</span><span class="p">()</span>
+
+<span class="c1"># 定义可注入的服务</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_db_connection</span><span class="p">():</span>
+    <span class="k">return</span> <span class="n">DatabaseConnection</span><span class="p">()</span>  <span class="c1"># 模拟数据库连接</span>
+
+<span class="c1"># API使用依赖注入</span>
+<span class="nd">@app</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;/items&quot;</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">read_items</span><span class="p">(</span><span class="n">db</span><span class="p">:</span> <span class="n">DatabaseConnection</span> <span class="o">=</span> <span class="n">Depends</span><span class="p">(</span><span class="n">get_db_connection</span><span class="p">)):</span>
+    <span class="k">return</span> <span class="n">db</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="s2">&quot;SELECT * FROM items&quot;</span><span class="p">)</span>
+
+<span class="c1"># 示例2：手动实现DI（无框架）</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">ApiService</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">db_connector</span><span class="p">):</span>  <span class="c1"># 依赖通过构造函数注入</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">db</span> <span class="o">=</span> <span class="n">db_connector</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_data</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">db</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="s2">&quot;...&quot;</span><span class="p">)</span>
+
+<span class="c1"># 使用时：</span>
+<span class="n">db</span> <span class="o">=</span> <span class="n">DatabaseConnection</span><span class="p">()</span>
+<span class="n">api</span> <span class="o">=</span> <span class="n">ApiService</span><span class="p">(</span><span class="n">db</span><span class="p">)</span>  <span class="c1"># 依赖在此注入</span>
+</code></pre>
+</div>
+
+<p>工程场景：
+- <strong>微服务架构</strong>：API网关注入认证服务
+- <strong>A/B测试</strong>：动态注入不同版本的算法服务
+- <strong>配置热更新</strong>：注入最新配置对象而无需重启API</p>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>答题框架：
+<ol>
+<li>先说明DI的核心目标（解耦、可测试性）</li>
+<li>分场景说明实现方式（框架/手动）</li>
+<li>结合具体技术栈举例（如Spring/FastAPI）</li>
+</ol></li>
+<li>注意事项：
+<ul>
+<li>避免过度讨论特定框架细节</li>
+<li>强调DI对工程化的价值（而非单纯技术实现）</li>
+</ul></li>
+</ul>
+
+<p>',
+'simple_answer': '"在API中实现依赖注入，简单说就是让API声明它需要什么服务（比如数据库或配置），而不是自己创建这些服务。以FastAPI为例，可以用<code>Depends</code>标记参数，框架会自动注入实例。这样做的好处是API代码更干净，换数据库不用改API逻辑，测试时也能轻松替换成Mock对象。如果是手动实现，可以通过构造函数传入依赖项，核心思想都是把‘创建权’交给外部。"'
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

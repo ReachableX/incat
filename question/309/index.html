@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">26.Python 你平时用的包管理用的是哪个？</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': 'Python 你平时用的包管理用的是哪个？',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察候选人对Python生态工具的熟悉程度和工程实践能力。面试官想评估：
+- 你是否了解Python主流的包管理工具及其差异
+- 你在实际项目中如何管理依赖和虚拟环境
+- 是否关注工具链的最新发展趋势（如PEP 668、现代包管理标准）</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>Python包管理工具主要分为两类：
+1. <strong>pip</strong>：Python官方推荐的包安装工具，从PyPI（Python Package Index）下载包
+2. <strong>现代工具链</strong>：
+   - <strong>poetry</strong>：集依赖管理与打包发布于一体的工具
+   - <strong>pipenv</strong>：结合pip和虚拟环境管理
+   - <strong>conda</strong>：跨平台的环境与包管理（尤其适合科学计算）</p>
+
+<h3>底层原理</h3>
+
+<ul>
+<li><strong>pip</strong>：直接操作Python环境，通过requirements.txt记录依赖，但缺乏精确的版本锁定</li>
+<li><strong>poetry</strong>：使用pyproject.toml定义项目元数据，自动生成lock文件确保可复现性</li>
+<li><strong>conda</strong>：通过自己的仓库管理二进制依赖，解决非Python依赖问题</li>
+</ul>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li><strong>虚拟环境</strong>：venv/virtualenv隔离项目环境</li>
+<li><strong>PEP 668</strong>：2021年提出的标准，防止pip修改系统Python环境</li>
+<li><strong>常见追问</strong>：
+<ul>
+<li>如何处理依赖冲突？</li>
+<li>如何发布自己的包到PyPI？</li>
+<li>多平台开发时如何保证环境一致？</li>
+</ul></li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 使用poetry的典型工作流示例</span>
+<span class="c1"># 1. 初始化项目</span>
+<span class="n">poetry</span> <span class="n">new</span> <span class="n">my_project</span>
+<span class="n">cd</span> <span class="n">my_project</span>
+
+<span class="c1"># 2. 添加依赖</span>
+<span class="n">poetry</span> <span class="n">add</span> <span class="n">numpy</span> <span class="n">pandas</span>
+
+<span class="c1"># 3. 安装所有依赖</span>
+<span class="n">poetry</span> <span class="n">install</span>
+
+<span class="c1"># 4. 锁定版本</span>
+<span class="n">poetry</span> <span class="n">lock</span>
+
+<span class="c1"># 5. 导出requirements.txt（如需）</span>
+<span class="n">poetry</span> <span class="n">export</span> <span class="o">-</span><span class="n">f</span> <span class="n">requirements</span><span class="o">.</span><span class="n">txt</span> <span class="o">--</span><span class="n">output</span> <span class="n">requirements</span><span class="o">.</span><span class="n">txt</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>回答框架：说明主要工具+选择理由+实际使用案例</li>
+<li>加分点：提到依赖隔离、版本锁定、CI/CD集成等工程实践</li>
+<li>避免：只说"用pip"而不提虚拟环境管理</li>
+</ul>
+
+<h2>5. 口语化总结</h2>
+
+<p>"我主要使用poetry进行包管理，因为它能统一管理项目依赖和虚拟环境，通过pyproject.toml定义依赖并自动生成lock文件确保环境可复现。对于数据科学项目会配合conda使用。日常开发中会严格区分项目环境，并通过CI流程保证依赖一致性。"
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

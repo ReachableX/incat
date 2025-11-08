@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">"
+1.RAG项目提问
+（1）数据处理：都有什么格式的数据，pdf格式的数据怎么解析？</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': 'RAG项目中数据处理：都有什么格式的数据，pdf格式的数据怎么解析？',
+'response': '## 1. 问题拆解与考察核心
+这道题考察候选人对RAG（检索增强生成）项目数据管道的实践经验，重点评估：
+- 对多模态数据格式的认知（如文本/PDF/HTML等）
+- PDF解析的实际技术选型能力（工具链选择与优化）
+- 对文档解析痛点的理解（格式保留、表格/公式处理等）</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>RAG项目常见数据格式：
+1. <strong>结构化数据</strong>：JSON/CSV/数据库表（适合直接向量化）
+2. <strong>半结构化数据</strong>：HTML/Markdown（需提取正文，保留标题层级）
+3. <strong>非结构化数据</strong>：
+   - PDF（扫描版/可编辑版）
+   - Word/PPT（微软Office格式）
+   - 纯文本（TXT/日志）
+4. <strong>多媒体数据</strong>：图片中的文字（需OCR）、音视频字幕</p>
+
+<h3>底层原理</h3>
+
+<p>PDF解析技术栈（2024年最新实践）：
+1. <strong>可编辑PDF</strong>：
+   - <strong>PyMuPDF</strong>：直接提取文本和元数据，支持高亮注释解析
+   - <strong>pdfplumber</strong>：精确获取字符位置，适合表格提取
+   - 示例：<code>pdfplumber</code>通过解析PDF内部的<code>/Text</code>指令流重建文本</p>
+
+<ol start="2">
+<li><p><strong>扫描版PDF</strong>：</p>
+
+<ul>
+<li><strong>OCR引擎</strong>：Tesseract 5.x（LSTM改进版） + 预处理（OpenCV去噪）</li>
+<li><strong>商业API</strong>：Adobe PDF Extract API（支持版面分析）</li>
+</ul></li>
+<li><p><strong>高级需求</strong>：</p>
+
+<ul>
+<li>数学公式：专用解析器如LaTeX-OCR</li>
+<li>表格：Camelot/Tabula（基于PDFMiner的改进）</li>
+</ul></li>
+</ol>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li><strong>解析挑战</strong>：
+<ul>
+<li>多栏排版误合并（需PDFMiner的<code>LAParams</code>调整）</li>
+<li>扫描件倾斜矫正（OpenCV的<code>getPerspectiveTransform</code>）</li>
+<li>跨页表格处理（需上下文缓存）</li>
+</ul></li>
+<li><strong>新兴工具</strong>：
+<ul>
+<li>Unstructured.io开源库（统一处理多种文档格式）</li>
+<li>Nougat（Meta的PDF转Markdown模型）</li>
+</ul></li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># PDF解析代码示例（混合使用pdfplumber和Tesseract）</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pdfplumber</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pytesseract</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PIL</span><span class="w"> </span><span class="kn">import</span> <span class="n">Image</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">parse_pdf</span><span class="p">(</span><span class="n">pdf_path</span><span class="p">):</span>
+    <span class="n">text_blocks</span> <span class="o">=</span> <span class="p">[]</span>
+
+    <span class="k">with</span> <span class="n">pdfplumber</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">pdf_path</span><span class="p">)</span> <span class="k">as</span> <span class="n">pdf</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">page</span> <span class="ow">in</span> <span class="n">pdf</span><span class="o">.</span><span class="n">pages</span><span class="p">:</span>
+            <span class="c1"># 优先尝试直接提取文本</span>
+            <span class="k">if</span> <span class="n">page</span><span class="o">.</span><span class="n">extract_text</span><span class="p">():</span>
+                <span class="n">text_blocks</span><span class="o">.</span><span class="n">append</span><span class="p">({</span>
+                    <span class="s1">&#39;type&#39;</span><span class="p">:</span> <span class="s1">&#39;text&#39;</span><span class="p">,</span>
+                    <span class="s1">&#39;content&#39;</span><span class="p">:</span> <span class="n">page</span><span class="o">.</span><span class="n">extract_text</span><span class="p">(),</span>
+                    <span class="s1">&#39;page&#39;</span><span class="p">:</span> <span class="n">page</span><span class="o">.</span><span class="n">page_number</span>
+                <span class="p">})</span>
+
+                <span class="c1"># 提取表格</span>
+                <span class="k">for</span> <span class="n">table</span> <span class="ow">in</span> <span class="n">page</span><span class="o">.</span><span class="n">extract_tables</span><span class="p">():</span>
+                    <span class="n">text_blocks</span><span class="o">.</span><span class="n">append</span><span class="p">({</span>
+                        <span class="s1">&#39;type&#39;</span><span class="p">:</span> <span class="s1">&#39;table&#39;</span><span class="p">,</span>
+                        <span class="s1">&#39;content&#39;</span><span class="p">:</span> <span class="n">table</span><span class="p">,</span>
+                        <span class="s1">&#39;page&#39;</span><span class="p">:</span> <span class="n">page</span><span class="o">.</span><span class="n">page_number</span>
+                    <span class="p">})</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="c1"># 降级到OCR处理</span>
+                <span class="n">img</span> <span class="o">=</span> <span class="n">page</span><span class="o">.</span><span class="n">to_image</span><span class="p">(</span><span class="n">resolution</span><span class="o">=</span><span class="mi">300</span><span class="p">)</span><span class="o">.</span><span class="n">original</span>
+                <span class="n">ocr_text</span> <span class="o">=</span> <span class="n">pytesseract</span><span class="o">.</span><span class="n">image_to_string</span><span class="p">(</span><span class="n">img</span><span class="p">)</span>
+                <span class="n">text_blocks</span><span class="o">.</span><span class="n">append</span><span class="p">({</span>
+                    <span class="s1">&#39;type&#39;</span><span class="p">:</span> <span class="s1">&#39;ocr_text&#39;</span><span class="p">,</span>
+                    <span class="s1">&#39;content&#39;</span><span class="p">:</span> <span class="n">ocr_text</span><span class="p">,</span>
+                    <span class="s1">&#39;page&#39;</span><span class="p">:</span> <span class="n">page</span><span class="o">.</span><span class="n">page_number</span>
+                <span class="p">})</span>
+
+    <span class="k">return</span> <span class="n">text_blocks</span>
+
+<span class="c1"># 实际工程建议：</span>
+<span class="c1"># 1. 添加PDF/A格式校验（避免损坏文件）</span>
+<span class="c1"># 2. 对OCR结果使用LangChain的文本分块</span>
+<span class="c1"># 3. 重要表格用Pandas DataFrame后处理</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>回答框架：
+<ol>
+<li>分类说明常见格式 → 重点展开PDF → 技术选型依据</li>
+<li>区分可编辑/扫描版场景</li>
+<li>提及质量评估指标（如字符错误率）</li>
+</ol></li>
+<li>加分项：
+<ul>
+<li>对比开源工具性能（如PyMuPDF比pdfminer快3倍）</li>
+<li>讨论分布式解析优化（Apache PDFBox集群）</li>
+</ul></li>
+</ul>
+
+<h2>5. 口语化总结</h2>
+
+<p>"在RAG项目中我们会处理PDF/Word/HTML等多种数据，其中PDF最复杂。对于可编辑PDF，直接用PyMuPDF或pdfplumber抽文本和表格；如果是扫描件，就要上Tesseract OCR了。现在像Nougat这种AI解析工具也能很好处理公式。关键是要根据文档类型选方案，比如金融报告要特别注意表格数据的准确性。"'
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

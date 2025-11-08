@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">"1.项目用到哪了哪些大模型
+2.你的数据哪里来的
+3.你的这些数据是如何处理的</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '1.项目用到哪些大模型 2.你的数据哪里来的 3.你的这些数据是如何处理的',
+'response': '## 1. 问题拆解与考察核心
+这三个问题主要考察候选人的技术选型能力、数据获取合规性以及数据处理工程能力。面试官意图：
+- <strong>大模型选型</strong>：评估技术栈广度、模型应用场景匹配度
+- <strong>数据来源</strong>：关注数据合规性、数据质量保障
+- <strong>数据处理</strong>：考察数据工程能力、对最新技术（如数据清洗、标注、增强等）的掌握</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<ol>
+<li><p><strong>大模型应用</strong>：当前主流大模型包括：</p>
+
+<ul>
+<li>闭源模型：GPT-4、Claude 3、Gemini 1.5（API调用）</li>
+<li>开源模型：LLaMA 3、Mistral、Qwen（可本地部署）</li>
+<li>领域模型：BloombergGPT（金融）、Med-PaLM（医疗）</li>
+</ul></li>
+<li><p><strong>数据来源</strong>：</p>
+
+<ul>
+<li>公开数据集（如Common Crawl、Wikipedia）</li>
+<li>业务生成数据（用户行为日志、UGC内容）</li>
+<li>第三方授权数据（需明确合规条款）</li>
+<li>合成数据（使用GPT-4等生成）</li>
+</ul></li>
+<li><p><strong>数据处理</strong>：</p>
+
+<ul>
+<li>清洗：去重、去噪、标准化</li>
+<li>标注：人工标注/大模型辅助标注（如Claude标注）</li>
+<li>增强：回译、EDA（文本）、Diffusion生成（图像）</li>
+</ul></li>
+</ol>
+
+<h3>底层原理</h3>
+
+<ol>
+<li><p><strong>大模型选型依据</strong>：</p>
+
+<ul>
+<li>任务类型：生成任务优选GPT-4，分类任务可用Claude</li>
+<li>成本考量：API调用成本 vs 自训练成本</li>
+<li>数据敏感性：敏感数据需本地化部署</li>
+</ul></li>
+<li><p><strong>数据合规要点</strong>：</p>
+
+<ul>
+<li>GDPR/《个人信息保护法》合规</li>
+<li>数据脱敏（如姓名、地址泛化）</li>
+<li>数据使用授权链完整</li>
+</ul></li>
+<li><p><strong>最新处理技术</strong>：</p>
+
+<ul>
+<li>大模型清洗：用GPT-4过滤低质量文本</li>
+<li>主动学习：优先标注高价值样本</li>
+<li>差分隐私：保护训练数据隐私</li>
+</ul></li>
+</ol>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>模型微调：LoRA/P-Tuning等参数高效微调方法</li>
+<li>数据治理：数据血缘追踪、版本控制</li>
+<li>评估指标：数据质量报告（如标注一致性系数）</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 示例：使用大模型清洗数据（伪代码）</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">openai</span><span class="w"> </span><span class="kn">import</span> <span class="n">OpenAI</span>
+
+<span class="n">client</span> <span class="o">=</span> <span class="n">OpenAI</span><span class="p">()</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">clean_text_with_gpt4</span><span class="p">(</span><span class="n">text</span><span class="p">):</span>
+    <span class="n">response</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">chat</span><span class="o">.</span><span class="n">completions</span><span class="o">.</span><span class="n">create</span><span class="p">(</span>
+        <span class="n">model</span><span class="o">=</span><span class="s2">&quot;gpt-4&quot;</span><span class="p">,</span>
+        <span class="n">messages</span><span class="o">=</span><span class="p">[</span>
+            <span class="p">{</span><span class="s2">&quot;role&quot;</span><span class="p">:</span> <span class="s2">&quot;system&quot;</span><span class="p">,</span> <span class="s2">&quot;content&quot;</span><span class="p">:</span> <span class="s2">&quot;你是一个数据清洗助手，请判断以下文本是否适合作为训练数据，仅返回&#39;Y&#39;或&#39;N&#39;&quot;</span><span class="p">},</span>
+            <span class="p">{</span><span class="s2">&quot;role&quot;</span><span class="p">:</span> <span class="s2">&quot;user&quot;</span><span class="p">,</span> <span class="s2">&quot;content&quot;</span><span class="p">:</span> <span class="n">text</span><span class="p">}</span>
+        <span class="p">]</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">response</span><span class="o">.</span><span class="n">choices</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">message</span><span class="o">.</span><span class="n">content</span> <span class="o">==</span> <span class="s2">&quot;Y&quot;</span>
+
+<span class="c1"># 实际工程中会结合规则过滤（如关键词黑名单）</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>回答框架：
+<ol>
+<li>大模型：先说明业务场景，再解释选型依据</li>
+<li>数据来源：强调合规性，展示数据治理意识</li>
+<li>数据处理：分阶段说明（原始数据→可用数据）</li>
+</ol></li>
+<li>加分项：提及数据飞轮（如何用产出数据反哺模型迭代）</li>
+</ul>
+
+<h2>5. 口语化总结</h2>
+
+<p>"在我们的推荐系统项目中，主要使用了GPT-4处理用户query理解和Claude进行安全审核。数据来源包括脱敏后的用户搜索日志和购买的行业语料库，所有数据都经过法务合规审查。处理时先用规则引擎去重去噪，再用GPT-4辅助标注难样本，最后用LoRA微调模型。最近我们还在试验用Diffusion模型增强图像数据。"'
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

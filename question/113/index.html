@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">22：文档分快是怎么分的
+23：你了解过其他的分块策略吗
+24：你对ragflow的了解</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '22：文档分快是怎么分的',
+'response': '## 1. 问题拆解与考察核心
+这道题考察对文档预处理技术的理解，特别是RAG（检索增强生成）系统中的分块策略。面试官想评估：
+- 你是否掌握文档分块的基本方法和原则
+- 能否根据任务需求选择合适的分块策略
+- 对分块质量影响下游任务的认识</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>文档分块（Chunking）是将长文档拆分为语义连贯的小段（chunks）的过程，是RAG系统的关键预处理步骤。就像把一本书分成章节，既要保持内容完整，又要适合后续处理。</p>
+
+<h3>底层原理</h3>
+
+<p>常见分块方法：
+1. <strong>固定大小分块</strong>：
+   - 按固定字符/词数分割（如512 tokens）
+   - 优点：实现简单，适合大多数LLM输入限制
+   - 缺点：可能切断语义连贯性</p>
+
+<ol start="2">
+<li><p><strong>滑动窗口分块</strong>：</p>
+
+<ul>
+<li>设置重叠区域（如后20%内容与下个chunk前20%重复）</li>
+<li>优点：减少边界信息丢失</li>
+<li>缺点：增加存储和计算量</li>
+</ul></li>
+<li><p><strong>语义分块</strong>：</p>
+
+<ul>
+<li>基于自然段落/标点（如换行符、句号）分割</li>
+<li>优点：保持语义完整性</li>
+<li>缺点：需要文档结构清晰</li>
+</ul></li>
+</ol>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>分块大小选择：需平衡LLM上下文窗口（如GPT-4-turbo支持128k tokens）与语义完整性</li>
+<li>混合策略：先按语义分块，过大块再二次分割</li>
+<li>常见追问：如何处理表格/代码等特殊内容？（建议保留完整结构）</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 使用LangChain实现分块示例</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">langchain.text_splitter</span><span class="w"> </span><span class="kn">import</span> <span class="n">RecursiveCharacterTextSplitter</span>
+
+<span class="n">text_splitter</span> <span class="o">=</span> <span class="n">RecursiveCharacterTextSplitter</span><span class="p">(</span>
+    <span class="n">chunk_size</span><span class="o">=</span><span class="mi">500</span><span class="p">,</span>  <span class="c1"># 每个chunk最大字符数</span>
+    <span class="n">chunk_overlap</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span>  <span class="c1"># 重叠字符数</span>
+    <span class="n">separators</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;</span><span class="se">\n\n</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;。&quot;</span><span class="p">,</span> <span class="s2">&quot;？&quot;</span><span class="p">,</span> <span class="s2">&quot;！&quot;</span><span class="p">]</span>  <span class="c1"># 优先按段落分割</span>
+<span class="p">)</span>
+
+<span class="n">chunks</span> <span class="o">=</span> <span class="n">text_splitter</span><span class="o">.</span><span class="n">split_text</span><span class="p">(</span><span class="n">long_document</span><span class="p">)</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>强调分块目标：保证检索时能返回完整语义单元</li>
+<li>提及权衡：大chunk可能包含无关信息，小chunk可能丢失上下文</li>
+<li>准备案例：如处理技术文档时需保留代码块完整性</li>
+</ul>
+
+<p>simple_answer: "文档分块主要有三种方式：一是固定大小分块，简单但可能切断语义；二是滑动窗口分块，通过重叠减少信息丢失；三是按自然段落等语义边界分割。实际使用时需要根据文档类型和下游任务选择，比如技术文档可能需要保留完整的代码块。"
+}</p>
+
+<p>{
+'question': '23：你了解过其他的分块策略吗',
+'response': '## 1. 问题拆解与考察核心
+此题考察对分块技术前沿方案的了解，评估：
+- 是否掌握进阶分块技术
+- 能否针对不同场景选择优化策略
+- 对分块质量评估的认识</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>进阶分块策略</h3>
+
+<ol>
+<li><p><strong>内容感知分块</strong>：</p>
+
+<ul>
+<li>使用NLP模型检测语义边界（如BERT句子嵌入）</li>
+<li>案例：spaCy的句子分割+语义相似度聚类</li>
+</ul></li>
+<li><p><strong>层次化分块</strong>：</p>
+
+<ul>
+<li>先按章节分割，再对每章分块</li>
+<li>适合学术论文等结构化文档</li>
+</ul></li>
+<li><p><strong>动态分块</strong>：</p>
+
+<ul>
+<li>根据查询动态调整分块大小</li>
+<li>如检索时合并相邻相关chunks</li>
+</ul></li>
+<li><p><strong>多粒度分块</strong>：</p>
+
+<ul>
+<li>同时生成不同粒度的chunks（段落级/句子级）</li>
+<li>检索时混合使用</li>
+</ul></li>
+</ol>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>评估指标：chunk召回率、信息完整性评分</li>
+<li>最新进展：LLM辅助分块（如用GPT判断分割点）</li>
+<li>特殊类型处理：PDF表格解析、Markdown代码块保留</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 使用语义分块示例（需安装sentence-transformers）</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sentence_transformers</span><span class="w"> </span><span class="kn">import</span> <span class="n">SentenceTransformer</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.cluster</span><span class="w"> </span><span class="kn">import</span> <span class="n">AgglomerativeClustering</span>
+
+<span class="n">model</span> <span class="o">=</span> <span class="n">SentenceTransformer</span><span class="p">(</span><span class="s1">&#39;paraphrase-MiniLM-L6-v2&#39;</span><span class="p">)</span>
+<span class="n">sentences</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;sentence1&quot;</span><span class="p">,</span> <span class="s2">&quot;sentence2&quot;</span><span class="o">...</span><span class="p">]</span>  <span class="c1"># 初步句子分割</span>
+<span class="n">embeddings</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="n">sentences</span><span class="p">)</span>
+
+<span class="c1"># 基于嵌入相似度聚类</span>
+<span class="n">cluster</span> <span class="o">=</span> <span class="n">AgglomerativeClustering</span><span class="p">(</span><span class="n">n_clusters</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> 
+                                <span class="n">affinity</span><span class="o">=</span><span class="s1">&#39;cosine&#39;</span><span class="p">,</span>
+                                <span class="n">linkage</span><span class="o">=</span><span class="s1">&#39;complete&#39;</span><span class="p">,</span>
+                                <span class="n">distance_threshold</span><span class="o">=</span><span class="mf">0.6</span><span class="p">)</span>
+<span class="n">clusters</span> <span class="o">=</span> <span class="n">cluster</span><span class="o">.</span><span class="n">fit_predict</span><span class="p">(</span><span class="n">embeddings</span><span class="p">)</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>分类说明：传统方法 vs 基于模型的方法</li>
+<li>强调场景适配：技术文档/法律合同/对话记录的不同需求</li>
+<li>提及评估：可通过人工检查或检索效果反推分块质量</li>
+</ul>
+
+<p>simple_answer: "除了基础分块方法，我还了解一些进阶策略：比如用BERT等模型做语义分块，能更好保持话题连贯性；或者层次化分块处理结构化文档；最新的动态分块还能根据查询调整chunk大小。实际选择时需要考虑文档类型，比如法律合同需要严格按条款分割，而技术讨论可能更适合话题聚类。"
+}</p>
+
+<p>{
+'question': '24：你对ragflow的了解',
+'response': '## 1. 问题拆解与考察核心
+此题考察对RAG技术生态的跟踪程度，重点评估：
+- 是否了解主流RAG框架的最新发展
+- 能否对比不同解决方案的优劣
+- 对技术选型的思考深度</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>RAGflow核心信息（截至2024年7月）</h3>
+
+<ol>
+<li><p><strong>基本定位</strong>：</p>
+
+<ul>
+<li>深度求索（DeepSeek）团队开源的RAG开发框架</li>
+<li>特色：面向生产环境的全流程解决方案</li>
+</ul></li>
+<li><p><strong>关键特性</strong>：</p>
+
+<ul>
+<li>智能分块：内置基于LLM的语义分割</li>
+<li>混合检索：结合稠密检索+关键词检索+向量相似度</li>
+<li>流程可视化：支持调试检索增强的全过程</li>
+<li>评估体系：包含chunk质量/检索相关性等多维度指标</li>
+</ul></li>
+<li><p><strong>竞品对比</strong>：</p>
+
+<ul>
+<li>vs LangChain：更强调端到端pipeline而非灵活性</li>
+<li>vs LlamaIndex：提供更完善的企业级功能</li>
+</ul></li>
+</ol>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>最新动态：2024年Q2发布v1.0稳定版，新增多模态RAG支持</li>
+<li>典型用户：国内金融/法律领域企业</li>
+<li>技术栈：Python为主，部分高性能组件用Rust实现</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 伪代码示例（实际API可能不同）</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ragflow</span><span class="w"> </span><span class="kn">import</span> <span class="n">RAGPipeline</span>
+
+<span class="n">pipeline</span> <span class="o">=</span> <span class="n">RAGPipeline</span><span class="o">.</span><span class="n">load_from_dir</span><span class="p">(</span><span class="s2">&quot;legal_docs/&quot;</span><span class="p">)</span>
+<span class="n">pipeline</span><span class="o">.</span><span class="n">set_retriever</span><span class="p">(</span><span class="n">hybrid</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>  <span class="c1"># 启用混合检索</span>
+<span class="n">result</span> <span class="o">=</span> <span class="n">pipeline</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="s2">&quot;合同解除条款有哪些？&quot;</span><span class="p">)</span>
+
+<span class="c1"># 查看检索过程</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">retrieved_chunks</span><span class="p">)</span>  
+<span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">retrieval_scores</span><span class="p">)</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>定位清晰：强调其"生产就绪"的特点</li>
+<li>客观评价：适合企业级应用但学习曲线较陡</li>
+<li>结合趋势：提及RAG工具链的标准化趋势</li>
+</ul>
+
+<p>simple_answer: "RAGflow是深度求索推出的企业级RAG框架，我关注到它最新1.0版本强化了混合检索和可视化调试能力。相比LangChain更侧重开箱即用的解决方案，比如内置了智能分块和全面的评估指标。目前看到不少金融客户在用，特别适合需要稳定生产部署的场景。"
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

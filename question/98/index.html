@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">公司的情况：rag项目已经完成，现在主要做agent相关的项目"
+"1.介绍一下RAG</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '介绍一下RAG',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察对检索增强生成（RAG）技术的理解。面试官想评估：
+- 你是否掌握RAG的基本概念和工作原理。
+- 你能否解释RAG如何结合检索和生成模型提升效果。
+- 你对RAG的最新发展和实际应用是否了解。</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>RAG（Retrieval-Augmented Generation，检索增强生成）是一种结合信息检索和文本生成的技术。它通过从外部知识库中检索相关文档，然后结合这些文档生成更准确、更相关的回答。通俗来说，RAG让模型在生成答案前先“查资料”，从而避免生成虚假信息（幻觉问题）。</p>
+
+<h3>底层原理</h3>
+
+<p>RAG的工作原理：
+1. <strong>检索阶段</strong>：给定一个问题或输入，RAG首先使用检索模型（如BM25、Dense Retrieval）从大型文档库中找到最相关的文档片段。
+2. <strong>生成阶段</strong>：检索到的文档和原始问题一起输入生成模型（如GPT、T5），生成最终回答。生成模型会综合检索到的信息和自身知识生成回答。
+3. <strong>为什么有效</strong>：传统生成模型依赖预训练时的知识，容易过时或产生幻觉。RAG通过动态检索最新或特定领域的文档，显著提升生成内容的准确性和时效性。</p>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li><strong>最新发展</strong>：当前RAG技术正朝着多模态（结合文本、图像等）、端到端训练（联合优化检索和生成模型）和高效检索（如向量数据库）方向发展。</li>
+<li><strong>常见追问</strong>：RAG与微调（Fine-tuning）的区别（RAG动态扩展知识，微调调整模型参数）、RAG的局限性（检索质量依赖外部知识库）。</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 示例：使用Hugging Face库实现简单RAG</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">transformers</span><span class="w"> </span><span class="kn">import</span> <span class="n">RagTokenizer</span><span class="p">,</span> <span class="n">RagRetriever</span><span class="p">,</span> <span class="n">RagSequenceForGeneration</span>
+
+<span class="c1"># 初始化RAG模型</span>
+<span class="n">tokenizer</span> <span class="o">=</span> <span class="n">RagTokenizer</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span><span class="s2">&quot;facebook/rag-sequence-nq&quot;</span><span class="p">)</span>
+<span class="n">retriever</span> <span class="o">=</span> <span class="n">RagRetriever</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span><span class="s2">&quot;facebook/rag-sequence-nq&quot;</span><span class="p">,</span> <span class="n">index_name</span><span class="o">=</span><span class="s2">&quot;exact&quot;</span><span class="p">)</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">RagSequenceForGeneration</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span><span class="s2">&quot;facebook/rag-sequence-nq&quot;</span><span class="p">,</span> <span class="n">retriever</span><span class="o">=</span><span class="n">retriever</span><span class="p">)</span>
+
+<span class="c1"># 输入问题</span>
+<span class="n">input_dict</span> <span class="o">=</span> <span class="n">tokenizer</span><span class="o">.</span><span class="n">prepare_seq2seq_batch</span><span class="p">(</span><span class="s2">&quot;What is the capital of France?&quot;</span><span class="p">,</span> <span class="n">return_tensors</span><span class="o">=</span><span class="s2">&quot;pt&quot;</span><span class="p">)</span>
+
+<span class="c1"># 生成回答</span>
+<span class="n">generated</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">generate</span><span class="p">(</span><span class="n">input_ids</span><span class="o">=</span><span class="n">input_dict</span><span class="p">[</span><span class="s2">&quot;input_ids&quot;</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">tokenizer</span><span class="o">.</span><span class="n">batch_decode</span><span class="p">(</span><span class="n">generated</span><span class="p">,</span> <span class="n">skip_special_tokens</span><span class="o">=</span><span class="kc">True</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
+</code></pre>
+</div>
+
+<p>工程场景：RAG广泛应用于问答系统、客服机器人和知识密集型任务。例如，企业可用RAG构建基于内部文档的智能助手。</p>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>答题框架：先定义RAG（What），再解释其工作原理（How），然后说明优势（Why），最后举例应用。</li>
+<li>注意事项：强调RAG解决的核心问题（幻觉、知识更新），准备对比纯生成模型的优缺点。',
+'simple_answer': '"面试官您好，RAG是检索增强生成技术，它让模型在生成答案前先从外部知识库检索相关信息，从而生成更准确、更可靠的回答。比如，回答一个问题时，RAG会先查找相关文档，再结合这些文档生成答案，这比单纯依赖模型记忆更靠谱。现在RAG正结合向量数据库等技术，成为企业知识管理的重要工具。"'
+}</li>
+</ul>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

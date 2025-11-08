@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">4.意图识别是怎么做的
+5.四种检索策略
+6.mlivus向量数据库的作用</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '4.意图识别是怎么做的',
+'response': '## 1. 问题拆解与考察核心
+这道题考察对自然语言处理（NLP）中意图识别技术的理解。面试官想评估：
+- 你是否掌握意图识别的基本流程和核心技术。
+- 你能否解释不同方法（规则、机器学习、深度学习）的优缺点。
+- 你对实际应用场景（如对话系统、搜索推荐）的关联知识是否了解。</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>意图识别（Intent Recognition）是NLP中的一项任务，旨在理解用户输入（如文本或语音）背后的目的或意图。例如，用户说“明天北京的天气怎么样？”，意图是“查询天气”。</p>
+
+<h3>底层原理</h3>
+
+<p>意图识别的实现方法：
+1. <strong>基于规则的方法</strong>：
+   - 使用预定义的规则或模板匹配用户输入。
+   - 例如，如果输入包含“天气”和“？”，则识别为“查询天气”意图。
+   - 优点：简单、可控；缺点：泛化能力差，难以覆盖复杂场景。</p>
+
+<ol start="2">
+<li><p><strong>基于机器学习的方法</strong>：</p>
+
+<ul>
+<li>使用传统机器学习模型（如SVM、随机森林）对输入文本进行分类。</li>
+<li>需要手工提取特征（如词频、TF-IDF）。</li>
+<li>优点：比规则方法更灵活；缺点：特征工程依赖经验。</li>
+</ul></li>
+<li><p><strong>基于深度学习的方法</strong>：</p>
+
+<ul>
+<li>使用神经网络（如BERT、LSTM）自动学习文本特征和意图分类。</li>
+<li>通常需要大量标注数据。</li>
+<li>优点：性能高，泛化能力强；缺点：计算资源需求大，可解释性差。</li>
+</ul></li>
+</ol>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>多意图识别：处理用户输入中包含多个意图的情况。</li>
+<li>领域适应：将预训练模型（如BERT）迁移到特定领域（如医疗、金融）。</li>
+<li>常见追问：如何处理意图识别中的歧义性？如何解决数据不平衡问题？</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 示例：使用BERT进行意图识别的简化代码（基于Hugging Face库）</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">transformers</span><span class="w"> </span><span class="kn">import</span> <span class="n">BertTokenizer</span><span class="p">,</span> <span class="n">BertForSequenceClassification</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+
+<span class="c1"># 加载预训练模型和分词器</span>
+<span class="n">tokenizer</span> <span class="o">=</span> <span class="n">BertTokenizer</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span><span class="s1">&#39;bert-base-uncased&#39;</span><span class="p">)</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">BertForSequenceClassification</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span><span class="s1">&#39;bert-base-uncased&#39;</span><span class="p">,</span> <span class="n">num_labels</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>  <span class="c1"># 假设有5种意图</span>
+
+<span class="c1"># 输入文本</span>
+<span class="n">text</span> <span class="o">=</span> <span class="s2">&quot;What is the weather tomorrow in Beijing?&quot;</span>
+<span class="n">inputs</span> <span class="o">=</span> <span class="n">tokenizer</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">return_tensors</span><span class="o">=</span><span class="s2">&quot;pt&quot;</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">truncation</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="c1"># 预测意图</span>
+<span class="n">outputs</span> <span class="o">=</span> <span class="n">model</span><span class="p">(</span><span class="o">**</span><span class="n">inputs</span><span class="p">)</span>
+<span class="n">predicted_intent</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="n">outputs</span><span class="o">.</span><span class="n">logits</span><span class="p">,</span> <span class="n">dim</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Predicted intent: </span><span class="si">{</span><span class="n">predicted_intent</span><span class="o">.</span><span class="n">item</span><span class="p">()</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>答题框架：先定义意图识别（What），再介绍不同方法（How），最后对比优缺点（Why）。</li>
+<li>注意事项：强调实际应用场景，如对话系统（如Siri、小爱同学）中的意图识别。</li>
+</ul>
+
+<h2>5. 口语化总结（simple_answer）</h2>
+
+<p>"意图识别就是理解用户想干什么，比如问天气或订餐厅。简单的话可以用规则匹配，但更常用的是机器学习或深度学习模型，比如BERT。深度学习方法效果最好，但需要大量数据和算力。实际应用中，还要考虑多意图和领域适应问题。"'
+}</p>
+
+<p>{
+'question': '5.四种检索策略',
+'response': '## 1. 问题拆解与考察核心
+这道题考察对信息检索技术的理解。面试官想评估：
+- 你是否掌握常见的检索策略及其适用场景。
+- 你能否解释不同策略的优缺点。
+- 你对实际应用（如搜索引擎、推荐系统）的关联知识是否了解。</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>检索策略是指在大量数据中快速找到相关信息的算法或方法。以下是四种常见策略：</p>
+
+<h3>底层原理</h3>
+
+<ol>
+<li><p><strong>精确匹配（Exact Match）</strong>：</p>
+
+<ul>
+<li>严格匹配查询词和文档中的词。</li>
+<li>例如，SQL中的<code>WHERE column = value</code>。</li>
+<li>优点：简单、高效；缺点：灵活性差，无法处理近义词或拼写错误。</li>
+</ul></li>
+<li><p><strong>模糊匹配（Fuzzy Match）</strong>：</p>
+
+<ul>
+<li>允许部分匹配，如编辑距离（Levenshtein Distance）或正则表达式。</li>
+<li>例如，搜索“color”也能匹配“colour”。</li>
+<li>优点：容错能力强；缺点：计算成本高，可能召回无关结果。</li>
+</ul></li>
+<li><p><strong>向量检索（Vector Search）</strong>：</p>
+
+<ul>
+<li>将查询和文档表示为向量，通过相似度（如余弦相似度）检索。</li>
+<li>常用于语义搜索，如基于BERT的嵌入。</li>
+<li>优点：捕捉语义相似性；缺点：需要预训练模型，计算资源需求大。</li>
+</ul></li>
+<li><p><strong>混合检索（Hybrid Search）</strong>：</p>
+
+<ul>
+<li>结合多种策略（如关键词+向量）进行检索。</li>
+<li>例如，Elasticsearch的BM25 + 向量检索。</li>
+<li>优点：兼顾精度和召回率；缺点：系统复杂度高。</li>
+</ul></li>
+</ol>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>倒排索引：加速关键词检索的数据结构。</li>
+<li>重排序（Re-ranking）：对初步检索结果进一步优化。</li>
+<li>常见追问：如何权衡检索速度和精度？如何处理长尾查询？</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 示例：使用FAISS进行向量检索的简化代码</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">faiss</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="c1"># 生成随机向量（假设已有文档嵌入）</span>
+<span class="n">d</span> <span class="o">=</span> <span class="mi">64</span>  <span class="c1"># 向量维度</span>
+<span class="n">nb</span> <span class="o">=</span> <span class="mi">1000</span>  <span class="c1"># 文档数量</span>
+<span class="n">xb</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">random</span><span class="p">((</span><span class="n">nb</span><span class="p">,</span> <span class="n">d</span><span class="p">))</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="s1">&#39;float32&#39;</span><span class="p">)</span>
+
+<span class="c1"># 构建索引</span>
+<span class="n">index</span> <span class="o">=</span> <span class="n">faiss</span><span class="o">.</span><span class="n">IndexFlatL2</span><span class="p">(</span><span class="n">d</span><span class="p">)</span>
+<span class="n">index</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">xb</span><span class="p">)</span>
+
+<span class="c1"># 查询向量</span>
+<span class="n">xq</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">random</span><span class="p">((</span><span class="mi">1</span><span class="p">,</span> <span class="n">d</span><span class="p">))</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="s1">&#39;float32&#39;</span><span class="p">)</span>
+<span class="n">k</span> <span class="o">=</span> <span class="mi">5</span>  <span class="c1"># 返回top 5</span>
+<span class="n">D</span><span class="p">,</span> <span class="n">I</span> <span class="o">=</span> <span class="n">index</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="n">xq</span><span class="p">,</span> <span class="n">k</span><span class="p">)</span>  <span class="c1"># D是距离，I是索引</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Top 5 results: </span><span class="si">{</span><span class="n">I</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>答题框架：先分类介绍策略（What），再对比优缺点（Why），最后举例说明应用场景（How）。</li>
+<li>注意事项：强调实际系统中常使用混合检索（如搜索引擎）。</li>
+</ul>
+
+<h2>5. 口语化总结（simple_answer）</h2>
+
+<p>"常见的检索策略有四种：精确匹配（完全一致）、模糊匹配（允许误差）、向量检索（语义相似）和混合检索（结合多种）。比如搜索引擎会用混合检索，既看关键词也看语义。选哪种策略要看场景，比如精确匹配适合数据库查询，向量检索适合推荐系统。"'
+}</p>
+
+<p>{
+'question': '6.mlivus向量数据库的作用',
+'response': '## 1. 问题拆解与考察核心
+这道题考察对向量数据库的理解。面试官想评估：
+- 你是否掌握向量数据库的核心功能和应用场景。
+- 你能否解释Milvus与其他数据库（如关系型数据库）的区别。
+- 你对实际应用（如推荐系统、图像搜索）的关联知识是否了解。</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>Milvus是一款开源的向量数据库，专为高效存储和检索向量数据设计。它支持多种索引类型（如IVF、HNSW）和相似度计算（如L2、内积）。</p>
+
+<h3>底层原理</h3>
+
+<p>Milvus的核心作用：
+1. <strong>高效向量检索</strong>：
+   - 支持近似最近邻搜索（ANN），适合大规模高维向量。
+   - 例如，在百万级向量中快速找到最相似的Top-K结果。</p>
+
+<ol start="2">
+<li><p><strong>多模态支持</strong>：</p>
+
+<ul>
+<li>可处理文本、图像、视频等嵌入向量。</li>
+<li>例如，用CLIP模型将图像和文本映射到同一空间进行跨模态检索。</li>
+</ul></li>
+<li><p><strong>分布式架构</strong>：</p>
+
+<ul>
+<li>支持水平扩展，适合高并发场景。</li>
+<li>例如，电商平台同时处理数千用户的推荐请求。</li>
+</ul></li>
+<li><p><strong>实时更新</strong>：</p>
+
+<ul>
+<li>支持动态增删改查，适合在线服务。</li>
+<li>例如，新闻推荐系统实时更新用户兴趣向量。</li>
+</ul></li>
+</ol>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>与其他数据库对比：传统数据库（如MySQL）擅长结构化数据，Milvus擅长非结构化数据的向量表示。</li>
+<li>常见索引类型：IVF（倒排文件）、HNSW（分层导航小世界）、PQ（乘积量化）。</li>
+<li>常见追问：如何选择索引类型？如何处理高维向量的“维度灾难”？</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 示例：使用Milvus进行向量检索的简化代码</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pymilvus</span><span class="w"> </span><span class="kn">import</span> <span class="n">connections</span><span class="p">,</span> <span class="n">Collection</span>
+
+<span class="c1"># 连接Milvus</span>
+<span class="n">connections</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="s2">&quot;default&quot;</span><span class="p">,</span> <span class="n">host</span><span class="o">=</span><span class="s2">&quot;localhost&quot;</span><span class="p">,</span> <span class="n">port</span><span class="o">=</span><span class="s2">&quot;19530&quot;</span><span class="p">)</span>
+
+<span class="c1"># 加载集合</span>
+<span class="n">collection</span> <span class="o">=</span> <span class="n">Collection</span><span class="p">(</span><span class="s2">&quot;example_collection&quot;</span><span class="p">)</span>
+
+<span class="c1"># 搜索向量</span>
+<span class="n">search_params</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;metric_type&quot;</span><span class="p">:</span> <span class="s2">&quot;L2&quot;</span><span class="p">,</span> <span class="s2">&quot;params&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;nprobe&quot;</span><span class="p">:</span> <span class="mi">10</span><span class="p">}}</span>
+<span class="n">results</span> <span class="o">=</span> <span class="n">collection</span><span class="o">.</span><span class="n">search</span><span class="p">(</span>
+    <span class="n">data</span><span class="o">=</span><span class="p">[[</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">,</span> <span class="o">...</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">]],</span>  <span class="c1"># 查询向量</span>
+    <span class="n">anns_field</span><span class="o">=</span><span class="s2">&quot;embedding&quot;</span><span class="p">,</span>  <span class="c1"># 向量字段名</span>
+    <span class="n">param</span><span class="o">=</span><span class="n">search_params</span><span class="p">,</span>
+    <span class="n">limit</span><span class="o">=</span><span class="mi">5</span>  <span class="c1"># 返回top 5</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Search results: </span><span class="si">{</span><span class="n">results</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>答题框架：先定义Milvus（What），再说明核心功能（How），最后举例应用场景（Why）。</li>
+<li>注意事项：强调Milvus在AI场景（如推荐、搜索）中的不可替代性。</li>
+</ul>
+
+<h2>5. 口语化总结（simple_answer）</h2>
+
+<p>"Milvus是专门存和查向量数据的数据库，比如BERT生成的文本向量或ResNet生成的图像向量。它比传统数据库更适合AI场景，能快速找到相似内容，比如推荐相似商品或搜索相关图片。它还支持分布式和实时更新，适合大规模在线服务。"'
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

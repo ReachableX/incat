@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">11、你在做文本分块的时候是怎么做的？
+12、说一下第二个项目</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '你在做文本分块的时候是怎么做的？',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察候选人在NLP预处理阶段的工程能力，面试官关注：
+- 对文本分块（Text Chunking）核心需求的理解（如处理长文本、上下文保留）
+- 分块策略的选择依据和权衡能力
+- 对实际业务场景的适配经验（如法律合同、客服对话等）</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>文本分块是将长文本分割为语义连贯的短片段的过程，常用于：
+- 大语言模型（LLM）输入长度限制（如GPT-4的32k tokens）
+- 检索增强生成（RAG）中的文档预处理
+- 降低计算复杂度并保持上下文关联性</p>
+
+<h3>底层原理</h3>
+
+<p>主流分块方法及选择逻辑：
+1. <strong>固定长度分块</strong>：
+   - 实现：按字符/token数均分（如每512 tokens）
+   - 优点：简单高效，适合规则文本
+   - 缺点：可能切断句子/段落语义</p>
+
+<ol start="2">
+<li><p><strong>滑动窗口分块</strong>：</p>
+
+<ul>
+<li>实现：设置重叠区域（如窗口512 tokens，重叠128 tokens）</li>
+<li>优点：保留上下文连续性</li>
+<li>缺点：计算量增加</li>
+</ul></li>
+<li><p><strong>语义分块</strong>：</p>
+
+<ul>
+<li>实现：用句子分割器（spaCy/NLTK）后按段落/标点合并</li>
+<li>优点：保持语义完整性</li>
+<li>缺点：需处理复杂文档结构</li>
+</ul></li>
+<li><p><strong>动态分块</strong>：</p>
+
+<ul>
+<li>实现：基于嵌入相似度（如相邻句子cosine&lt;阈值时分割）</li>
+<li>优点：自适应内容变化</li>
+<li>缺点：计算成本高</li>
+</ul></li>
+</ol>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li><strong>分块大小权衡</strong>：过小丢失上下文，过大影响模型效果（建议参考模型窗口的50-75%）</li>
+<li><strong>特殊场景处理</strong>：
+<ul>
+<li>代码文件：按函数/类分块</li>
+<li>对话数据：按说话人分块</li>
+</ul></li>
+<li><strong>评估指标</strong>：可通过下游任务（如问答准确率）反推分块效果</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 使用LangChain实现语义分块示例</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">langchain.text_splitter</span><span class="w"> </span><span class="kn">import</span> <span class="n">RecursiveCharacterTextSplitter</span>
+
+<span class="n">text_splitter</span> <span class="o">=</span> <span class="n">RecursiveCharacterTextSplitter</span><span class="p">(</span>
+    <span class="n">chunk_size</span><span class="o">=</span><span class="mi">500</span><span class="p">,</span>  <span class="c1"># 目标块大小</span>
+    <span class="n">chunk_overlap</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span>  <span class="c1"># 重叠区域</span>
+    <span class="n">separators</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;</span><span class="se">\n\n</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;。&quot;</span><span class="p">,</span> <span class="s2">&quot;？&quot;</span><span class="p">,</span> <span class="s2">&quot;！&quot;</span><span class="p">,</span> <span class="s2">&quot;?&quot;</span><span class="p">,</span> <span class="s2">&quot;!&quot;</span><span class="p">],</span>  <span class="c1"># 优先按段落/句子分割</span>
+    <span class="n">length_function</span><span class="o">=</span><span class="nb">len</span>  <span class="c1"># 按字符计数（实际生产建议用tokenizer）</span>
+<span class="p">)</span>
+
+<span class="n">long_text</span> <span class="o">=</span> <span class="s2">&quot;这里是需要分割的长文本内容...&quot;</span>  <span class="c1"># 实际业务中可能是PDF/HTML解析结果</span>
+<span class="n">chunks</span> <span class="o">=</span> <span class="n">text_splitter</span><span class="o">.</span><span class="n">split_text</span><span class="p">(</span><span class="n">long_text</span><span class="p">)</span>
+
+<span class="c1"># 输出示例</span>
+<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">chunk</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">chunks</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Chunk </span><span class="si">{</span><span class="n">i</span><span class="o">+</span><span class="mi">1</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">chunk</span><span class="p">[:</span><span class="mi">50</span><span class="p">]</span><span class="si">}</span><span class="s2">...&quot;</span><span class="p">)</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>回答框架：先说明业务场景→选择的分块方法→具体实现→效果验证</li>
+<li>加分项：提及处理过的特殊案例（如含表格的PDF）或性能优化（如并行分块）</li>
+<li>避坑：避免只说理论，需结合代码/工具链说明',
+'simple_answer': '"在实际项目中，我会根据文本类型选择分块策略。比如处理技术文档时，先用spaCy分割句子，然后按段落合并成500字左右的块，并保留10%的重叠区域。对于合同类文件，则会优先按条款分割。过程中会测试不同分块大小对下游任务的影响，最终选择效果最优的方案。最近在处理客服对话时，还特别添加了按说话人分块的逻辑。"'
+}</li>
+</ul>
+
+<p>{
+'question': '说一下第二个项目',
+'response': '## 1. 问题拆解与考察核心
+面试官通过此问题评估：
+- 项目复杂度和技术深度（是否涉及前沿技术栈）
+- 候选人的工程落地能力（从需求到上线的全流程）
+- 技术选型合理性及问题解决能力</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>项目背景</h3>
+
+<p><strong>智能客服知识库优化系统</strong>（2023.03-2023.12）
+- 需求背景：某银行客服中心知识库文档分散，人工维护成本高
+- 核心目标：通过AI实现知识自动归集与智能检索
+- 技术指标：问答准确率提升40%，响应时间&lt;2秒</p>
+
+<h3>技术实现</h3>
+
+<ol>
+<li><p><strong>文档处理流水线</strong>：</p>
+
+<ul>
+<li>使用Unstructured库解析PDF/PPT/HTML等多格式文档</li>
+<li>采用混合分块策略（技术文档按章节，FAQ按问答对）</li>
+<li>基于BERT-wwm构建语义索引</li>
+</ul></li>
+<li><p><strong>检索增强生成（RAG）</strong>：</p>
+
+<ul>
+<li>向量数据库：Milvus（200万条记录，p99延迟1.3s）</li>
+<li>检索策略：BM25+向量混合检索（权重0.3:0.7）</li>
+<li>大模型：微调后的ChatGLM3-6B（业务领域准确率92%）</li>
+</ul></li>
+<li><p><strong>工程优化</strong>：</p>
+
+<ul>
+<li>异步处理框架：Celery+Redis实现文档解析队列</li>
+<li>缓存机制：高频问题答案Redis缓存（命中率68%）</li>
+<li>监控系统：Prometheus+Grafana监控API性能</li>
+</ul></li>
+</ol>
+
+<h3>延伸价值</h3>
+
+<ul>
+<li>业务效果：减少70%人工标注工作量</li>
+<li>技术沉淀：
+<ul>
+<li>构建银行业务术语增强的BERT模型（F1提升15%）</li>
+<li>开发文档质量检测工具（自动识别过期内容）</li>
+</ul></li>
+</ul>
+
+<h2>3. 实践亮点</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 混合检索核心代码示例</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pymilvus</span><span class="w"> </span><span class="kn">import</span> <span class="n">Collection</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">rank_bm25</span><span class="w"> </span><span class="kn">import</span> <span class="n">BM25Okapi</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">HybridRetriever</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">milvus_collection</span><span class="p">,</span> <span class="n">bm25_tokenizer</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">vector_db</span> <span class="o">=</span> <span class="n">milvus_collection</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">bm25</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">tokenize</span> <span class="o">=</span> <span class="n">bm25_tokenizer</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">build_bm25</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">corpus</span><span class="p">):</span>
+        <span class="c1"># 初始化BM25索引</span>
+        <span class="n">tokenized_corpus</span> <span class="o">=</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">tokenize</span><span class="p">(</span><span class="n">doc</span><span class="p">)</span> <span class="k">for</span> <span class="n">doc</span> <span class="ow">in</span> <span class="n">corpus</span><span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">bm25</span> <span class="o">=</span> <span class="n">BM25Okapi</span><span class="p">(</span><span class="n">tokenized_corpus</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">search</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">query</span><span class="p">,</span> <span class="n">top_k</span><span class="o">=</span><span class="mi">5</span><span class="p">):</span>
+        <span class="c1"># 向量检索</span>
+        <span class="n">vector_results</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">vector_db</span><span class="o">.</span><span class="n">search</span><span class="p">(</span>
+            <span class="n">data</span><span class="o">=</span><span class="p">[</span><span class="n">get_embedding</span><span class="p">(</span><span class="n">query</span><span class="p">)],</span>
+            <span class="n">limit</span><span class="o">=</span><span class="n">top_k</span><span class="o">*</span><span class="mi">2</span>  <span class="c1"># 扩大召回范围</span>
+        <span class="p">)</span>
+
+        <span class="c1"># BM25检索</span>
+        <span class="n">bm25_scores</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">bm25</span><span class="o">.</span><span class="n">get_scores</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">tokenize</span><span class="p">(</span><span class="n">query</span><span class="p">))</span>
+        <span class="n">bm25_results</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argsort</span><span class="p">(</span><span class="n">bm25_scores</span><span class="p">)[</span><span class="o">-</span><span class="n">top_k</span><span class="o">*</span><span class="mi">2</span><span class="p">:]</span>
+
+        <span class="c1"># 混合排序</span>
+        <span class="n">combined</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_rerank</span><span class="p">(</span><span class="n">vector_results</span><span class="p">,</span> <span class="n">bm25_results</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">combined</span><span class="p">[:</span><span class="n">top_k</span><span class="p">]</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>叙述框架：背景→技术方案→个人贡献→量化结果</li>
+<li>突出点：技术选型对比（如Milvus vs FAISS）、遇到的挑战（如PDF表格解析）</li>
+<li>数据支撑：关键指标需具体（如QPS从50提升到200）',
+'simple_answer': '"第二个项目是某银行的智能客服升级，我负责搭建基于RAG的知识库系统。通过混合分块策略处理多格式文档，用Milvus和BM25实现混合检索，最终问答准确率从63%提升到92%。我特别优化了技术文档的解析逻辑，解决了PDF表格内容丢失的问题，这个改进使相关问题的回答准确率提高了28%。系统上线后节省了每年200万的人工成本。"'
+}</li>
+</ul>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

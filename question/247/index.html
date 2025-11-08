@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">7. ReRanker怎么打分？
+8. 如何自己用Python写装饰器</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '7. ReRanker怎么打分？',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察对信息检索和推荐系统中重排序（ReRanking）技术的理解。面试官想评估：
+- 你是否了解ReRanker的基本概念和常见应用场景。
+- 你能否解释ReRanker的打分机制，包括特征提取和模型选择。
+- 你对实际工程实现（如深度学习模型的应用）是否有经验。</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>ReRanker（重排序器）是信息检索和推荐系统中的关键组件，用于对初步检索或推荐的结果进行二次排序，以提升最终结果的相关性和多样性。通俗来说，ReRanker就像是一个“精修师”，对初步筛选出的结果进行更细致的打分和排序。</p>
+
+<h3>底层原理</h3>
+
+<p>ReRanker的打分机制通常包括以下几个步骤：
+1. <strong>特征提取</strong>：从候选结果中提取多种特征，如文本相关性、用户历史行为、上下文信息等。
+2. <strong>模型选择</strong>：使用机器学习或深度学习模型对特征进行打分。常见模型包括：
+   - 传统模型：LambdaMART、RankNet等学习排序（Learning to Rank, LTR）模型。
+   - 深度学习模型：BERT、Transformer等预训练模型，用于捕捉更复杂的语义关系。
+3. <strong>打分计算</strong>：模型根据提取的特征计算每个候选结果的得分，得分越高表示相关性或优先级越高。
+4. <strong>排序调整</strong>：根据得分对候选结果进行重新排序，可能还会考虑多样性、新颖性等额外因素。</p>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li><strong>特征工程</strong>：ReRanker的效果很大程度上依赖于特征的选择和提取。常见的特征包括：
+<ul>
+<li>文本特征：TF-IDF、BM25、词向量相似度等。</li>
+<li>用户特征：用户历史点击、停留时间、偏好标签等。</li>
+<li>上下文特征：时间、地点、设备等。</li>
+</ul></li>
+<li><strong>模型优化</strong>：ReRanker的模型可以通过在线学习（Online Learning）不断优化，以适应动态变化的用户行为和数据分布。</li>
+<li><strong>常见追问</strong>：ReRanker与粗排（Candidate Generation）的区别、如何平衡相关性和多样性、实际应用中的性能优化（如延迟和吞吐量）。</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 示例：使用LambdaMART模型进行ReRanking（基于LightGBM）</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">lightgbm</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">lgb</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="c1"># 假设我们有一组候选结果和对应的特征</span>
+<span class="n">features</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span>
+    <span class="p">[</span><span class="mf">0.8</span><span class="p">,</span> <span class="mf">0.6</span><span class="p">,</span> <span class="mf">0.9</span><span class="p">],</span>  <span class="c1"># 文本相关性, 用户偏好, 上下文匹配度</span>
+    <span class="p">[</span><span class="mf">0.7</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">],</span>
+    <span class="p">[</span><span class="mf">0.9</span><span class="p">,</span> <span class="mf">0.7</span><span class="p">,</span> <span class="mf">0.7</span><span class="p">]</span>
+<span class="p">])</span>
+
+<span class="c1"># 训练数据（假设已经准备好）</span>
+<span class="n">train_data</span> <span class="o">=</span> <span class="n">lgb</span><span class="o">.</span><span class="n">Dataset</span><span class="p">(</span><span class="n">X_train</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">y_train</span><span class="p">,</span> <span class="n">group</span><span class="o">=</span><span class="n">query_groups</span><span class="p">)</span>
+
+<span class="c1"># 定义LambdaMART模型参数</span>
+<span class="n">params</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s1">&#39;objective&#39;</span><span class="p">:</span> <span class="s1">&#39;lambdarank&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;metric&#39;</span><span class="p">:</span> <span class="s1">&#39;ndcg&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;ndcg_eval_at&#39;</span><span class="p">:</span> <span class="p">[</span><span class="mi">5</span><span class="p">,</span> <span class="mi">10</span><span class="p">],</span>
+    <span class="s1">&#39;learning_rate&#39;</span><span class="p">:</span> <span class="mf">0.05</span><span class="p">,</span>
+    <span class="s1">&#39;num_leaves&#39;</span><span class="p">:</span> <span class="mi">31</span>
+<span class="p">}</span>
+
+<span class="c1"># 训练模型</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">lgb</span><span class="o">.</span><span class="n">train</span><span class="p">(</span><span class="n">params</span><span class="p">,</span> <span class="n">train_data</span><span class="p">,</span> <span class="n">num_boost_round</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>
+
+<span class="c1"># 对候选结果进行打分</span>
+<span class="n">scores</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">features</span><span class="p">)</span>
+
+<span class="c1"># 根据得分重新排序</span>
+<span class="n">sorted_indices</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argsort</span><span class="p">(</span><span class="n">scores</span><span class="p">)[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>  <span class="c1"># 降序排列</span>
+<span class="n">reordered_results</span> <span class="o">=</span> <span class="n">candidate_results</span><span class="p">[</span><span class="n">sorted_indices</span><span class="p">]</span>
+</code></pre>
+</div>
+
+<p>工程场景：ReRanker广泛应用于搜索引擎、推荐系统和广告排序中。例如，在电商平台中，ReRanker可以根据用户的实时行为（如点击、加购）对商品列表进行动态调整。</p>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>答题框架：先定义ReRanker（What），再解释其作用和重要性（Why），然后详细说明打分机制（How），最后举例说明实际应用。</li>
+<li>注意事项：强调特征工程和模型选择的关键性；准备对比不同模型（如传统模型 vs. 深度学习模型）的优缺点。</li>
+</ul>
+
+<p>',
+'simple_answer': '"面试官您好，ReRanker的打分通常分为三步：首先提取候选结果的多种特征（比如文本相关性和用户行为），然后用排序模型（如LambdaMART或BERT）计算得分，最后根据得分重新排序。比如在电商搜索中，ReRanker会结合商品标题的匹配度和用户历史点击，动态调整展示顺序，让结果更相关。"'
+}</p>
+
+<p>{
+'question': '8. 如何自己用Python写装饰器',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察对Python高级特性——装饰器的理解和实践能力。面试官想评估：
+- 你是否理解装饰器的基本概念和语法。
+- 你能否手动实现装饰器，并解释其工作原理。
+- 你对装饰器的实际应用场景是否有经验。</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>装饰器（Decorator）是Python中一种高级功能，允许在不修改原函数代码的情况下，动态地扩展函数的行为。通俗来说，装饰器就像是一个“包装纸”，可以在不改变原函数的情况下，为其添加额外的功能（如日志记录、性能测试、权限校验等）。</p>
+
+<h3>底层原理</h3>
+
+<p>装饰器的核心原理：
+1. <strong>函数是一等公民</strong>：在Python中，函数可以作为参数传递、作为返回值返回，也可以赋值给变量。
+2. <strong>闭包（Closure）</strong>：装饰器通常利用闭包来保存外部函数的变量，使得内部函数可以访问这些变量。
+3. <strong>语法糖</strong>：Python提供了<code>@decorator</code>的语法糖，使得装饰器的使用更加简洁。</p>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li><strong>带参数的装饰器</strong>：装饰器本身也可以接受参数，这时需要再嵌套一层函数。</li>
+<li><strong>类装饰器</strong>：除了函数装饰器，还可以用类实现装饰器，通过实现<code>__call__</code>方法。</li>
+<li><strong>常见追问</strong>：装饰器的执行顺序（从下往上）、如何保留原函数的元信息（使用<code>functools.wraps</code>）、装饰器的性能影响。</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 示例1：简单的函数装饰器（记录函数执行时间）</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">functools</span><span class="w"> </span><span class="kn">import</span> <span class="n">wraps</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">timing_decorator</span><span class="p">(</span><span class="n">func</span><span class="p">):</span>
+    <span class="nd">@wraps</span><span class="p">(</span><span class="n">func</span><span class="p">)</span>  <span class="c1"># 保留原函数的元信息</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">wrapper</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+        <span class="n">start_time</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="n">func</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+        <span class="n">end_time</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">func</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2"> executed in </span><span class="si">{</span><span class="n">end_time</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">start_time</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> seconds&quot;</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">result</span>
+    <span class="k">return</span> <span class="n">wrapper</span>
+
+<span class="c1"># 使用装饰器</span>
+<span class="nd">@timing_decorator</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">example_function</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+    <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+    <span class="k">return</span> <span class="s2">&quot;Done&quot;</span>
+
+<span class="c1"># 调用函数</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">example_function</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+
+<span class="c1"># 示例2：带参数的装饰器</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">repeat</span><span class="p">(</span><span class="n">num_times</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">decorator</span><span class="p">(</span><span class="n">func</span><span class="p">):</span>
+        <span class="nd">@wraps</span><span class="p">(</span><span class="n">func</span><span class="p">)</span>
+        <span class="k">def</span><span class="w"> </span><span class="nf">wrapper</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+            <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">num_times</span><span class="p">):</span>
+                <span class="n">result</span> <span class="o">=</span> <span class="n">func</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">result</span>
+        <span class="k">return</span> <span class="n">wrapper</span>
+    <span class="k">return</span> <span class="n">decorator</span>
+
+<span class="nd">@repeat</span><span class="p">(</span><span class="n">num_times</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">greet</span><span class="p">(</span><span class="n">name</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Hello, </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">!&quot;</span><span class="p">)</span>
+
+<span class="n">greet</span><span class="p">(</span><span class="s2">&quot;Alice&quot;</span><span class="p">)</span>
+
+<span class="c1"># 示例3：类装饰器</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">CountCalls</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">func</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">func</span> <span class="o">=</span> <span class="n">func</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">num_calls</span> <span class="o">=</span> <span class="mi">0</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">num_calls</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Call </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">num_calls</span><span class="si">}</span><span class="s2"> of </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">func</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">func</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+
+<span class="nd">@CountCalls</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">say_hello</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Hello!&quot;</span><span class="p">)</span>
+
+<span class="n">say_hello</span><span class="p">()</span>
+<span class="n">say_hello</span><span class="p">()</span>
+</code></pre>
+</div>
+
+<p>工程场景：装饰器广泛应用于Web框架（如Flask的路由装饰器）、日志记录、性能监控和权限校验等场景。例如，在Django中，<code>@login_required</code>装饰器用于限制只有登录用户才能访问某些视图。</p>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>答题框架：先定义装饰器（What），再解释其作用和原理（Why），然后通过代码示例展示如何实现（How），最后举例说明实际应用。</li>
+<li>注意事项：强调装饰器的灵活性和非侵入性；准备解释闭包和<code>functools.wraps</code>的作用。</li>
+</ul>
+
+<p>',
+'simple_answer': '"面试官您好，Python装饰器本质上是一个高阶函数，它接受一个函数作为参数并返回一个新的函数。比如我们可以写一个<code>@timing_decorator</code>来记录函数执行时间：先定义外层函数接收被装饰函数，内层<code>wrapper</code>函数添加计时逻辑并调用原函数。使用时直接在目标函数上加<code>@装饰器名</code>即可。装饰器在Web框架和性能监控中非常常用。"'
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

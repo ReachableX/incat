@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">
+3.你最近会在关注哪些呢？就是大模型还有现在的 Agent，你自己最近是在哪个方向会有关注它相关的一个技术啊、或者生态啊、或者是说一些开源项目啊？</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '你最近会在关注哪些呢？就是大模型还有现在的 Agent，你自己最近是在哪个方向会有关注它相关的一个技术啊、或者生态啊、或者是说一些开源项目啊？',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察候选人对AI前沿领域的关注深度和实践方向。面试官想评估：
+- 你对大模型和Agent技术趋势的敏感度
+- 是否具备技术选型或落地的实际经验
+- 对开源生态的参与程度和技术判断力</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>当前AI领域最活跃的两个方向：
+1. <strong>大模型</strong>：参数量超过百亿的预训练模型（如GPT-4、Claude 3、Llama 3），核心突破在于：
+   - 涌现能力（Emergent Abilities）：当模型规模超过临界点后突然获得的新能力
+   - 多模态理解：同时处理文本、图像、音频等输入</p>
+
+<ol start="2">
+<li><strong>Agent</strong>：基于大模型的自主智能体，典型特征包括：
+<ul>
+<li>任务分解能力（如AutoGPT）</li>
+<li>工具调用（Tool Use）：连接API、数据库等外部系统</li>
+<li>记忆机制（如向量数据库存储历史交互）</li>
+</ul></li>
+</ol>
+
+<h3>技术关注方向</h3>
+
+<h4>大模型方向</h4>
+
+<ol>
+<li><p><strong>高效推理技术</strong>：</p>
+
+<ul>
+<li>模型量化（AWQ、GPTQ）</li>
+<li>推测解码（Speculative Decoding）</li>
+<li>最新进展：Mixtral的MoE架构实践</li>
+</ul></li>
+<li><p><strong>微调优化</strong>：</p>
+
+<ul>
+<li>LoRA及其变种（DoRA、LoRA+）</li>
+<li>低成本全参数微调（如FSDP+QLoRA）</li>
+</ul></li>
+</ol>
+
+<h4>Agent方向</h4>
+
+<ol>
+<li><p><strong>架构设计</strong>：</p>
+
+<ul>
+<li>规划（Planning）与反思（Reflection）机制</li>
+<li>多Agent协作框架（如CrewAI）</li>
+</ul></li>
+<li><p><strong>关键组件</strong>：</p>
+
+<ul>
+<li>工作记忆（Working Memory）实现</li>
+<li>工具调用标准化（OpenAI Function Calling）</li>
+</ul></li>
+</ol>
+
+<h3>生态与开源项目</h3>
+
+<h4>大模型生态</h4>
+
+<ol>
+<li><p><strong>推理框架</strong>：</p>
+
+<ul>
+<li>vLLM（连续批处理优化）</li>
+<li>TensorRT-LLM（NVIDIA官方优化）</li>
+</ul></li>
+<li><p><strong>开源模型</strong>：</p>
+
+<ul>
+<li>Mistral 7B（小模型标杆）</li>
+<li>DeepSeek系列（中文社区活跃）</li>
+</ul></li>
+</ol>
+
+<h4>Agent开源项目</h4>
+
+<ol>
+<li><p><strong>开发框架</strong>：</p>
+
+<ul>
+<li>LangChain（模块化设计）</li>
+<li>Semantic Kernel（微软多语言支持）</li>
+</ul></li>
+<li><p><strong>典型实现</strong>：</p>
+
+<ul>
+<li>AutoGPT（任务自动化先驱）</li>
+<li>ChatDev（多Agent协作案例）</li>
+</ul></li>
+</ol>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># Agent工具调用示例（基于OpenAI API）</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">openai</span><span class="w"> </span><span class="kn">import</span> <span class="n">OpenAI</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">requests</span>
+
+<span class="n">client</span> <span class="o">=</span> <span class="n">OpenAI</span><span class="p">()</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">get_weather</span><span class="p">(</span><span class="n">location</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;模拟天气查询工具&quot;&quot;&quot;</span>
+    <span class="c1"># 实际项目会连接真实API</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;Weather in </span><span class="si">{</span><span class="n">location</span><span class="si">}</span><span class="s2">: Sunny, 25°C&quot;</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">run_agent</span><span class="p">(</span><span class="n">query</span><span class="p">):</span>
+    <span class="c1"># 第一步：让模型决定是否需要调用工具</span>
+    <span class="n">response</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">chat</span><span class="o">.</span><span class="n">completions</span><span class="o">.</span><span class="n">create</span><span class="p">(</span>
+        <span class="n">model</span><span class="o">=</span><span class="s2">&quot;gpt-4&quot;</span><span class="p">,</span>
+        <span class="n">messages</span><span class="o">=</span><span class="p">[{</span><span class="s2">&quot;role&quot;</span><span class="p">:</span> <span class="s2">&quot;user&quot;</span><span class="p">,</span> <span class="s2">&quot;content&quot;</span><span class="p">:</span> <span class="n">query</span><span class="p">}],</span>
+        <span class="n">tools</span><span class="o">=</span><span class="p">[{</span>
+            <span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="s2">&quot;function&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;function&quot;</span><span class="p">:</span> <span class="p">{</span>
+                <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;get_weather&quot;</span><span class="p">,</span>
+                <span class="s2">&quot;description&quot;</span><span class="p">:</span> <span class="s2">&quot;Get weather information&quot;</span><span class="p">,</span>
+                <span class="s2">&quot;parameters&quot;</span><span class="p">:</span> <span class="p">{</span>
+                    <span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="s2">&quot;object&quot;</span><span class="p">,</span>
+                    <span class="s2">&quot;properties&quot;</span><span class="p">:</span> <span class="p">{</span>
+                        <span class="s2">&quot;location&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="s2">&quot;string&quot;</span><span class="p">}</span>
+                    <span class="p">}</span>
+                <span class="p">}</span>
+            <span class="p">}</span>
+        <span class="p">}]</span>
+    <span class="p">)</span>
+
+    <span class="c1"># 第二步：处理工具调用</span>
+    <span class="k">if</span> <span class="n">tool_call</span> <span class="o">:=</span> <span class="n">response</span><span class="o">.</span><span class="n">choices</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">message</span><span class="o">.</span><span class="n">tool_calls</span><span class="p">:</span>
+        <span class="n">function_name</span> <span class="o">=</span> <span class="n">tool_call</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">function</span><span class="o">.</span><span class="n">name</span>
+        <span class="n">args</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">tool_call</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">function</span><span class="o">.</span><span class="n">arguments</span><span class="p">)</span>
+        <span class="k">return</span> <span class="nb">globals</span><span class="p">()[</span><span class="n">function_name</span><span class="p">](</span><span class="o">**</span><span class="n">args</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">response</span><span class="o">.</span><span class="n">choices</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">message</span><span class="o">.</span><span class="n">content</span>
+
+<span class="c1"># 示例调用</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">run_agent</span><span class="p">(</span><span class="s2">&quot;今天北京天气怎么样？&quot;</span><span class="p">))</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>回答结构：技术方向→具体案例→个人实践</li>
+<li>突出亮点：选择1-2个深入点（如MoE架构优化/Agent记忆机制）</li>
+<li>避免泛泛而谈：用具体项目/数据说明（如"在xx项目中实测vLLM将吞吐提升40%"）</li>
+</ul>
+
+<h2>5. 口语化总结</h2>
+
+<p>"我最近主要关注大模型的高效推理和Agent的工程化落地。技术上特别跟踪MoE架构和工具调用标准化，比如测试Mistral 7B在消费级显卡的部署效果。开源生态方面，会参与LangChain社区讨论，实际项目中使用vLLM优化过服务吞吐。个人认为Agent要突破的关键是可靠的任务闭环能力，最近在复现ChatDev的多Agent协作机制。""
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

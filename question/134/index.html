@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">3.你会数据标注吗？怎么做的
+4.你对提示词微调了解多少（实际问的是提示词工程）</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '3.你会数据标注吗？怎么做的',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察候选人对数据预处理流程的实践经验，尤其是对AI模型训练的基础支撑能力。面试官想评估：
+- 是否理解数据标注在AI开发中的重要性
+- 是否有规范的标注流程设计能力
+- 对标注质量控制的实践经验
+- 对常见标注工具和方法的熟悉程度</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>数据标注是为原始数据添加标签或注释的过程，使机器学习模型能够理解数据的含义。就像教小孩认图时需要告诉他"这是猫"，数据标注就是给AI提供这样的"标准答案"。</p>
+
+<h3>底层原理</h3>
+
+<p>完整的标注流程包含：
+1. 需求分析：明确标注任务类型（分类/检测/分割等）和标签体系
+2. 标注规范：制定详细的标注规则文档（如目标边界如何划定）
+3. 工具选型：选择适合任务的标注工具（CVAT/Label Studio等）
+4. 人员培训：确保标注员理解规范和工具使用
+5. 质量控制：通过交叉验证、抽样检查等方式保证质量
+6. 数据增强：通过旋转/裁剪等技术扩充数据集</p>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>常见标注类型：图像分类、目标检测、语义分割、文本分类、实体识别等</li>
+<li>质量评估指标：标注一致率、与金标准对比准确率</li>
+<li>半自动标注：使用预训练模型辅助标注（如SAM模型辅助图像分割）</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<p>python</p>
+
+<h1>示例：使用Label Studio的标注配置（图像分类任务）</h1>
+
+<p>{
+  "label_config": "<View>
+    <Image name="image" value="$image"/>
+    <Choices name="class" toName="image">
+      <Choice value="cat"/>
+      <Choice value="dog"/>
+    </Choices>
+  </View>"
+}</p>
+
+<h1>数据质量检查示例</h1>
+
+<p>import pandas as pd</p>
+
+<p>def check_annotation_consistency(annotations):
+    """
+    检查多个标注员对同一样本的标注一致性
+    annotations: 包含多个标注结果的DataFrame
+    """
+    agreement = annotations.groupby('sample_id').nunique().mean()
+    return agreement</p>
+
+<p>工程场景：在自动驾驶项目中，需要标注数百万张道路图像中的车辆、行人等目标，通常采用专业标注团队+自动预标注结合的方式。</p>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>回答框架：先说明理解标注的重要性，再展示完整流程经验，最后强调质量控制</li>
+<li>加分项：提及处理过复杂标注任务或设计过标注规范</li>
+<li>避坑：不要简单回答"用过标注工具"，要体现系统性思维</li>
+</ul>
+
+<p>',
+'simple_answer': '"是的，我有数据标注的实践经验。在之前的项目中，我负责过从制定标注规范到最终质量评估的全流程。比如在图像分类任务中，我们会先明确定义每个类别的标准，然后使用Label Studio等工具进行标注，最后通过多人交叉验证确保标注质量。对于复杂任务，我们还会先用预训练模型生成初步标注，再由人工修正，这样能显著提升效率。"'
+}</p>
+
+<p>{
+'question': '4.你对提示词微调了解多少（实际问的是提示词工程）',
+'response': '## 1. 问题拆解与考察核心
+这道题考察对当前大语言模型(LLM)应用核心技术的理解。面试官想评估：
+- 是否掌握提示词工程的基本原理和方法
+- 对最新技术进展的了解程度
+- 是否有实际优化提示词的经验
+- 能否针对不同场景设计有效提示</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>提示词工程（Prompt Engineering）是通过精心设计输入文本来引导大模型产生期望输出的技术。就像与人类专家交流时，提问方式会极大影响回答质量。</p>
+
+<h3>底层原理</h3>
+
+<p>核心方法包括：
+1. 指令设计：明确任务要求（如"请用专业学术风格总结"）
+2. 上下文学习：提供少量示例（Few-shot Learning）
+3. 思维链（Chain-of-Thought）：引导模型分步推理
+4. 角色设定：赋予模型特定身份（如"你是个资深医生"）
+5. 格式控制：指定输出结构（JSON/表格等）</p>
+
+<p>最新进展（2023-2024）：
+- OpenAI的GPT-4 Turbo支持128k上下文和JSON模式
+- 微软的PromptBench框架实现自动提示优化
+- 谷歌的FLAN-T5模型展示更好的指令跟随能力</p>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>对抗性提示：防止模型输出有害内容的技术</li>
+<li>提示注入攻击：恶意修改提示词的安全问题</li>
+<li>自动提示优化：使用算法搜索最优提示词</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<p>python</p>
+
+<h1>示例：使用LangChain构建复杂提示</h1>
+
+<p>from langchain.prompts import ChatPromptTemplate</p>
+
+<h1>创建包含指令和示例的提示模板</h1>
+
+<p>prompt_template = ChatPromptTemplate.from_messages([
+    ("system", "你是个专业翻译，擅长技术文档中英互译"),
+    ("human", "将以下技术术语翻译成中文：{term}"),
+    ("ai", "AI -> 人工智能"),
+    ("human", "{input}")
+])</p>
+
+<h1>实际应用场景：客服机器人</h1>
+
+<p>good_prompt = """你是一家电商公司的客服助手，请用友好专业的语气回答用户问题。
+当前促销政策：新用户首单享9折优惠。</p>
+
+<p>用户问题：{user_query}</p>
+
+<p>回答要求：
+1. 不超过100字
+2. 包含准确的政策信息
+3. 以"亲爱的用户"开头"""</p>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>回答框架：先定义概念，再展示方法论，最后结合案例</li>
+<li>加分项：提及最新技术或量化优化效果（如"通过提示优化将准确率提升15%"）</li>
+<li>避坑：区分提示工程与模型微调（fine-tuning）的区别</li>
+</ul>
+
+<p>',
+'simple_answer': '"提示词工程是通过优化输入文本来提升大模型输出的技术。我理解其核心包括清晰的指令设计、提供示例、引导分步推理等方法。比如在客服场景中，通过明确角色设定和输出格式要求，可以显著提升回答质量。最近我也在关注自动提示优化等新技术，在实际项目中我们通过A/B测试验证不同提示词的效果差异。"'
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

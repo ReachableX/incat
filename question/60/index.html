@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">5.怎么划分父块和子块的，分的切片策略是什么策略，均等分吗，整个文章大概有多长</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '怎么划分父块和子块的，分的切片策略是什么策略，均等分吗，整个文章大概有多长',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察对文本分块（Chunking）策略的理解，特别是在处理长文本时的技术实现。面试官想评估：
+- 你是否掌握父块（Parent Chunk）和子块（Child Chunk）的划分逻辑。
+- 你能否解释常见的切片策略及其适用场景。
+- 你对实际应用中文本长度的处理是否有经验。</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<ul>
+<li><strong>父块与子块</strong>：在文本处理中，父块通常指较大的文本单元（如完整段落或章节），子块则是父块进一步分割后的较小单元（如句子或固定长度的文本片段）。这种分层结构常用于RAG（检索增强生成）等场景，既保留上下文完整性，又便于精细检索。</li>
+<li><strong>切片策略</strong>：指将长文本分割为块的规则，常见方法包括按段落、句子、固定长度或语义边界划分。</li>
+</ul>
+
+<h3>底层原理</h3>
+
+<ol>
+<li><p><strong>划分逻辑</strong>：</p>
+
+<ul>
+<li><strong>父块划分</strong>：通常基于自然结构（如Markdown标题、HTML标签）或统计特征（如段落长度）。例如，将每个章节作为父块。</li>
+<li><strong>子块划分</strong>：在父块内进一步分割，可能按句子（NLP工具分句）、固定token数（如LLM上下文窗口限制）或重叠滑动窗口（避免信息割裂）。</li>
+</ul></li>
+<li><p><strong>切片策略</strong>（以2023年主流方案为例）：</p>
+
+<ul>
+<li><strong>非均等分</strong>：更常见，优先保持语义完整性。例如：
+<ul>
+<li>按段落/句子分割（spaCy、NLTK分句）。</li>
+<li>动态窗口：允许块长度浮动（如100-300词），遇到标题目录等自然边界时强制分割。</li>
+</ul></li>
+<li><strong>均等分</strong>：仅在无结构文本中使用，如按固定token数（如512 tokens/块）切割，可能截断语义。</li>
+<li><strong>重叠分块</strong>：子块间保留部分重叠（如10%内容重复），避免关键信息被割裂到块边缘。</li>
+</ul></li>
+<li><p><strong>文章长度处理</strong>：</p>
+
+<ul>
+<li>实际应用中文档长度差异极大（从几百字到数万字），需动态适应：
+<ul>
+<li>短文本：可能直接作为单一父块。</li>
+<li>长文本：分层处理，例如论文先按章节分父块，每节再分子块。</li>
+</ul></li>
+</ul></li>
+</ol>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li><strong>最新技术动态</strong>：
+<ul>
+<li><strong>语义分块</strong>：2023年出现基于嵌入相似度的智能分块（如LangChain的<code>SemanticChunker</code>），通过计算相邻句子嵌入的余弦相似度，在语义变化处分割。</li>
+<li><strong>LLM适配</strong>：针对GPT-4等模型的上下文窗口（如32k tokens），可适当增大块大小，但需权衡计算成本。</li>
+</ul></li>
+<li><strong>常见追问</strong>：
+<ul>
+<li>如何处理表格、代码等特殊内容？（通常作为独立块保留）</li>
+<li>分块策略对检索效果的影响？（小块精度高但可能丢失上下文，大块反之）</li>
+</ul></li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 示例：使用LangChain进行分层分块（2023年典型方案）</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">langchain.text_splitter</span><span class="w"> </span><span class="kn">import</span> <span class="n">RecursiveCharacterTextSplitter</span><span class="p">,</span> <span class="n">MarkdownHeaderTextSplitter</span>
+
+<span class="c1"># 父块划分：按Markdown标题层级</span>
+<span class="n">markdown_splitter</span> <span class="o">=</span> <span class="n">MarkdownHeaderTextSplitter</span><span class="p">(</span><span class="n">headers_to_split_on</span><span class="o">=</span><span class="p">[(</span><span class="s2">&quot;#&quot;</span><span class="p">,</span> <span class="s2">&quot;H1&quot;</span><span class="p">),</span> <span class="p">(</span><span class="s2">&quot;##&quot;</span><span class="p">,</span> <span class="s2">&quot;H2&quot;</span><span class="p">)])</span>
+<span class="n">parent_chunks</span> <span class="o">=</span> <span class="n">markdown_splitter</span><span class="o">.</span><span class="n">split_text</span><span class="p">(</span><span class="n">markdown_document</span><span class="p">)</span>  <span class="c1"># 输出带元数据的父块</span>
+
+<span class="c1"># 子块划分：递归按字符分割（优先保持句子完整）</span>
+<span class="n">child_splitter</span> <span class="o">=</span> <span class="n">RecursiveCharacterTextSplitter</span><span class="p">(</span>
+    <span class="n">chunk_size</span><span class="o">=</span><span class="mi">500</span><span class="p">,</span>  <span class="c1"># 目标长度</span>
+    <span class="n">chunk_overlap</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span>  <span class="c1"># 重叠部分</span>
+    <span class="n">separators</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;</span><span class="se">\n\n</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;。&quot;</span><span class="p">,</span> <span class="s2">&quot;！&quot;</span><span class="p">,</span> <span class="s2">&quot;？&quot;</span><span class="p">,</span> <span class="s2">&quot;…&quot;</span><span class="p">]</span>  <span class="c1"># 中文友好分隔符</span>
+<span class="p">)</span>
+<span class="n">child_chunks</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">parent</span> <span class="ow">in</span> <span class="n">parent_chunks</span><span class="p">:</span>
+    <span class="n">child_chunks</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">child_splitter</span><span class="o">.</span><span class="n">split_text</span><span class="p">(</span><span class="n">parent</span><span class="o">.</span><span class="n">page_content</span><span class="p">))</span>
+
+<span class="c1"># 实际工程中会结合NLP库（如spaCy）提升分句准确性</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>答题框架：
+<ol>
+<li>明确父块/子块定义和用途。</li>
+<li>对比不同切片策略（动态vs固定、重叠vs非重叠）。</li>
+<li>结合场景说明选择依据（如检索任务需小块，摘要任务可大块）。</li>
+</ol></li>
+<li>加分点：提及最新语义分块技术或LLM上下文窗口的影响。</li>
+</ul>
+
+<h2>5. 口语化总结（simple_answer）</h2>
+
+<p>"父块和子块的划分通常根据文本结构决定，比如父块按章节分，子块再细分成段落或句子。切片策略一般不用均等分，而是优先保持语义完整——比如按自然段落分割，或设置动态长度范围（如200-500词）。现在还有更智能的语义分块技术，通过AI判断哪里该切分。实际文章长度差异很大，从几百字到几万字都有，所以需要分层处理：先按大结构分父块，再对每个父块灵活分子块。"
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

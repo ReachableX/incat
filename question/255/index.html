@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">4. 你做过其它微调吗？
+5. LoRA微调原理？</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '4. 你做过其它微调吗？5. LoRA微调原理？',
+'response': '## 1. 问题拆解与考察核心
+这两个问题主要考察候选人在大模型微调领域的实践经验和技术深度：
+- <strong>问题4</strong>：验证实际工程经验，考察是否掌握多种微调方法（如全参数微调、Adapter、Prefix-Tuning等）及其适用场景。
+- <strong>问题5</strong>：重点评估对高效微调技术（LoRA为代表）的原理理解，是否清楚参数效率与性能的权衡。</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>问题4：其他微调方法</h3>
+
+<h4>基础概念</h4>
+
+<p>除LoRA外，常见微调方法包括：
+1. <strong>全参数微调（Full Fine-tuning）</strong>：调整预训练模型所有参数，计算成本高但性能上限高。
+2. <strong>Adapter</strong>：在Transformer层中插入小型神经网络模块，仅训练新增参数。
+3. <strong>Prefix-Tuning</strong>：在输入前添加可学习的"前缀"向量，引导模型行为。
+4. <strong>Prompt-Tuning</strong>：类似Prefix-Tuning但仅作用于输入层。</p>
+
+<h4>实践对比（以BERT为例）</h4>
+
+<table>
+<thead>
+<tr>
+  <th>方法</th>
+  <th>参数量</th>
+  <th>计算成本</th>
+  <th>典型场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>全参数微调</td>
+  <td>100%</td>
+  <td>高</td>
+  <td>数据充足，追求最高性能</td>
+</tr>
+<tr>
+  <td>Adapter</td>
+  <td>0.5-4%</td>
+  <td>中</td>
+  <td>多任务学习</td>
+</tr>
+<tr>
+  <td>LoRA</td>
+  <td>0.1-1%</td>
+  <td>低</td>
+  <td>资源受限场景</td>
+</tr>
+<tr>
+  <td>Prefix-Tuning</td>
+  <td>0.1-3%</td>
+  <td>中</td>
+  <td>生成任务</td>
+</tr>
+</tbody>
+</table>
+
+<h3>问题5：LoRA原理</h3>
+
+<h4>基础概念</h4>
+
+<p>LoRA（Low-Rank Adaptation）的核心思想：<strong>用低秩矩阵分解模拟参数变化</strong>，避免直接修改大模型原始参数。</p>
+
+<h4>底层原理</h4>
+
+<ol>
+<li><strong>数学原理</strong>：
+<ul>
+<li>假设预训练权重矩阵为W∈ℝ^(d×k)，LoRA将其更新量ΔW分解为两个小矩阵：ΔW = BA，其中B∈ℝ^(d×r), A∈ℝ^(r×k)，r≪min(d,k)</li>
+<li>前向传播变为：h = Wx + BAx</li>
+</ul></li>
+<li><strong>为什么有效</strong>：
+<ul>
+<li>低秩假设：模型适应新任务时，参数变化集中在低秩子空间</li>
+<li>参数效率：仅需训练2rd个参数（原矩阵需dk个）</li>
+</ul></li>
+<li><strong>优势</strong>：
+<ul>
+<li>显存占用减少3/4（以r=4为例）</li>
+<li>可插拔：推理时可合并W+BA恢复原始结构</li>
+</ul></li>
+</ol>
+
+<h4>延伸知识点</h4>
+
+<ul>
+<li><strong>最新进展</strong>：
+<ul>
+<li>QLoRA（2023）：4位量化+LoRA，使65B模型可在单卡微调</li>
+<li>LoRA+：动态调整秩r的扩展方法</li>
+</ul></li>
+<li><strong>常见追问</strong>：
+<ul>
+<li>如何选择秩r？（通常4-64，需实验验证）</li>
+<li>哪些层适合加LoRA？（Attention层效果最好）</li>
+</ul></li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># LoRA实现示例（基于PyTorch）</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch.nn</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nn</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">LoRALayer</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">original_layer</span><span class="p">,</span> <span class="n">rank</span><span class="o">=</span><span class="mi">8</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">original</span> <span class="o">=</span> <span class="n">original_layer</span>  <span class="c1"># 原始预训练层</span>
+        <span class="n">d</span><span class="p">,</span> <span class="n">k</span> <span class="o">=</span> <span class="n">original_layer</span><span class="o">.</span><span class="n">weight</span><span class="o">.</span><span class="n">shape</span>
+
+        <span class="c1"># 初始化LoRA矩阵（A用随机初始化，B初始为0）</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">lora_A</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">rank</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">lora_B</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">rank</span><span class="p">,</span> <span class="n">k</span><span class="p">))</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">):</span>
+        <span class="c1"># 原始输出 + LoRA调整</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">original</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="o">+</span> <span class="p">(</span><span class="n">x</span> <span class="o">@</span> <span class="bp">self</span><span class="o">.</span><span class="n">lora_A</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="bp">self</span><span class="o">.</span><span class="n">lora_B</span><span class="o">.</span><span class="n">T</span><span class="p">)</span>
+
+<span class="c1"># 实际应用示例：替换BERT的Q/K/V矩阵</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">transformers</span><span class="w"> </span><span class="kn">import</span> <span class="n">BertModel</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">BertModel</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span><span class="s1">&#39;bert-base-uncased&#39;</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">layer</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">encoder</span><span class="o">.</span><span class="n">layer</span><span class="p">:</span>
+    <span class="n">layer</span><span class="o">.</span><span class="n">attention</span><span class="o">.</span><span class="n">self</span><span class="o">.</span><span class="n">query</span> <span class="o">=</span> <span class="n">LoRALayer</span><span class="p">(</span><span class="n">layer</span><span class="o">.</span><span class="n">attention</span><span class="o">.</span><span class="n">self</span><span class="o">.</span><span class="n">query</span><span class="p">)</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li><strong>问题4</strong>：按"方法名称→原理简述→个人使用场景→优缺点"结构回答</li>
+<li><strong>问题5</strong>：强调三个关键点：低秩分解的数学形式/参数效率优势/实际部署方式</li>
+<li><strong>加分项</strong>：提及QLoRA等前沿技术或行业应用案例（如使用LoRA微调Llama 2）</li>
+</ul>
+
+<h2>5. 口语化总结</h2>
+
+<p>"关于微调经验，我除了LoRA还实践过Adapter和Prefix-Tuning。比如在文本分类任务中，Adapter更适合多任务学习，而LoRA在资源有限时效果更好。LoRA的原理是通过低秩矩阵分解，只训练两个小矩阵来模拟参数更新。比如原始100万参数的层，用秩为8的LoRA只需训练1.6万参数，却能达到接近全参数微调的效果。最近我们还用QLoRA在消费级显卡上微调了65B的大模型。"'
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">对web服务框架了解多少？flask，fast_api这些呢？"
+"1、介绍一下第一个项目</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '对web服务框架了解多少？flask，fast_api这些呢？',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察对Python Web框架的掌握程度，面试官想评估：
+- 你对主流轻量级Web框架（Flask/FastAPI）的核心特性是否了解
+- 能否对比不同框架的适用场景和设计差异
+- 是否具备实际项目经验（如REST API开发）</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>Web框架是用于快速开发Web应用的工具集，提供路由、请求处理、模板渲染等基础功能。Python中常见框架：
+- <strong>Flask</strong>：微型框架，灵活轻量，适合小型项目或快速原型开发
+- <strong>FastAPI</strong>：现代高性能框架，专为API设计，支持异步和自动文档生成
+- Django：全功能框架，包含ORM、Admin等组件，适合复杂应用</p>
+
+<h3>底层原理</h3>
+
+<p><strong>Flask核心机制</strong>：
+- 基于Werkzeug（WSGI工具库）和Jinja2（模板引擎）
+- 通过装饰器实现路由（如@app.route）
+- 请求上下文（Request Context）全局变量管理</p>
+
+<p><strong>FastAPI创新点</strong>：
+- 基于Starlette（异步框架）和Pydantic（数据验证）
+- 利用Python类型提示实现自动请求/响应验证
+- 原生支持ASGI标准，兼容异步代码</p>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li><strong>WSGI vs ASGI</strong>：传统同步协议 vs 异步协议</li>
+<li><strong>性能对比</strong>：FastAPI在IO密集型场景性能显著优于Flask</li>
+<li><strong>常见追问</strong>：如何选择框架？Flask插件生态（如Flask-SQLAlchemy） vs FastAPI的OpenAPI集成</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># Flask示例：基础REST API</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">flask</span><span class="w"> </span><span class="kn">import</span> <span class="n">Flask</span><span class="p">,</span> <span class="n">jsonify</span>
+<span class="n">app</span> <span class="o">=</span> <span class="n">Flask</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
+
+<span class="nd">@app</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s2">&quot;/items/&lt;int:item_id&gt;&quot;</span><span class="p">,</span> <span class="n">methods</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;GET&quot;</span><span class="p">])</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_item</span><span class="p">(</span><span class="n">item_id</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">jsonify</span><span class="p">({</span><span class="s2">&quot;item_id&quot;</span><span class="p">:</span> <span class="n">item_id</span><span class="p">,</span> <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;示例商品&quot;</span><span class="p">})</span>
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
+    <span class="n">app</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">debug</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="c1"># FastAPI示例：带验证的异步API</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fastapi</span><span class="w"> </span><span class="kn">import</span> <span class="n">FastAPI</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pydantic</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseModel</span>
+
+<span class="n">app</span> <span class="o">=</span> <span class="n">FastAPI</span><span class="p">()</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Item</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+    <span class="n">name</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">price</span><span class="p">:</span> <span class="nb">float</span>
+
+<span class="nd">@app</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="s2">&quot;/items/&quot;</span><span class="p">)</span>
+<span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">create_item</span><span class="p">(</span><span class="n">item</span><span class="p">:</span> <span class="n">Item</span><span class="p">):</span>
+    <span class="k">return</span> <span class="p">{</span><span class="s2">&quot;item_name&quot;</span><span class="p">:</span> <span class="n">item</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="s2">&quot;message&quot;</span><span class="p">:</span> <span class="s2">&quot;创建成功&quot;</span><span class="p">}</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>回答框架：先定义Web框架作用 → 对比Flask/FastAPI特性 → 结合项目经验说明选型理由</li>
+<li>加分点：提及部署方式（如Gunicorn+Flask/Uvicorn+FastAPI）、性能优化经验</li>
+</ul>
+
+<h2>5. 项目示例</h2>
+
+<p><code>json
+{
+    "项目名称": "电商平台商品API服务",
+    "技术栈": "FastAPI + SQLAlchemy + Redis",
+    "核心工作": [
+        "设计RESTful接口规范，利用FastAPI自动生成Swagger文档",
+        "实现JWT身份验证中间件",
+        "通过依赖注入管理数据库会话",
+        "使用Pydantic实现请求参数自动验证",
+        "压测QPS达到1200+（对比原Flask方案提升3倍）"
+    ],
+    "技术决策": "选择FastAPI因其对异步IO的支持，适合高并发查询场景"
+}
+</code>',
+'simple_answer': '"我比较熟悉Python的Web框架，比如Flask和FastAPI。Flask更轻量灵活，适合快速开发小型服务；而FastAPI性能更好，自带数据验证和文档生成，特别适合构建现代API。我在电商项目中用FastAPI开发商品服务，利用它的异步特性轻松处理高并发请求，还省去了手动写文档的工作。两者主要区别在于Flask是同步的WSGI框架，FastAPI则是基于ASGI的异步框架。"'
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

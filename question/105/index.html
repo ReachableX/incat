@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">3：你们的分工是怎么样
+4：你仔细说下你主要负责的部分
+5：你这个模型是怎么训练的</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '你们的分工是怎么样？你仔细说下你主要负责的部分？你这个模型是怎么训练的？',
+'response': '## 1. 问题拆解与考察核心
+这三个问题共同考察候选人在AI项目中的角色定位、协作能力和技术落地经验。面试官意图：
+- 评估团队协作能力（分工合理性）
+- 验证技术贡献的真实性（负责部分细节）
+- 检验模型训练全流程的掌握程度（数据、算法、优化等）</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<ul>
+<li><strong>分工模式</strong>：AI项目通常分为数据组（数据清洗/标注）、算法组（模型设计/训练）、工程组（部署/优化）三个核心角色</li>
+<li><strong>个人职责</strong>：需明确说明自己在项目生命周期中的具体贡献（如数据预处理/特征工程/模型调参等）</li>
+<li><strong>训练流程</strong>：包含数据准备、模型选择、损失函数设计、训练策略（如迁移学习）、评估优化等环节</li>
+</ul>
+
+<h3>底层原理（以CV项目为例）</h3>
+
+<h4>分工协作</h4>
+
+<ul>
+<li><strong>数据流水线</strong>：标注团队处理原始数据→算法团队构建特征→工程团队设计高效加载方式</li>
+<li><strong>模型开发</strong>：研究员设计基线模型→算法工程师实现优化（如知识蒸馏）→MLOps工程师部署量化</li>
+<li><strong>典型案例</strong>：在目标检测项目中，可能采用"数据标注→YOLO模型训练→TensorRT加速"的分工链条</li>
+</ul>
+
+<h4>训练方法论（2024年实践）</h4>
+
+<ol>
+<li><p><strong>数据层面</strong>：</p>
+
+<ul>
+<li>使用半自动标注工具（如CVAT+Segment Anything）</li>
+<li>采用Diffusion模型生成合成数据解决长尾问题</li>
+<li>应用Data-centric AI理念进行系统性数据增强</li>
+</ul></li>
+<li><p><strong>模型层面</strong>：</p>
+
+<ul>
+<li>主流选择：ViT-XXS（边缘设备）、ConvNeXt（通用场景）、MoE架构（超大规模）</li>
+<li>训练技巧：
+<ul>
+<li>使用AdamW优化器配合cosine退火学习率</li>
+<li>应用FlashAttention-2加速训练</li>
+<li>采用QLoRA进行参数高效微调</li>
+</ul></li>
+</ul></li>
+<li><p><strong>评估优化</strong>：</p>
+
+<ul>
+<li>监控工具：Weights &amp; Biases实时跟踪指标</li>
+<li>优化方向：Grad-CAM分析模型注意力，针对性改进</li>
+</ul></li>
+</ol>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 现代训练流程示例（PyTorch Lightning）</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">lightning</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pl</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">transformers</span><span class="w"> </span><span class="kn">import</span> <span class="n">ViTForImageClassification</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">ViTLightningModule</span><span class="p">(</span><span class="n">pl</span><span class="o">.</span><span class="n">LightningModule</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">num_classes</span><span class="o">=</span><span class="mi">10</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">model</span> <span class="o">=</span> <span class="n">ViTForImageClassification</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span>
+            <span class="s2">&quot;google/vit-base-patch16-224&quot;</span><span class="p">,</span>
+            <span class="n">num_labels</span><span class="o">=</span><span class="n">num_classes</span><span class="p">,</span>
+            <span class="n">ignore_mismatched_sizes</span><span class="o">=</span><span class="kc">True</span>
+        <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">training_step</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">batch</span><span class="p">,</span> <span class="n">batch_idx</span><span class="p">):</span>
+        <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">batch</span>
+        <span class="n">outputs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">model</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">labels</span><span class="o">=</span><span class="n">y</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="s2">&quot;train_loss&quot;</span><span class="p">,</span> <span class="n">outputs</span><span class="o">.</span><span class="n">loss</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">outputs</span><span class="o">.</span><span class="n">loss</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">configure_optimizers</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">torch</span><span class="o">.</span><span class="n">optim</span><span class="o">.</span><span class="n">AdamW</span><span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">parameters</span><span class="p">(),</span>
+            <span class="n">lr</span><span class="o">=</span><span class="mf">2e-5</span><span class="p">,</span>
+            <span class="n">weight_decay</span><span class="o">=</span><span class="mf">0.01</span>
+        <span class="p">)</span>
+
+<span class="c1"># 使用FSDP加速分布式训练</span>
+<span class="n">trainer</span> <span class="o">=</span> <span class="n">pl</span><span class="o">.</span><span class="n">Trainer</span><span class="p">(</span>
+    <span class="n">strategy</span><span class="o">=</span><span class="s2">&quot;fsdp&quot;</span><span class="p">,</span>
+    <span class="n">devices</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
+    <span class="n">max_epochs</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span>
+    <span class="n">precision</span><span class="o">=</span><span class="s2">&quot;bf16-mixed&quot;</span>
+<span class="p">)</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li><strong>分工回答要点</strong>：采用STAR法则（Situation-Task-Action-Result）说明协作场景</li>
+<li><strong>职责描述技巧</strong>：量化贡献（如"通过改进数据增强使mAP提升3.2%"）</li>
+<li><strong>训练流程回答框架</strong>：
+<ol>
+<li>数据准备（量/质/分布）</li>
+<li>模型选型依据（计算资源/业务需求）</li>
+<li>训练细节（优化器/正则化/加速技巧）</li>
+<li>评估与迭代（AB测试/badcase分析）</li>
+</ol></li>
+</ul>
+
+<h2>5. 口语化总结</h2>
+
+<p>'simple_answer': '"在我们团队中，我主要负责算法研发和模型优化。具体来说：
+1. 分工方面：数据团队会先做清洗和标注，我负责设计模型架构和训练策略，最后工程组同学做部署。比如最近的项目，我们采用ViT+LoRA的方案，我主导了模型微调和知识蒸馏的部分。
+2. 训练过程：我们先用SAM模型辅助标注，然后用DiffAugment做数据增强。训练时用了混合精度和梯度裁剪，在8块A100上跑了20个epoch，最终在测试集上达到92%的准确率。整个流程通过W&amp;B监控，关键参数都做了AB测试验证。"'
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

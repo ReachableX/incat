@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">5.大模型的提示词通常有三种角色，你可以讲讲这三种角色的作用和区别吗？</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '大模型的提示词通常有三种角色，你可以讲讲这三种角色的作用和区别吗？',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察对大模型（如GPT、Claude等）提示工程（Prompt Engineering）的理解。面试官想评估：
+- 你是否清楚提示词设计中的角色划分及其作用。
+- 你能否解释不同角色如何影响模型输出。
+- 你对实际应用场景的适配能力。</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>在大模型交互中，提示词（Prompt）通常分为三种角色：
+1. <strong>系统角色（System Role）</strong>：设定模型的整体行为框架，相当于"导演"。
+2. <strong>用户角色（User Role）</strong>：代表人类用户的输入，相当于"演员的台词"。
+3. <strong>助手角色（Assistant Role）</strong>：模型之前的回复记录，相当于"演员的即兴发挥"。</p>
+
+<h3>底层原理</h3>
+
+<h4>系统角色（System）</h4>
+
+<ul>
+<li><strong>作用</strong>：定义模型的响应风格、知识边界和伦理准则。</li>
+<li><strong>实现方式</strong>：通过系统级提示（如OpenAI的system message）隐式控制。</li>
+<li><strong>案例</strong>：设定"你是一个严谨的医学顾问"会限制模型不提供非专业建议。</li>
+<li><strong>技术细节</strong>：在模型推理时，系统提示会作为前缀token影响所有后续生成。</li>
+</ul>
+
+<h4>用户角色（User）</h4>
+
+<ul>
+<li><strong>作用</strong>：提供具体任务指令或问题。</li>
+<li><strong>关键点</strong>：需要明确性（避免歧义）和结构性（多轮对话时需上下文关联）。</li>
+<li><strong>案例</strong>：相比"写首诗"，"写一首关于春天的七言绝句"效果更好。</li>
+</ul>
+
+<h4>助手角色（Assistant）</h4>
+
+<ul>
+<li><strong>作用</strong>：
+<ul>
+<li>在多轮对话中维持一致性</li>
+<li>提供few-shot learning示例</li>
+</ul></li>
+<li><strong>特殊用法</strong>：可通过伪造助手回复实现：
+<ul>
+<li>思维链（Chain-of-Thought）提示</li>
+<li>输出格式控制</li>
+</ul></li>
+</ul>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li><strong>角色混合</strong>：高级应用会动态切换角色，如Claude的"临时系统提示"。</li>
+<li><strong>最新进展</strong>：
+<ul>
+<li>GPT-4 Turbo支持128K上下文，角色管理更复杂</li>
+<li>角色权重：某些API允许调整不同角色的影响系数</li>
+</ul></li>
+<li><strong>常见误区</strong>：过度依赖系统提示可能导致输出僵化（需平衡灵活性和控制力）。</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 使用OpenAI API的多角色提示示例</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">openai</span>
+
+<span class="n">response</span> <span class="o">=</span> <span class="n">openai</span><span class="o">.</span><span class="n">ChatCompletion</span><span class="o">.</span><span class="n">create</span><span class="p">(</span>
+  <span class="n">model</span><span class="o">=</span><span class="s2">&quot;gpt-4&quot;</span><span class="p">,</span>
+  <span class="n">messages</span><span class="o">=</span><span class="p">[</span>
+    <span class="p">{</span><span class="s2">&quot;role&quot;</span><span class="p">:</span> <span class="s2">&quot;system&quot;</span><span class="p">,</span> <span class="s2">&quot;content&quot;</span><span class="p">:</span> <span class="s2">&quot;你是一位精通中国历史的教授&quot;</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">&quot;role&quot;</span><span class="p">:</span> <span class="s2">&quot;user&quot;</span><span class="p">,</span> <span class="s2">&quot;content&quot;</span><span class="p">:</span> <span class="s2">&quot;请比较秦始皇和汉武帝的治国策略&quot;</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">&quot;role&quot;</span><span class="p">:</span> <span class="s2">&quot;assistant&quot;</span><span class="p">,</span> <span class="s2">&quot;content&quot;</span><span class="p">:</span> <span class="s2">&quot;秦始皇注重...&quot;</span><span class="p">},</span>  <span class="c1"># 可模拟历史对话</span>
+    <span class="p">{</span><span class="s2">&quot;role&quot;</span><span class="p">:</span> <span class="s2">&quot;user&quot;</span><span class="p">,</span> <span class="s2">&quot;content&quot;</span><span class="p">:</span> <span class="s2">&quot;他们的文化政策有何异同？&quot;</span><span class="p">}</span>
+  <span class="p">]</span>
+<span class="p">)</span>
+
+<span class="c1"># 关键参数说明：</span>
+<span class="c1"># - temperature：影响创造性（系统角色可设定默认值）</span>
+<span class="c1"># - presence_penalty：避免重复（对助手角色特别重要）</span>
+</code></pre>
+</div>
+
+<p>工程建议：
+1. 系统角色尽量简洁（通常&lt;200 tokens）
+2. 用户指令采用"任务-示例-约束"结构
+3. 助手记录保留最近3-5轮最佳实践</p>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>回答框架：先定义三种角色（What），再说明各自技术实现（How），最后举例应用场景（Where）。</li>
+<li>加分项：提及角色在RAG（检索增强生成）中的应用，或角色与微调（Fine-tuning）的关系。</li>
+<li>避坑指南：区分"角色"与"元提示"（如"逐步思考"属于指令技巧而非角色）。',
+'simple_answer': '"在大模型交互中，提示词主要分三种角色：系统角色像导演，决定模型的整体风格，比如设定‘你是个幽默的聊天机器人’；用户角色是具体的提问或指令，相当于用户说的话；助手角色记录模型之前的回复，用来保持对话连贯性。比如用OpenAI API时，这三种角色就是system、user和assistant消息。实际使用时，系统角色要简洁明确，用户指令越具体越好，而助手角色能帮助模型参考历史对话。"'
+}</li>
+</ul>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

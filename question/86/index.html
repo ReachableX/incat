@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">
+十五、我说一个场景，我切块切了一刀，你提到的一个公司是在上一个父块的，然后在下面的父块中，提到这家翁时，不会说公司的具体名称，可能说该家公司怎么怎么样，如果用这个父块作为上下文的话，它能知道该公司指的是哪家公司吗，你按照这种语义切分的话</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '在文本切块场景中，如果在上文提到某公司名称后，下文用"该公司"指代，模型能否通过上下文正确识别所指对象？',
+'response': '## 1. 问题拆解与考察核心
+这道题考察对NLP中上下文理解能力的掌握，特别是：
+- 指代消解（Coreference Resolution）技术原理
+- 文本分块（Chunking）对语义连贯性的影响
+- 当前大语言模型（LLM）的上下文处理机制</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>指代消解是指识别文本中代词或名词短语（如"该公司"）所指代的具体实体。当文本被切分成块（chunk）时，模型需要跨块保持上下文关联才能正确理解指代关系。</p>
+
+<h3>底层原理</h3>
+
+<p>现代LLM的上下文处理方式：
+1. <strong>注意力机制</strong>：Transformer架构的自注意力允许模型在任何位置建立token间的直接关联，理论上只要上下文在注意力窗口内（如GPT-4的32k tokens），模型就能捕捉指代关系
+2. <strong>位置编码</strong>：通过绝对/相对位置编码保留序列顺序信息
+3. <strong>分块处理</strong>：当文本超过模型最大长度时：
+   - 滑动窗口：保留重叠部分维持连贯性
+   - 层次化处理：先总结前文再拼接（如Claude的"记忆"机制）</p>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>最新技术动态（2023）：
+<ul>
+<li>GPT-4 Turbo支持128k上下文</li>
+<li>谷歌PaLM 2采用"上下文蒸馏"技术提升长文本理解</li>
+</ul></li>
+<li>常见失败案例：
+<ul>
+<li>当指代跨度超过上下文窗口时</li>
+<li>存在多个同类型实体时（如两公司交替出现）</li>
+</ul></li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<p>python</p>
+
+<h1>伪代码演示指代消解过程</h1>
+
+<p>def resolve_coreference(text_chunks):
+    """
+    处理分块文本中的指代关系
+    :param text_chunks: 按顺序排列的文本块列表
+    :return: 标注指代关系的文本
+    """
+    context = ""
+    resolved_text = []</p>
+
+<pre><code>for chunk in text_chunks:
+    # 拼接当前块到上下文（实际中需考虑长度限制）
+    context += chunk + " "
+
+    # 使用语言模型处理（示例为伪代码）
+    entities = llm.detect_entities(context)
+    corefs = llm.resolve_coreferences(context)
+
+    # 替换指代词
+    resolved_chunk = replace_references(chunk, corefs)
+    resolved_text.append(resolved_chunk)
+
+return resolved_text
+</code></pre>
+
+<p>工程建议：
+1. 保持分块时至少2-3句重叠
+2. 对关键实体建立显式记忆（如实体表）
+3. 使用专门的核心ference解析工具（如spaCy的neuralcoref）</p>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>回答框架：先说明技术背景（指代消解），再解释模型机制（注意力窗口），最后给出优化方案</li>
+<li>加分点：提及最新模型上下文长度突破</li>
+<li>避坑：区分理论可能性和实际工程限制</li>
+</ul>
+
+<h2>5. 口语化总结</h2>
+
+<p>"在现有技术下，只要上下文窗口足够大（比如GPT-4的32k tokens），模型完全能通过注意力机制识别跨块的指代关系。比如前文提到'腾讯'，后文说'该公司'时，模型会通过词向量相似度和位置关联自动匹配。不过当文本超过窗口长度或出现歧义时，可能需要额外处理，这时我们会采用分块重叠或实体记忆等方案来保证准确性。"'
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

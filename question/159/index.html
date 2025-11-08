@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">"1.transformer 中的self-attention解决什么问题
+2.残差连接作用</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '1. Transformer中的self-attention解决什么问题 2. 残差连接作用',
+'response': '## 1. 问题拆解与考察核心
+这两个问题分别考察：
+1. <strong>Self-Attention机制</strong>：理解其如何解决传统序列模型的缺陷，以及为什么是Transformer的核心创新。
+2. <strong>残差连接</strong>：掌握其在深度网络中的作用，以及当前技术发展中的实际应用（如Transformer变体）。</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>问题1：Self-Attention解决的核心问题</h3>
+
+<h4>基础概念</h4>
+
+<p>Self-Attention（自注意力）是Transformer的核心机制，它让模型能够直接计算序列中任意两个元素之间的关系权重。通俗来说，它解决了“如何让一个词同时看到整个句子”的问题。</p>
+
+<h4>底层原理</h4>
+
+<ul>
+<li><strong>传统模型的缺陷</strong>：RNN/LSTM需要逐步处理序列，导致长距离依赖难以捕捉（梯度消失/爆炸），且无法并行计算。</li>
+<li><strong>Self-Attention的解决方案</strong>：
+<ul>
+<li><strong>并行化</strong>：所有位置的词同时计算注意力权重，大幅提升训练速度。</li>
+<li><strong>全局依赖</strong>：直接建模任意距离的词间关系（例如句首词与句尾词）。</li>
+<li><strong>动态权重</strong>：根据上下文动态调整关注重点（如代词“它”可能指向不同名词）。</li>
+</ul></li>
+<li><strong>案例</strong>：在句子“The animal didn’t cross the street because it was too tired”中，Self-Attention能自动让“it”关注“animal”而非“street”。</li>
+</ul>
+
+<h4>延伸知识点</h4>
+
+<ul>
+<li><strong>与CNN对比</strong>：CNN依赖局部感受野，而Self-Attention可一次性覆盖全局。</li>
+<li><strong>最新进展</strong>：高效注意力变体（如Longformer的稀疏注意力）解决长序列计算开销问题。</li>
+</ul>
+
+<h3>问题2：残差连接的作用</h3>
+
+<h4>基础概念</h4>
+
+<p>残差连接（Residual Connection）是将输入直接加到网络层的输出上，形成“跳跃连接”。其核心思想是“如果当前层没用，至少保留原始输入”。</p>
+
+<h4>底层原理（2023年技术实况）</h4>
+
+<ul>
+<li><strong>原始作用</strong>：解决深度网络梯度消失问题（ResNet提出），允许训练极深网络。</li>
+<li><strong>在Transformer中的特殊价值</strong>：
+<ul>
+<li><strong>梯度传播</strong>：缓解注意力机制中多层堆叠导致的梯度衰减。</li>
+<li><strong>特征复用</strong>：保留低层特征（如词法信息）与高层特征（如语义信息）的融合。</li>
+<li><strong>最新改进</strong>：Pre-LN（LayerNorm前置）等变体进一步优化训练稳定性（如GPT-3/ChatGPT采用）。</li>
+</ul></li>
+<li><strong>实验支持</strong>：去掉残差连接后，Transformer在深层时性能显著下降（如20层以上）。</li>
+</ul>
+
+<h4>延伸知识点</h4>
+
+<ul>
+<li><strong>Norm位置争议</strong>：Post-LN（原始Transformer）与Pre-LN的优劣仍是研究热点。</li>
+<li><strong>其他变体</strong>：自适应残差（如DeepNet的α=√(2N)缩放）被证明能训练千层模型。</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<h3>Self-Attention伪代码</h3>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 简化版多头注意力（PyTorch风格）</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">multi_head_attention</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">d_model</span><span class="o">=</span><span class="mi">512</span><span class="p">,</span> <span class="n">heads</span><span class="o">=</span><span class="mi">8</span><span class="p">):</span>
+    <span class="n">batch</span><span class="p">,</span> <span class="n">seq_len</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">shape</span>
+    <span class="n">qkv</span> <span class="o">=</span> <span class="n">linear</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="o">.</span><span class="n">chunk</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="n">dim</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>  <span class="c1"># 拆分Q/K/V</span>
+    <span class="n">q</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="o">=</span> <span class="p">[</span><span class="n">reshape</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="p">(</span><span class="n">batch</span><span class="p">,</span> <span class="n">seq_len</span><span class="p">,</span> <span class="n">heads</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">))</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">qkv</span><span class="p">]</span>
+    <span class="n">attn_scores</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">einsum</span><span class="p">(</span><span class="s1">&#39;bqhd,bkhd-&gt;bhqk&#39;</span><span class="p">,</span> <span class="n">q</span><span class="p">,</span> <span class="n">k</span><span class="p">)</span> <span class="o">/</span> <span class="n">sqrt</span><span class="p">(</span><span class="n">d_model</span><span class="o">//</span><span class="n">heads</span><span class="p">)</span>
+    <span class="n">attn_weights</span> <span class="o">=</span> <span class="n">softmax</span><span class="p">(</span><span class="n">attn_scores</span><span class="p">,</span> <span class="n">dim</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">output</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">einsum</span><span class="p">(</span><span class="s1">&#39;bhqk,bkhd-&gt;bqhd&#39;</span><span class="p">,</span> <span class="n">attn_weights</span><span class="p">,</span> <span class="n">v</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">reshape</span><span class="p">(</span><span class="n">output</span><span class="p">,</span> <span class="p">(</span><span class="n">batch</span><span class="p">,</span> <span class="n">seq_len</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">))</span>  <span class="c1"># 合并多头</span>
+</code></pre>
+</div>
+
+<h3>残差连接实现</h3>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># Transformer层的典型结构（含残差）</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">TransformerLayer</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">attention</span> <span class="o">=</span> <span class="n">MultiHeadAttention</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">norm1</span> <span class="o">=</span> <span class="n">LayerNorm</span><span class="p">(</span><span class="n">d_model</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ffn</span> <span class="o">=</span> <span class="n">PositionwiseFFN</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">norm2</span> <span class="o">=</span> <span class="n">LayerNorm</span><span class="p">(</span><span class="n">d_model</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">):</span>
+        <span class="c1"># Pre-LN结构（当前主流）</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="n">x</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">attention</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">norm1</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>  <span class="c1"># 残差连接1</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="n">x</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">ffn</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">norm2</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>        <span class="c1"># 残差连接2</span>
+        <span class="k">return</span> <span class="n">x</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li><strong>Self-Attention</strong>：强调“并行化”、“长距离依赖”、“动态权重”三个关键词，对比RNN/CNN。</li>
+<li><strong>残差连接</strong>：分“梯度”和“特征”两条线解释，提及Pre-LN等最新实践。</li>
+<li><strong>加分项</strong>：引用论文（如原始Transformer论文或DeepNet的α缩放）。</li>
+</ul>
+
+<h2>5. 口语化总结</h2>
+
+<p>'simple_answer': '"1. Self-Attention主要解决传统RNN必须逐步处理序列的问题，它能并行计算所有词的关系，比如直接让‘it’这个词关注到句子远处的‘animal’。2. 残差连接最初是防止深度网络梯度消失，但在Transformer里还有个隐藏作用——比如低层的词性特征和高层的语义特征能同时保留。现在像GPT-3用的Pre-LN结构，其实就是把LayerNorm放在残差连接前面，这样千层模型也能稳定训练。"'
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

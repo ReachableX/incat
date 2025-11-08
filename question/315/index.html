@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">4.Bert的原生输出是什么样子的
+5.你做过什么python编程的程序</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '4.Bert的原生输出是什么样子的',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察对BERT模型输出结构的理解。面试官想评估：
+- 你是否清楚BERT的原始输出包含哪些内容。
+- 你能否区分不同输出层（如最后一层、特定层）的用途。
+- 你对输出张量的维度和含义是否了解。</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>BERT（Bidirectional Encoder Representations from Transformers）是一种基于Transformer编码器的预训练语言模型。它的原生输出通常包含两部分：
+1. <strong>序列输出（Sequence Output）</strong>：对应输入序列中每个token的上下文表示，形状为<code>[batch_size, sequence_length, hidden_size]</code>。
+2. <strong>池化输出（Pooled Output）</strong>：对应<code>[CLS]</code> token的表示，经过一个额外的线性层和tanh激活函数，形状为<code>[batch_size, hidden_size]</code>，常用于分类任务。</p>
+
+<h3>底层原理</h3>
+
+<ul>
+<li><strong>序列输出</strong>：BERT通过多层Transformer编码器处理输入序列，每个token的表示会融合整个序列的上下文信息。例如，对于句子"银行账户"，"银行"的表示会包含"账户"的上下文信息。</li>
+<li><strong>池化输出</strong>：<code>[CLS]</code> token在预训练时被设计为聚合整个序列信息的特殊token，其输出经过额外处理（线性层+tanh）后更适合作为句子级表示。</li>
+<li><strong>隐藏层维度</strong>：<code>hidden_size</code>取决于模型配置（如BERT-base为768，BERT-large为1024）。</li>
+</ul>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>输出层选择：不同任务可能使用不同输出：
+<ul>
+<li>序列标注（如NER）使用序列输出。</li>
+<li>句子分类（如情感分析）使用池化输出。</li>
+<li>某些任务会融合多层输出（如倒数第2层和第3层）。</li>
+</ul></li>
+<li>常见追问：如何微调BERT输出？为什么<code>[CLS]</code>适合分类任务？</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">transformers</span><span class="w"> </span><span class="kn">import</span> <span class="n">BertModel</span><span class="p">,</span> <span class="n">BertTokenizer</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+
+<span class="c1"># 加载预训练模型和分词器</span>
+<span class="n">tokenizer</span> <span class="o">=</span> <span class="n">BertTokenizer</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span><span class="s1">&#39;bert-base-uncased&#39;</span><span class="p">)</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">BertModel</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span><span class="s1">&#39;bert-base-uncased&#39;</span><span class="p">)</span>
+
+<span class="c1"># 输入处理</span>
+<span class="n">inputs</span> <span class="o">=</span> <span class="n">tokenizer</span><span class="p">(</span><span class="s2">&quot;Hello, world!&quot;</span><span class="p">,</span> <span class="n">return_tensors</span><span class="o">=</span><span class="s2">&quot;pt&quot;</span><span class="p">)</span>
+<span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
+    <span class="n">outputs</span> <span class="o">=</span> <span class="n">model</span><span class="p">(</span><span class="o">**</span><span class="n">inputs</span><span class="p">)</span>
+
+<span class="c1"># 原生输出结构</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">outputs</span><span class="o">.</span><span class="n">last_hidden_state</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>  <span class="c1"># 序列输出: [1, 5, 768]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">outputs</span><span class="o">.</span><span class="n">pooler_output</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>      <span class="c1"># 池化输出: [1, 768]</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>答题框架：先说明两种输出类型，再解释其维度和用途，最后举例应用场景。</li>
+<li>注意事项：强调BERT的双向性和Transformer编码器结构；准备解释<code>[CLS]</code>的设计意图。</li>
+</ul>
+
+<p>\'simple_answer\': \'"BERT的原生输出包含两部分：一是每个token的上下文表示（序列输出），形状是[批次大小, 序列长度, 隐藏维度]；二是[CLS] token的特殊表示（池化输出），形状是[批次大小, 隐藏维度]，常用于分类任务。比如用Hugging Face库调用BERT时，<code>last_hidden_state</code>就是序列输出，而<code>pooler_output</code>对应[CLS]的加工结果。"\'
+}</p>
+
+<p>{
+'question': '5.你做过什么python编程的程序',
+'response': '## 1. 问题拆解与考察核心
+这道题属于开放性项目经历考察，面试官想评估：
+- 你的Python工程实践经验与技术栈深度。
+- 项目是否涉及主流技术（如AI/大数据/Web开发）。
+- 代码规范、架构设计和问题解决能力。</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>技术选型建议（2023年）</h3>
+
+<p>结合当前技术趋势，可重点提及以下方向：
+1. <strong>AI/ML相关</strong>：
+   - 使用PyTorch Lightning或Hugging Face构建NLP模型
+   - 基于LangChain开发大语言模型应用
+   - 使用FastAPI部署模型API
+2. <strong>数据处理</strong>：
+   - 用Polars替代Pandas处理大规模数据
+   - 基于Ray/Dask的分布式计算
+3. <strong>工具开发</strong>：
+   - 使用Typer构建CLI工具
+   - 基于Rich库的终端可视化工具</p>
+
+<h3>项目示例结构</h3>
+
+<p>推荐使用STAR法则描述：
+- <strong>Situation</strong>：项目背景（如公司需求/个人学习）
+- <strong>Task</strong>：需要解决的具体问题
+- <strong>Action</strong>：你的技术方案和Python实现
+- <strong>Result</strong>：量化成果（如性能提升/用户反馈）</p>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 示例：基于FastAPI的模型部署（2023年主流方案）</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fastapi</span><span class="w"> </span><span class="kn">import</span> <span class="n">FastAPI</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">transformers</span><span class="w"> </span><span class="kn">import</span> <span class="n">pipeline</span>
+
+<span class="n">app</span> <span class="o">=</span> <span class="n">FastAPI</span><span class="p">()</span>
+<span class="n">classifier</span> <span class="o">=</span> <span class="n">pipeline</span><span class="p">(</span><span class="s2">&quot;text-classification&quot;</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="s2">&quot;distilbert-base-uncased&quot;</span><span class="p">)</span>
+
+<span class="nd">@app</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="s2">&quot;/predict&quot;</span><span class="p">)</span>
+<span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">predict</span><span class="p">(</span><span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">classifier</span><span class="p">(</span><span class="n">text</span><span class="p">[:</span><span class="mi">512</span><span class="p">])</span>  <span class="c1"># 处理长文本截断</span>
+
+<span class="c1"># 可扩展功能：</span>
+<span class="c1"># 1. 使用Redis缓存预测结果</span>
+<span class="c1"># 2. 集成Prometheus监控</span>
+<span class="c1"># 3. 异步处理（Celery+Redis）</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>选择1-2个最能体现技术深度的项目</li>
+<li>强调以下关键词：
+<ul>
+<li>性能优化（如异步IO/缓存）</li>
+<li>工程化（单元测试/CI-CD）</li>
+<li>新技术应用（如Poetry依赖管理）</li>
+</ul></li>
+<li>准备技术细节追问：
+<ul>
+<li>如何解决内存泄漏？</li>
+<li>为什么选择某个框架？</li>
+</ul></li>
+</ul>
+
+<p>\'simple_answer\': \'"最近我用Python开发了一个基于FastAPI和BERT的文本分类API服务。通过Hugging Face管道快速加载模型，用Redis缓存高频查询结果，QPS从50提升到200+。另外还开发了一个自动化测试工具，使用Pytest和Allure生成可视化报告，将测试覆盖率从70%提升到95%。这些项目让我深入掌握了Python的异步编程和ML工程化部署。"\'
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

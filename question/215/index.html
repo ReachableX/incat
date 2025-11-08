@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">16、Function Call 和 MCP 的区别是什么</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': 'Function Call 和 MCP 的区别是什么',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察对AI模型交互方式的理解，特别是大语言模型（LLM）的两种关键功能调用机制。面试官想评估：
+- 你是否清楚Function Call和MCP（Multi-Component Planning）在技术实现和应用场景上的差异
+- 你能否结合最新技术动态（如GPT-4o、Claude 3等模型的更新）说明实际应用
+- 你对AI系统设计中的模块化思维是否掌握</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<ul>
+<li><p><strong>Function Call（函数调用）</strong>：
+大语言模型（如GPT-4）提供的API功能，允许模型在对话中识别用户意图后，自动调用预定义的外部函数/工具（如查天气、计算器等）。模型会输出结构化参数，由开发者执行具体操作。</p></li>
+<li><p><strong>MCP（多组件规划）</strong>：
+更复杂的系统级架构，由LLM作为"大脑"协调多个专用模块（如数据库查询、图像处理等）。模型不仅调用单一功能，还需要规划任务分解、模块调度和结果整合（如AutoGPT、LangChain的实现思路）。</p></li>
+</ul>
+
+<h3>底层原理</h3>
+
+<p><strong>技术差异对比</strong>：</p>
+
+<table>
+<thead>
+<tr>
+  <th>维度</th>
+  <th>Function Call</th>
+  <th>MCP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>执行粒度</td>
+  <td>单次原子操作（如调用一个API）</td>
+  <td>多步骤工作流（如分解→执行→验证）</td>
+</tr>
+<tr>
+  <td>系统架构</td>
+  <td>模型直接输出参数</td>
+  <td>需要任务规划器和状态跟踪机制</td>
+</tr>
+<tr>
+  <td>典型场景</td>
+  <td>简单工具调用（日历提醒）</td>
+  <td>复杂目标实现（自动写报告+发邮件）</td>
+</tr>
+<tr>
+  <td>最新进展</td>
+  <td>GPT-4 Turbo优化了调用准确性</td>
+  <td>Claude 3新增了自主任务拆解能力</td>
+</tr>
+</tbody>
+</table>
+
+<p><strong>案例说明</strong>：
+- 用户说"下周三北京飞上海的机票多少钱？"
+  - Function Call：识别为机票查询，返回{"departure":"北京","destination":"上海","date":"2024-06-XX"}
+  - MCP：可能先查航班→比价→筛选时间→生成摘要</p>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li><strong>混合架构趋势</strong>：2024年最新模型（如GPT-4o）开始融合两种方式，简单任务用Function Call，复杂任务触发MCP</li>
+<li><strong>常见追问</strong>：
+<ul>
+<li>如何设计fallback机制（当Function Call失败时是否转MCP）</li>
+<li>怎样评估调用延迟（MCP需要更多轮次交互）</li>
+</ul></li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># Function Call示例（OpenAI API格式）</span>
+<span class="n">tools</span> <span class="o">=</span> <span class="p">[{</span>
+    <span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="s2">&quot;function&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;function&quot;</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;get_flight_price&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;parameters&quot;</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="s2">&quot;object&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;properties&quot;</span><span class="p">:</span> <span class="p">{</span>
+                <span class="s2">&quot;departure&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="s2">&quot;string&quot;</span><span class="p">},</span>
+                <span class="s2">&quot;destination&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="s2">&quot;string&quot;</span><span class="p">},</span>
+                <span class="s2">&quot;date&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="s2">&quot;string&quot;</span><span class="p">}</span>
+            <span class="p">}</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}]</span>
+
+<span class="c1"># MCP伪代码（LangChain思路）</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">langchain.agents</span><span class="w"> </span><span class="kn">import</span> <span class="n">AgentExecutor</span>
+<span class="n">agent</span> <span class="o">=</span> <span class="n">AgentExecutor</span><span class="p">(</span>
+    <span class="n">tools</span><span class="o">=</span><span class="p">[</span><span class="n">flight_tool</span><span class="p">,</span> <span class="n">email_tool</span><span class="p">],</span>
+    <span class="n">planner</span><span class="o">=</span><span class="n">Claude3Planner</span><span class="p">()</span>  <span class="c1"># 2024年新增的规划模块</span>
+<span class="p">)</span>
+<span class="n">agent</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="s2">&quot;帮我订最便宜的下周北京到上海航班，并邮件发行程给同事&quot;</span><span class="p">)</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>答题框架：先定义→对比技术特点→举例说明→补充最新动态</li>
+<li>加分项：提及Azure AI Studio等平台对两种模式的支持差异</li>
+<li>避坑点：不要混淆Function Calling与普通API调用</li>
+</ul>
+
+<h2>5. 口语化总结</h2>
+
+<p>"面试官好，Function Call和MCP都是让大模型连接外部工具的方式，但粒度不同。比如查天气这种简单需求，用Function Call一次搞定；如果是'帮我规划旅行路线并预订'这种复杂任务，就需要MCP来分步协调多个模块。现在像Claude 3这类新模型，已经能根据任务复杂度自动选择用哪种方式了。"'
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

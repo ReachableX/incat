@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">"1. 介绍一下TD-IDF，实际使用调用哪个API？</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '介绍一下TF-IDF，实际使用调用哪个API？',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察对文本特征提取方法的理解，面试官想评估：
+- 你是否掌握TF-IDF的基本概念和数学原理。
+- 你能否解释TF-IDF在文本处理中的作用和优势。
+- 你是否了解实际工程中如何使用TF-IDF（如调用哪些库/API）。</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>TF-IDF（Term Frequency-Inverse Document Frequency）是一种统计方法，用于评估一个词在文档中的重要程度。它由两部分组成：
+- <strong>词频（TF）</strong>：一个词在文档中出现的频率，计算公式为：<code>TF = (词在文档中出现的次数) / (文档总词数)</code>
+- <strong>逆文档频率（IDF）</strong>：衡量词的普遍重要性，计算公式为：<code>IDF = log(文档总数 / (包含该词的文档数 + 1))</code>（加1避免除零）</p>
+
+<p>最终，TF-IDF值是TF和IDF的乘积：<code>TF-IDF = TF * IDF</code>。TF-IDF值越高，表示该词对当前文档越重要。</p>
+
+<h3>底层原理</h3>
+
+<p>TF-IDF的核心思想是：
+- <strong>TF部分</strong>：强调词在文档中的局部重要性。如果一个词在文档中频繁出现，它可能对文档的主题有较大贡献。
+- <strong>IDF部分</strong>：强调词的全局区分能力。如果一个词在很多文档中都出现（如“的”、“是”），它的区分能力较低，IDF值会较小。
+- <strong>综合效果</strong>：TF-IDF通过结合这两部分，能够有效过滤常见词，保留关键特征词。</p>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li><strong>应用场景</strong>：文本分类、信息检索、关键词提取等。</li>
+<li><strong>优缺点</strong>：
+<ul>
+<li>优点：简单高效，易于实现和理解。</li>
+<li>缺点：无法捕捉词序和语义信息（如“猫追狗”和“狗追猫”的TF-IDF向量相同）。</li>
+</ul></li>
+<li><strong>改进方法</strong>：结合Word2Vec、BERT等嵌入方法提升语义理解能力。</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 示例：使用scikit-learn计算TF-IDF</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.feature_extraction.text</span><span class="w"> </span><span class="kn">import</span> <span class="n">TfidfVectorizer</span>
+
+<span class="c1"># 示例文档集</span>
+<span class="n">documents</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s2">&quot;the cat sat on the mat&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;the dog sat on the log&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;cats and dogs are great&quot;</span>
+<span class="p">]</span>
+
+<span class="c1"># 初始化TF-IDF向量器</span>
+<span class="n">vectorizer</span> <span class="o">=</span> <span class="n">TfidfVectorizer</span><span class="p">()</span>
+
+<span class="c1"># 拟合并转换文档</span>
+<span class="n">tfidf_matrix</span> <span class="o">=</span> <span class="n">vectorizer</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="n">documents</span><span class="p">)</span>
+
+<span class="c1"># 输出特征词和TF-IDF矩阵</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;特征词：&quot;</span><span class="p">,</span> <span class="n">vectorizer</span><span class="o">.</span><span class="n">get_feature_names_out</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;TF-IDF矩阵：</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">tfidf_matrix</span><span class="o">.</span><span class="n">toarray</span><span class="p">())</span>
+
+<span class="c1"># 实际工程中，可以直接使用vectorizer.transform(new_docs)对新文档进行特征提取</span>
+</code></pre>
+</div>
+
+<p><strong>常用API</strong>：
+- <strong>Python</strong>：
+  - <code>sklearn.feature_extraction.text.TfidfVectorizer</code>（最常用）
+  - <code>gensim.models.TfidfModel</code>
+- <strong>Java</strong>：
+  - <code>org.apache.lucene.analysis.TfidfSimilarity</code>（Lucene库）
+- <strong>其他</strong>：
+  - Spark MLlib中的<code>HashingTF</code>和<code>IDF</code>类（分布式计算场景）</p>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li><strong>答题框架</strong>：先定义TF-IDF（What），再解释其组成部分和计算逻辑（How），然后说明应用场景和优缺点（Why），最后提到实际API。</li>
+<li><strong>注意事项</strong>：
+<ul>
+<li>避免只讲公式，要结合应用场景解释设计思想。</li>
+<li>准备对比TF-IDF与其他文本特征提取方法（如词袋模型、Word2Vec）。</li>
+</ul></li>
+</ul>
+
+<h2>5. 口语化总结（simple_answer）</h2>
+
+<p>"面试官您好，TF-IDF是一种用来衡量词在文档中重要性的方法。它通过词频（TF）和逆文档频率（IDF）的乘积来计算，既能体现词的局部重要性，又能过滤常见词。比如在搜索或分类任务中，TF-IDF能帮我们找到关键特征词。实际使用时，我常用scikit-learn的TfidfVectorizer，它简单高效，适合大多数文本处理任务。"
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

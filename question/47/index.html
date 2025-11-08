@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">当数据量达到上亿，该怎么提高响应速度？</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '当数据量达到上亿，该怎么提高响应速度？',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察大规模数据处理和系统优化的能力。面试官想评估：
+- 你对大数据场景下性能瓶颈的理解。
+- 你是否掌握分层优化的系统化思维（从存储到计算）。
+- 你对现代分布式技术和最新硬件加速方案的了解程度。</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>处理上亿级数据时，响应速度的优化需要系统性方案，核心矛盾是：
+- <strong>数据规模大</strong>：传统单机无法全量加载
+- <strong>计算复杂度高</strong>：简单查询可能涉及全表扫描
+- <strong>实时性要求</strong>：用户期待毫秒级响应</p>
+
+<h3>底层原理与解决方案</h3>
+
+<h4>存储层优化</h4>
+
+<ol>
+<li><p><strong>列式存储</strong>（如Parquet/ORC）：</p>
+
+<ul>
+<li>原理：按列存储数据，查询时只读取需要的列，减少I/O</li>
+<li>案例：HDFS+Parquet比传统CSV格式查询快10倍以上</li>
+</ul></li>
+<li><p><strong>数据分区与分片</strong>：</p>
+
+<ul>
+<li>原理：按时间/地域等维度分区，查询时跳过无关分区</li>
+<li>新技术：Delta Lake/Iceberg的元数据优化</li>
+</ul></li>
+</ol>
+
+<h4>计算层优化</h4>
+
+<ol>
+<li><p><strong>分布式计算框架</strong>：</p>
+
+<ul>
+<li>Spark内存计算：通过RDD/Dataset实现比MapReduce快100倍的迭代计算</li>
+<li>Flink流批一体：实时处理增量数据</li>
+</ul></li>
+<li><p><strong>向量化执行引擎</strong>（如Arrow）：</p>
+
+<ul>
+<li>原理：利用CPU SIMD指令批量处理数据</li>
+<li>效果：Apache Doris的向量化引擎使聚合查询提速5-10倍</li>
+</ul></li>
+</ol>
+
+<h4>查询层优化</h4>
+
+<ol>
+<li><p><strong>预计算</strong>：</p>
+
+<ul>
+<li>物化视图：预先计算并存储聚合结果（如HBase协处理器）</li>
+<li>Cube预聚合：Kylin的MOLAP方案</li>
+</ul></li>
+<li><p><strong>缓存策略</strong>：</p>
+
+<ul>
+<li>多级缓存：Redis→内存→本地缓存（Caffeine）</li>
+<li>智能预热：基于访问模式预测加载热点数据</li>
+</ul></li>
+</ol>
+
+<h4>硬件加速</h4>
+
+<ol>
+<li><p><strong>GPU加速</strong>：</p>
+
+<ul>
+<li>Rapids.ai库实现GPU加速的DataFrame操作</li>
+<li>适合高并行计算场景（如矩阵运算）</li>
+</ul></li>
+<li><p><strong>存算分离+RDMA网络</strong>：</p>
+
+<ul>
+<li>云原生架构下通过高速网络（如AWS EFA）降低数据传输延迟</li>
+</ul></li>
+</ol>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li><strong>实时数仓</strong>：Lambda架构→Kappa架构→流批一体演进</li>
+<li><strong>数据湖仓一体</strong>：Databricks Lakehouse方案</li>
+<li><strong>算法优化</strong>：近似查询（HyperLogLog）、索引下推</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 示例：使用Spark优化亿级数据查询（PySpark）</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pyspark.sql</span><span class="w"> </span><span class="kn">import</span> <span class="n">SparkSession</span>
+
+<span class="c1"># 1. 启用动态分区裁剪（Spark 3.0+）</span>
+<span class="n">spark</span> <span class="o">=</span> <span class="n">SparkSession</span><span class="o">.</span><span class="n">builder</span> \
+    <span class="o">.</span><span class="n">config</span><span class="p">(</span><span class="s2">&quot;spark.sql.sources.partitionOverwriteMode&quot;</span><span class="p">,</span> <span class="s2">&quot;dynamic&quot;</span><span class="p">)</span> \
+    <span class="o">.</span><span class="n">getOrCreate</span><span class="p">()</span>
+
+<span class="c1"># 2. 读取分区数据（只加载必要分区）</span>
+<span class="n">df</span> <span class="o">=</span> <span class="n">spark</span><span class="o">.</span><span class="n">read</span><span class="o">.</span><span class="n">parquet</span><span class="p">(</span><span class="s2">&quot;hdfs://data/logs/dt=2023-08-*&quot;</span><span class="p">)</span>  <span class="c1"># 仅加载8月数据</span>
+
+<span class="c1"># 3. 使用Delta Lake进行优化更新</span>
+<span class="n">df</span><span class="o">.</span><span class="n">write</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="s2">&quot;delta&quot;</span><span class="p">)</span> \
+    <span class="o">.</span><span class="n">partitionBy</span><span class="p">(</span><span class="s2">&quot;region&quot;</span><span class="p">)</span> \  <span class="c1"># 按地区分区</span>
+    <span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">&quot;/delta/events&quot;</span><span class="p">)</span>
+
+<span class="c1"># 4. 创建物化视图</span>
+<span class="n">spark</span><span class="o">.</span><span class="n">sql</span><span class="p">(</span><span class="s2">&quot;&quot;&quot;</span>
+<span class="s2">CREATE MATERIALIZED VIEW mv_sales </span>
+<span class="s2">AS SELECT product_id, SUM(amount) </span>
+<span class="s2">FROM sales </span>
+<span class="s2">GROUP BY product_id</span>
+<span class="s2">&quot;&quot;&quot;</span><span class="p">)</span>
+</code></pre>
+</div>
+
+<p>工程场景：
+- 电商大促期间，通过Flink实时计算+Redis缓存实现秒级库存更新
+- 广告点击分析使用ClickHouse+物化视图实现亚秒级响应</p>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>答题框架：按"存储→计算→查询→硬件"分层阐述，每层给出具体技术方案</li>
+<li>加分项：结合业务场景（如"如果是用户画像查询，我会..."）</li>
+<li>避坑：避免空谈"加机器"，要说明具体优化手段</li>
+</ul>
+
+<h2>5. 口语化总结</h2>
+
+<p>"面对上亿数据，我们会从四个层面优化：首先用列式存储和智能分区减少I/O；然后在计算层用Spark/Flink分布式处理，结合向量化加速；查询时通过预计算和缓存避免重复计算；最后在硬件层面考虑GPU或高速网络。比如我们曾用Delta Lake的分区优化，让查询速度从分钟级降到秒级。具体方案还要看业务场景——如果是实时统计，Flink+Redis会更合适。"'
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">
+四种自适应检索策略是怎么实现用户查询不同问题完成检索的？举几个具体例子讲一下用户问题进入你们系统的数据流动？</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '四种自适应检索策略是怎么实现用户查询不同问题完成检索的？举几个具体例子讲一下用户问题进入你们系统的数据流动？',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察对现代信息检索系统的理解，特别是如何通过自适应策略处理多样化的用户查询。面试官想评估：
+- 你是否掌握主流的自适应检索技术及其适用场景
+- 能否解释系统如何根据查询特性动态调整检索逻辑
+- 对实际工程中数据流的设计是否清晰</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>四种典型自适应策略（根据2023年行业实践）：
+1. <strong>查询意图分类路由</strong>：通过NLU模型识别查询类型（如事实型/导航型/复杂推理型），路由到不同检索模块
+2. <strong>多召回源动态加权</strong>：综合全文检索/向量检索/知识图谱等结果，根据查询特征调整权重
+3. <strong>上下文感知检索</strong>：利用会话历史或用户画像增强当前查询
+4. <strong>实时反馈调参</strong>：根据用户点击行为动态调整排序参数</p>
+
+<h3>底层原理</h3>
+
+<h4>查询意图分类路由</h4>
+
+<ul>
+<li>实现：BERT等模型预测意图类别（如电商场景可分为"比价"、"找同款"、"参数查询"）</li>
+<li>案例：用户搜索"iPhone 15续航比14好吗" → 分类为"对比型查询" → 触发比较搜索引擎</li>
+</ul>
+
+<h4>多召回源动态加权</h4>
+
+<ul>
+<li>实现：通过轻量级模型预测各召回源置信度</li>
+<li>公式：FinalScore = α<em>BM25 + β</em>VectorSim + γ*KGScore</li>
+<li>案例：搜索"周杰伦的晴天创作背景" → 向量检索权重提升（语义匹配）</li>
+</ul>
+
+<h4>上下文感知检索</h4>
+
+<ul>
+<li>实现：维护会话状态，用GRU等模型编码历史query</li>
+<li>案例：连续查询"特斯拉"→"2023销量" → 第二个query自动添加"特斯拉"上下文</li>
+</ul>
+
+<h4>实时反馈调参</h4>
+
+<ul>
+<li>实现：流式计算用户行为（停留时长/点击位置）</li>
+<li>案例：观察到用户频繁点击第二页结果 → 调高长尾item的曝光权重</li>
+</ul>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>混合检索（Hybrid Search）：结合关键词与向量检索的最新方案</li>
+<li>低延迟要求：工业级系统需在50-100ms内完成全流程</li>
+<li>常见追问：如何解决冷启动问题？多模态查询如何处理？</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 示例：多召回源加权融合的伪代码</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">HybridRetriever</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">keyword_retriever</span> <span class="o">=</span> <span class="n">BM25Retriever</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">vector_retriever</span> <span class="o">=</span> <span class="n">FaissRetriever</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">weight_predictor</span> <span class="o">=</span> <span class="n">MLP</span><span class="p">()</span>  <span class="c1"># 预测各源权重</span>
+
+    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">retrieve</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">query</span><span class="p">,</span> <span class="n">context</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="c1"># 并行召回</span>
+        <span class="n">kw_results</span> <span class="o">=</span> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">keyword_retriever</span><span class="p">(</span><span class="n">query</span><span class="p">)</span>
+        <span class="n">vec_results</span> <span class="o">=</span> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">vector_retriever</span><span class="p">(</span><span class="n">query</span><span class="p">)</span>
+
+        <span class="c1"># 动态权重预测</span>
+        <span class="n">weights</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">weight_predictor</span><span class="p">(</span>
+            <span class="n">query_embedding</span><span class="o">=</span><span class="n">encode</span><span class="p">(</span><span class="n">query</span><span class="p">),</span>
+            <span class="n">context_embedding</span><span class="o">=</span><span class="n">encode</span><span class="p">(</span><span class="n">context</span><span class="p">)</span> <span class="k">if</span> <span class="n">context</span> <span class="k">else</span> <span class="kc">None</span>
+        <span class="p">)</span>
+
+        <span class="c1"># 融合排序</span>
+        <span class="n">combined</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">doc</span> <span class="ow">in</span> <span class="nb">set</span><span class="p">(</span><span class="n">kw_results</span> <span class="o">+</span> <span class="n">vec_results</span><span class="p">):</span>
+            <span class="n">score</span> <span class="o">=</span> <span class="n">weights</span><span class="p">[</span><span class="s2">&quot;bm25&quot;</span><span class="p">]</span><span class="o">*</span><span class="n">doc</span><span class="o">.</span><span class="n">bm25_score</span> <span class="o">+</span> <span class="n">weights</span><span class="p">[</span><span class="s2">&quot;vector&quot;</span><span class="p">]</span><span class="o">*</span><span class="n">doc</span><span class="o">.</span><span class="n">vector_score</span>
+            <span class="n">combined</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">doc</span><span class="p">,</span> <span class="n">score</span><span class="p">))</span>
+
+        <span class="k">return</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">combined</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="o">-</span><span class="n">x</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+</code></pre>
+</div>
+
+<p>数据流动示例（电商搜索场景）：
+1. 用户输入："适合油皮的200元以内防晒霜"
+2. 系统处理流：
+   - 意图识别 → 美妆产品推荐类
+   - 属性提取 → {"肤质":"油皮","价格":"&lt;200","品类":"防晒"}
+   - 多路召回：
+     * 关键词检索：匹配商品标题/描述
+     * 向量检索：查找"油皮防晒"语义相似商品
+     * 知识图谱：筛选符合价格段的合规产品
+   - 动态融合：因检测到明确属性，提升关键词检索权重
+   - 排序阶段：加入实时库存/销量等业务因子
+3. 返回结果：排序后的商品列表（附带高亮匹配字段）</p>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>答题框架：先分类说明策略（4种），再选1-2个深入解释实现，最后用数据流案例串联</li>
+<li>注意事项：强调业务场景的适配性（如电商vs搜索引擎差异）</li>
+<li>加分点：提及检索效率与质量平衡的工程实践</li>
+</ul>
+
+<h2>5. 口语化总结</h2>
+
+<p>"我们主要通过四种策略实现自适应检索：首先用模型判断查询类型，比如是找具体商品还是比价；然后综合关键词、语义等多路召回结果，根据查询特点动态调整权重；还会考虑用户之前的搜索记录；最后根据实时点击数据优化排序。例如当用户搜索'预算5000的轻薄本'时，系统会优先筛选价格符合条件的商品，并在排序时加大配置参数的权重。整个过程通常在百毫秒内完成，且不同业务会定制策略组合。"',
+'simple_answer': '"我们主要用四种方法智能处理不同查询：1) 先判断问题类型，比如是找商品还是问知识；2) 同时用多种技术搜索（关键词+语义匹配），再根据问题特点自动调整结果组合；3) 结合用户之前的搜索记录理解当前问题；4) 根据用户点击实时优化。比如搜‘儿童电话手表防水款’，系统会先识别这是精准商品查询，然后重点匹配标题中的关键词，同时确保‘防水’属性被满足，最后把销量好的排前面。"'
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

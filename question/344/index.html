@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">4. 介绍一下你用Coze搭建的工作流。
+5. 计算文本相似度，怎样处理高频词和低频词？</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '4. 介绍一下你用Coze搭建的工作流。',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察候选人对低代码/无代码平台的实际应用能力，以及工作流设计的逻辑性。面试官想评估：
+- 你是否能清晰描述一个完整的工作流设计
+- 你对Coze平台核心功能的理解程度
+- 工作流是否解决了实际问题，设计是否合理</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>Coze是字节跳动推出的AI Bot开发平台，支持通过可视化方式搭建对话机器人。工作流是其核心功能之一，允许用户通过拖拽节点构建复杂的业务逻辑处理流程。</p>
+
+<h3>典型工作流案例</h3>
+
+<ol>
+<li><p>电商客服机器人工作流：</p>
+
+<ul>
+<li>触发条件：用户咨询订单状态</li>
+<li>节点1：调用订单系统API获取订单数据</li>
+<li>节点2：判断订单状态（已发货/未发货）</li>
+<li>节点3：根据不同状态生成回复模板</li>
+<li>节点4：插入物流信息（如已发货）</li>
+<li>输出：组合最终回复给用户</li>
+</ul></li>
+<li><p>技术文档问答工作流：</p>
+
+<ul>
+<li>触发条件：用户技术问题</li>
+<li>节点1：调用向量数据库检索相似问题</li>
+<li>节点2：判断置信度（阈值判断）</li>
+<li>节点3：高置信度直接返回答案</li>
+<li>节点4：低置信度转人工或提示不确定</li>
+</ul></li>
+</ol>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>条件分支设计</li>
+<li>API调用异常处理</li>
+<li>上下文记忆实现</li>
+<li>多轮对话管理</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<p>建议准备一个具体的案例，包含：
+- 业务背景
+- 工作流图示
+- 关键节点说明
+- 效果评估指标</p>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>采用STAR法则描述</li>
+<li>突出自动化处理逻辑</li>
+<li>说明异常处理机制</li>
+<li>准备性能优化思考',
+'simple_answer': '"我在Coze上搭建过一个电商售后处理工作流。当用户咨询订单问题时，工作流会先调用订单系统API获取状态，如果是退货请求就自动触发退货流程，同时通知客服跟进。整个流程通过5个条件判断节点实现了常见问题的自动化处理，将客服处理量减少了40%。"'
+}</li>
+</ul>
+
+<p>{
+'question': '5. 计算文本相似度，怎样处理高频词和低频词？',
+'response': '## 1. 问题拆解与考察核心
+这道题考察文本处理的基础能力，特别是对TF-IDF、词向量等技术的理解。面试官想评估：
+- 对词频分布问题的认识
+- 常见解决方案的掌握程度
+- 实际工程实现能力</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>高频词（如"的"、"是"）往往携带较少语义信息，而低频词（专业术语）可能很重要但统计不足，需要特殊处理。</p>
+
+<h3>解决方案</h3>
+
+<ol>
+<li><p>TF-IDF加权：</p>
+
+<ul>
+<li>降低高频词权重：通过逆文档频率（IDF）惩罚常见词</li>
+<li>提升低频词权重：保留其TF值</li>
+</ul></li>
+<li><p>停用词过滤：</p>
+
+<ul>
+<li>预先移除高频无意义词</li>
+<li>需要领域适配的停用词表</li>
+</ul></li>
+<li><p>词向量平滑：</p>
+
+<ul>
+<li>对低频词使用subword或字符级表示</li>
+<li>FastText的n-gram特征</li>
+</ul></li>
+<li><p>深度学习方案：</p>
+
+<ul>
+<li>注意力机制自动学习重要词</li>
+<li>BERT等预训练模型的内置处理</li>
+</ul></li>
+</ol>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>词频分布分析（Zipf定律）</li>
+<li>OOV问题处理</li>
+<li>领域自适应方法</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<p>python
+from sklearn.feature_extraction.text import TfidfVectorizer
+import jieba</p>
+
+<h1>示例：TF-IDF处理中文文本</h1>
+
+<p>def chinese_text_similarity(text1, text2):
+    # 分词
+    text1 = " ".join(jieba.cut(text1))
+    text2 = " ".join(jieba.cut(text2))</p>
+
+<pre><code># 构建TF-IDF模型（自动处理高频词）
+vectorizer = TfidfVectorizer(tokenizer=lambda x: x.split())
+tfidf = vectorizer.fit_transform([text1, text2])
+
+# 计算余弦相似度
+return (tfidf * tfidf.T).A[0,1]
+</code></pre>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>从传统方法讲到深度学习方法</li>
+<li>强调领域适应性</li>
+<li>准备具体场景的解决方案</li>
+<li>说明评估指标选择',
+'simple_answer': '"处理文本相似度时，高频词和低频词需要区别对待。对于高频词，我们会用TF-IDF降低权重或直接过滤；对于低频词，可以采用subword分解或引入外部知识。在实际项目中，我们结合TF-IDF和词向量，并针对领域数据调整停用词表，这样能提升相似度计算的准确性。"'
+}</li>
+</ul>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

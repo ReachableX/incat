@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">3.你的这些数据是如何处理的
+4.讲解一下rag流程
+5.你的数据量有多少"</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '3.你的这些数据是如何处理的\n4.讲解一下rag流程\n5.你的数据量有多少',
+'response': '## 1. 问题拆解与考察核心
+这三个问题分别考察：
+- <strong>数据处理</strong>：评估数据清洗、标注、增强等工程能力，以及是否符合AI模型训练要求
+- <strong>RAG流程</strong>：测试对检索增强生成（当前AIGC核心技术）的掌握深度
+- <strong>数据规模</strong>：验证项目经验真实性，考察是否具备大数据处理能力</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>问题3：数据处理</h3>
+
+<h4>基础概念</h4>
+
+<p>数据处理包含从原始数据到模型可用数据的全流程，典型步骤：
+1. <strong>采集</strong>：通过爬虫/API/人工收集原始数据
+2. <strong>清洗</strong>：去除重复/错误/敏感数据（如GDPR合规处理）
+3. <strong>标注</strong>：对无监督数据添加标签（如NER实体标注）
+4. <strong>增强</strong>：通过回译/同义词替换扩充数据量</p>
+
+<h4>底层原理</h4>
+
+<ul>
+<li><strong>质量检验</strong>：使用困惑度(Perplexity)/一致性检查确保数据质量</li>
+<li><strong>向量化处理</strong>：用Embedding模型（如text-embedding-3-small）将文本转为向量</li>
+<li><strong>索引优化</strong>：对结构化数据建立FAISS/Annoy索引加速检索</li>
+</ul>
+
+<h4>延伸知识点</h4>
+
+<ul>
+<li>数据版本控制（DVC）</li>
+<li>差分隐私处理</li>
+<li>多模态数据处理（文本+图像）</li>
+</ul>
+
+<h3>问题4：RAG流程</h3>
+
+<h4>基础概念</h4>
+
+<p>检索增强生成（RAG）分三阶段：
+1. <strong>检索</strong>：从知识库找到相关文档
+2. <strong>增强</strong>：将检索结果注入Prompt
+3. <strong>生成</strong>：LLM基于增强上下文输出结果</p>
+
+<h4>底层原理</h4>
+
+<ul>
+<li><strong>检索阶段</strong>：
+<ul>
+<li>使用稠密检索（Dense Retrieval）替代传统BM25</li>
+<li>典型方案：向量数据库（Pinecone）+ 双塔模型</li>
+</ul></li>
+<li><strong>生成阶段</strong>：
+<ul>
+<li>采用重排序（Re-Rank）优化结果</li>
+<li>最新方案：FLARE等主动检索技术</li>
+</ul></li>
+</ul>
+
+<h4>延伸知识点</h4>
+
+<ul>
+<li>HyDE（假设性文档嵌入）</li>
+<li>自优化RAG系统</li>
+<li>检索结果可信度评估</li>
+</ul>
+
+<h3>问题5：数据量级</h3>
+
+<h4>行业基准</h4>
+
+<ul>
+<li>预训练模型：TB级（如The Pile数据集800GB）</li>
+<li>垂直领域模型：通常10-100GB</li>
+<li>企业知识库：百万级文档常见</li>
+</ul>
+
+<h4>关键指标</h4>
+
+<ul>
+<li>数据维度：需说明文本/图像/视频类型</li>
+<li>处理吞吐：如每日处理10TB日志数据</li>
+<li>存储方案：对象存储（S3）+ 向量数据库</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># RAG核心代码示例（简化版）</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">langchain_core.retrievers</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseRetriever</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">langchain_core.language_models</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseLLM</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">RAGSystem</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">retriever</span><span class="p">:</span> <span class="n">BaseRetriever</span><span class="p">,</span> <span class="n">llm</span><span class="p">:</span> <span class="n">BaseLLM</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">retriever</span> <span class="o">=</span> <span class="n">retriever</span>  <span class="c1"># 检索器（如FAISS）</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">llm</span> <span class="o">=</span> <span class="n">llm</span>  <span class="c1"># 大语言模型（如GPT-4）</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">query</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">question</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+        <span class="c1"># 1. 检索阶段</span>
+        <span class="n">docs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">retriever</span><span class="o">.</span><span class="n">get_relevant_documents</span><span class="p">(</span><span class="n">question</span><span class="p">)</span>
+
+        <span class="c1"># 2. 增强Prompt</span>
+        <span class="n">context</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="n">doc</span><span class="o">.</span><span class="n">page_content</span> <span class="k">for</span> <span class="n">doc</span> <span class="ow">in</span> <span class="n">docs</span><span class="p">])</span>
+        <span class="n">augmented_prompt</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;基于以下上下文：</span><span class="se">\n</span><span class="si">{</span><span class="n">context</span><span class="si">}</span><span class="se">\n\n</span><span class="s2">问题：</span><span class="si">{</span><span class="n">question</span><span class="si">}</span><span class="s2">&quot;</span>
+
+        <span class="c1"># 3. 生成阶段</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">llm</span><span class="o">.</span><span class="n">invoke</span><span class="p">(</span><span class="n">augmented_prompt</span><span class="p">)</span>
+
+<span class="c1"># 实际工程中会添加：缓存机制、重排序、反馈学习等模块</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>数据处理：强调质量把控和合规性</li>
+<li>RAG流程：突出检索效率与生成质量的平衡</li>
+<li>数据量：区分原始数据/可用数据，说明清洗损耗</li>
+</ul>
+
+<h2>5. 口语化总结</h2>
+
+<p>"数据处理我们会经过严格清洗和向量化，比如用BERT模型处理文本后存入Milvus。RAG流程简单说就是三步：先用问题检索相关知识，再把结果喂给LLM生成答案。数据量方面，我们的知识库有200万+文档，但会经过去重和过滤，实际训练用到约50GB高质量数据。"
+',
+'simple_answer': '"我们数据处理会经过清洗、标注、向量化标准流程，RAG就是先检索相关知识再让大模型生成答案。目前系统处理过200多万文档，实际训练用到的精标数据约50GB。"
+'
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

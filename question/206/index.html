@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">4、介绍一下Query查询有哪些改写方式</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '介绍一下Query查询有哪些改写方式',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察对搜索引擎、数据库查询优化或自然语言处理（NLP）中查询改写技术的理解。面试官想评估：
+- 你是否掌握常见的查询改写方法及其适用场景。
+- 你能否区分不同改写方式的技术原理和实际效果。
+- 你对最新技术趋势（如基于大模型的改写）是否有了解。</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>查询改写（Query Rewriting）是指在不改变用户意图的前提下，对原始查询进行优化或扩展，以提高检索或处理的准确性。常见的应用场景包括搜索引擎、推荐系统、对话系统等。</p>
+
+<h3>底层原理</h3>
+
+<ol>
+<li><p><strong>同义词替换</strong>：</p>
+
+<ul>
+<li>原理：将查询中的词替换为语义相同的词（如“电脑”改为“计算机”）。</li>
+<li>技术实现：基于预定义的同义词词典或词嵌入（如Word2Vec、GloVe）计算相似度。</li>
+<li>案例：用户查询“如何减肥”可能被改写为“如何减重”。</li>
+</ul></li>
+<li><p><strong>查询扩展</strong>：</p>
+
+<ul>
+<li>原理：添加相关词或短语以丰富查询（如“苹果”扩展为“苹果 水果”或“苹果 公司”）。</li>
+<li>技术实现：基于共现统计（如TF-IDF）或上下文感知模型（如BERT）。</li>
+<li>案例：在电商搜索中，“手机”可能扩展为“手机 5G 新款”。</li>
+</ul></li>
+<li><p><strong>拼写纠正</strong>：</p>
+
+<ul>
+<li>原理：自动修正拼写错误（如“teh”改为“the”）。</li>
+<li>技术实现：基于编辑距离（Levenshtein Distance）或语言模型（如N-gram）。</li>
+<li>案例：用户输入“吸尘器 评测”可能被纠正为“吸尘器 评测”。</li>
+</ul></li>
+<li><p><strong>意图改写</strong>：</p>
+
+<ul>
+<li>原理：将模糊查询转化为明确意图（如“最近的咖啡店”改为“咖啡店 附近 1公里”）。</li>
+<li>技术实现：基于规则模板或序列到序列（Seq2Seq）模型。</li>
+<li>案例：在对话系统中，“我想吃辣的”可能改写为“推荐 川菜 餐厅”。</li>
+</ul></li>
+<li><p><strong>结构化改写</strong>：</p>
+
+<ul>
+<li>原理：将自然语言查询转化为结构化查询（如SQL或布尔表达式）。</li>
+<li>技术实现：基于语义解析（如Semantic Parsing）或大模型（如GPT-4）。</li>
+<li>案例：用户输入“找价格低于5000的笔记本电脑”可能被改写为“SELECT * FROM products WHERE price &lt; 5000 AND category = 'laptop'”。</li>
+</ul></li>
+<li><p><strong>基于大模型的改写</strong>：</p>
+
+<ul>
+<li>原理：利用LLM（如ChatGPT）生成更自然或更符合上下文的查询。</li>
+<li>技术实现：通过提示工程（Prompt Engineering）或微调模型。</li>
+<li>案例：用户输入“帮我找个地方吃饭”可能被改写为“推荐 附近 评分高的 餐厅”。</li>
+</ul></li>
+</ol>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li><strong>多语言改写</strong>：将查询翻译为目标语言（如“天气 北京”翻译为“weather Beijing”）。</li>
+<li><strong>个性化改写</strong>：根据用户历史行为调整查询（如“手机”改为“iPhone”对果粉用户）。</li>
+<li><strong>实时反馈改写</strong>：根据初步检索结果动态优化查询（如增加过滤条件）。</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 示例：基于同义词替换的简单实现</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">nltk.corpus</span><span class="w"> </span><span class="kn">import</span> <span class="n">wordnet</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">synonym_replacement</span><span class="p">(</span><span class="n">query</span><span class="p">):</span>
+    <span class="n">words</span> <span class="o">=</span> <span class="n">query</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>
+    <span class="n">new_query</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">word</span> <span class="ow">in</span> <span class="n">words</span><span class="p">:</span>
+        <span class="n">synonyms</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+        <span class="k">for</span> <span class="n">syn</span> <span class="ow">in</span> <span class="n">wordnet</span><span class="o">.</span><span class="n">synsets</span><span class="p">(</span><span class="n">word</span><span class="p">):</span>
+            <span class="k">for</span> <span class="n">lemma</span> <span class="ow">in</span> <span class="n">syn</span><span class="o">.</span><span class="n">lemmas</span><span class="p">():</span>
+                <span class="n">synonyms</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">lemma</span><span class="o">.</span><span class="n">name</span><span class="p">())</span>
+        <span class="k">if</span> <span class="n">synonyms</span><span class="p">:</span>
+            <span class="n">new_query</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">synonyms</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>  <span class="c1"># 取第一个同义词</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">new_query</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">word</span><span class="p">)</span>
+    <span class="k">return</span> <span class="s1">&#39; &#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">new_query</span><span class="p">)</span>
+
+<span class="c1"># 示例调用</span>
+<span class="n">original_query</span> <span class="o">=</span> <span class="s2">&quot;how to learn programming&quot;</span>
+<span class="n">rewritten_query</span> <span class="o">=</span> <span class="n">synonym_replacement</span><span class="p">(</span><span class="n">original_query</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">rewritten_query</span><span class="p">)</span>  <span class="c1"># 输出可能是 &quot;how to study programming&quot;</span>
+
+<span class="c1"># 实际工程中，可使用现成工具如Hugging Face的BERT模型：</span>
+<span class="c1"># from transformers import pipeline</span>
+<span class="c1"># rewriter = pipeline(&quot;text2text-generation&quot;, model=&quot;tscholak/cxmefzzi&quot;)</span>
+<span class="c1"># rewritten_query = rewriter(&quot;how to learn programming&quot;)</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>答题框架：先分类（同义词、扩展、纠正等），再分别说明原理和案例。</li>
+<li>注意事项：强调改写需保留用户意图；提及最新技术（如LLM）可加分。</li>
+<li>对比分析：可对比不同方法的优缺点（如规则 vs. 模型）。',
+'simple_answer': '"面试官您好，查询改写主要有几种方式：一是同义词替换，比如把“电脑”改成“计算机”；二是查询扩展，比如“苹果”可以加上“水果”或“公司”来明确意图；三是拼写纠正，自动修正用户输入的错误；四是意图改写，把模糊查询转成明确条件；五是用大模型（如GPT）生成更自然的查询。实际应用中会根据场景组合这些方法，比如电商搜索会同时做同义词和扩展。"'
+}</li>
+</ul>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

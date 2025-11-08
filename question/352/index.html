@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">9. 一个句子有五个字，用Bert模型，输出是什么？
+10. TF-IDF如何向量化？</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '9. 一个句子有五个字，用Bert模型，输出是什么？',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察对BERT模型输入输出机制的理解。面试官想评估：
+- 你是否清楚BERT的输入输出结构
+- 能否解释不同输出层的含义
+- 对序列长度限制等工程细节是否了解</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>BERT（Bidirectional Encoder Representations from Transformers）是一种基于Transformer编码器的预训练语言模型。对于输入文本，BERT会输出每个token的上下文相关表示。</p>
+
+<h3>底层原理</h3>
+
+<p>BERT的输出包含：
+1. 最后一层隐藏状态（sequence_output）：形状为[batch_size, seq_length, hidden_size]，包含每个token的上下文表示
+2. 池化输出（pooled_output）：形状为[batch_size, hidden_size]，通常取[CLS]标记的表示，用于分类任务</p>
+
+<p>对于5字句子：
+- 实际输入会添加[CLS]和[SEP]标记，变成7个token
+- 默认BERT-base模型hidden_size=768
+- 因此sequence_output形状为[1, 7, 768]，pooled_output为[1, 768]</p>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>最大序列长度限制（通常512）</li>
+<li>不同层输出的区别（越深层语义信息越丰富）</li>
+<li>子词切分（WordPiece）对输出的影响</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<p>python
+from transformers import BertTokenizer, BertModel</p>
+
+<p>tokenizer = BertTokenizer.from_pretrained('bert-base-chinese')
+model = BertModel.from_pretrained('bert-base-chinese')</p>
+
+<p>inputs = tokenizer("这是一个五字句子", return_tensors="pt")
+outputs = model(**inputs)</p>
+
+<p>print(outputs.last_hidden_state.shape)  # torch.Size([1, 7, 768])
+print(outputs.pooler_output.shape)  # torch.Size([1, 768])</p>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>明确说明输入会添加特殊标记</li>
+<li>区分不同输出层的用途</li>
+<li>提及实际应用中的长度限制</li>
+</ul>
+
+<p>simple_answer: "对于5字句子，BERT实际会输出7个token的表示（因为添加了[CLS]和[SEP]标记）。主要输出有两个：1) 每个token的768维向量（7×768）；2) [CLS]标记的768维向量，常用于分类任务。"
+}</p>
+
+<p>{
+'question': '10. TF-IDF如何向量化？',
+'response': '## 1. 问题拆解与考察核心
+这道题考察传统文本表示方法。面试官想评估：
+- 对TF-IDF计算过程的理解
+- 文本向量化的工程实现能力
+- 与传统词袋模型的区别</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>TF-IDF（词频-逆文档频率）是一种统计方法，用于评估单词在文档中的重要程度。它由两部分组成：
+- TF（词频）：单词在文档中出现的频率
+- IDF（逆文档频率）：降低常见词权重的因子</p>
+
+<h3>底层原理</h3>
+
+<p>计算步骤：
+1. 计算TF：某词在文档中出现次数/文档总词数
+2. 计算IDF：log(总文档数/包含该词的文档数 + 1)
+3. TF-IDF = TF × IDF</p>
+
+<p>向量化过程：
+1. 构建词汇表
+2. 对每个文档计算每个词的TF-IDF值
+3. 组成词频向量</p>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>平滑处理（+1避免除零）</li>
+<li>归一化方法（L2 norm）</li>
+<li>与Word2Vec等嵌入方法的比较</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<p>python
+from sklearn.feature_extraction.text import TfidfVectorizer</p>
+
+<p>corpus = [
+    '这是第一个文档',
+    '这是第二个文档',
+    '第三个文档在这里'
+]</p>
+
+<p>vectorizer = TfidfVectorizer()
+X = vectorizer.fit_transform(corpus)</p>
+
+<p>print(X.shape)  # (3, 8) 3文档8个不同词
+print(vectorizer.get_feature_names_out())  # 词汇表</p>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>明确分步解释TF和IDF计算</li>
+<li>强调稀疏向量特性</li>
+<li>准备与深度学习方法对比</li>
+</ul>
+
+<p>simple_answer: "TF-IDF向量化分三步：1) 统计每个词的词频(TF)；2) 计算逆文档频率(IDF)降低常见词权重；3) 将TF×IDF得到最终值。实践中用sklearn的TfidfVectorizer可以自动完成，输出是稀疏矩阵，每行代表一个文档的TF-IDF向量。"
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

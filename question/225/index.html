@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">6、有测过查询重构的准确率吗？准确率多少？用什么模型？</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '有测过查询重构的准确率吗？准确率多少？用什么模型？',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察候选人在实际项目中对查询重构（Query Reformulation）任务的实践经验和技术选型能力。面试官想评估：
+- 是否具备完整的实验评估方法论（如指标设计、测试集构建）
+- 对模型性能的量化分析能力（准确率、召回率等）
+- 对当前主流模型（如LLM、传统NLP模型）的应用理解</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>查询重构是指将用户原始搜索查询（如"便宜手机"）优化为更符合搜索引擎需求的表达（如"2023年高性价比智能手机推荐"）。核心挑战在于：
+- 语义理解：保留用户原始意图
+- 扩展能力：补充必要上下文
+- 流畅性：生成符合语法规范的查询</p>
+
+<h3>底层原理</h3>
+
+<p>当前行业主流方案（2023-2024）：
+1. <strong>基于LLM的方案</strong>：
+   - 使用GPT-4、Claude或开源模型（如Llama 2）进行few-shot prompting
+   - 典型准确率：在电商场景下可达78-85%（需定义明确评估标准）
+   - 优势：零样本适应能力强，能处理复杂意图</p>
+
+<ol start="2">
+<li><strong>传统NLP模型</strong>：
+<ul>
+<li>BERT+Seq2Seq架构（如T5）</li>
+<li>典型准确率：65-75%（依赖训练数据量）</li>
+<li>优势：计算成本低，适合实时系统</li>
+</ul></li>
+</ol>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>评估指标：除准确率外，还需关注：
+<ul>
+<li>意图保持率（通过人工评估或语义相似度模型）</li>
+<li>点击率提升（线上A/B测试）</li>
+<li>响应延迟（尤其对LLM方案）</li>
+</ul></li>
+<li>最新趋势：Google已开始测试Gemini在搜索重构中的应用，百度文心大模型在中文场景准确率可达82%（公开论文数据）</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 示例：基于T5的查询重构评估代码框架</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">transformers</span><span class="w"> </span><span class="kn">import</span> <span class="n">T5ForConditionalGeneration</span><span class="p">,</span> <span class="n">T5Tokenizer</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">evaluate</span> <span class="c1"># Hugging Face评估库</span>
+
+<span class="c1"># 1. 加载模型</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">T5ForConditionalGeneration</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span><span class="s2">&quot;t5-small&quot;</span><span class="p">)</span>
+<span class="n">tokenizer</span> <span class="o">=</span> <span class="n">T5Tokenizer</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span><span class="s2">&quot;t5-small&quot;</span><span class="p">)</span>
+
+<span class="c1"># 2. 测试数据示例</span>
+<span class="n">test_queries</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;便宜手机&quot;</span><span class="p">,</span> <span class="s2">&quot;头疼怎么办&quot;</span><span class="p">]</span>
+<span class="n">gold_answers</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;2023年高性价比智能手机推荐&quot;</span><span class="p">,</span> <span class="s2">&quot;头痛的原因及缓解方法&quot;</span><span class="p">]</span>
+
+<span class="c1"># 3. 预测与评估</span>
+<span class="n">predictions</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">query</span> <span class="ow">in</span> <span class="n">test_queries</span><span class="p">:</span>
+    <span class="n">input_text</span> <span class="o">=</span> <span class="s2">&quot;reformulate: &quot;</span> <span class="o">+</span> <span class="n">query</span>
+    <span class="n">inputs</span> <span class="o">=</span> <span class="n">tokenizer</span><span class="p">(</span><span class="n">input_text</span><span class="p">,</span> <span class="n">return_tensors</span><span class="o">=</span><span class="s2">&quot;pt&quot;</span><span class="p">)</span>
+    <span class="n">outputs</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">generate</span><span class="p">(</span><span class="o">**</span><span class="n">inputs</span><span class="p">)</span>
+    <span class="n">predictions</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">tokenizer</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="n">outputs</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">skip_special_tokens</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+
+<span class="c1"># 4. 计算准确率（需自定义匹配规则）</span>
+<span class="n">accuracy</span> <span class="o">=</span> <span class="n">evaluate</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">&quot;accuracy&quot;</span><span class="p">)</span>
+<span class="n">results</span> <span class="o">=</span> <span class="n">accuracy</span><span class="o">.</span><span class="n">compute</span><span class="p">(</span>
+    <span class="n">predictions</span><span class="o">=</span><span class="n">predictions</span><span class="p">,</span>
+    <span class="n">references</span><span class="o">=</span><span class="n">gold_answers</span><span class="p">,</span>
+    <span class="c1"># 可设置模糊匹配（如ROUGE-L）</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Reformulation Accuracy: </span><span class="si">{</span><span class="n">results</span><span class="p">[</span><span class="s1">&#39;accuracy&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">.2%</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</code></pre>
+</div>
+
+<p>工程注意事项：
+- 生产环境建议使用量化后的模型（如ONNX格式）
+- 对LLM方案需设计prompt模板（示例："请将以下搜索查询优化为更专业的形式，保持原意：{query}"）</p>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>回答框架：
+<ol>
+<li>明确评估标准（如何定义"准确"）</li>
+<li>分场景说明（简单查询vs复杂需求）</li>
+<li>对比不同技术方案</li>
+<li>提及线上效果验证（如有）</li>
+</ol></li>
+<li>避坑指南：
+<ul>
+<li>避免笼统说"准确率90%"（需说明测试集规模）</li>
+<li>区分学术数据集（如CANARD）和工业场景差异</li>
+</ul></li>
+</ul>
+
+<h2>5. 口语化总结</h2>
+
+<p>"在我们的电商搜索项目中，测试过基于T5和GPT-3.5的查询重构方案。使用人工标注的2000条测试集，T5在精确匹配（exact match）上达到68%准确率，而GPT-3.5通过prompt engineering能达到82%。不过实际部署时选择了T5，因为它的响应速度更快（平均120ms vs 800ms）。当前我们正在评估Claude 2在长尾查询上的表现，初步测试显示对复杂意图的准确率提升约15%。"'
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

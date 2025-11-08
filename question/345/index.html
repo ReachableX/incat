@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">6. RAG系统怎样做文本去噪和切块？
+7. 怎样处理过拟合和欠拟合问题？"</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '6. RAG系统怎样做文本去噪和切块？',
+'response': '## 1. 问题拆解与考察核心
+这道题考察对RAG（Retrieval-Augmented Generation）系统预处理环节的理解，重点评估：
+- 文本清洗（去噪）的常见方法和技术选型
+- 文档分块（chunking）的策略与工程实现
+- 对下游任务（检索+生成）影响的认知</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>RAG系统需要从海量文本中检索相关信息辅助生成，原始文本常包含无关内容（广告、导航栏等）和结构问题，因此需要：
+1. <strong>去噪</strong>：移除与语义无关的干扰内容
+2. <strong>切块</strong>：将长文档分割为适合检索的片段</p>
+
+<h3>底层原理</h3>
+
+<h4>文本去噪</h4>
+
+<ul>
+<li><strong>规则方法</strong>：
+<ul>
+<li>HTML标签去除：用BeautifulSoup等库清除网页标签</li>
+<li>广告过滤：基于正则表达式匹配典型广告模式（如"点击这里"）</li>
+<li>停用词清理：移除"的"、"是"等高频低信息量词（需保留专业领域停用词）</li>
+</ul></li>
+<li><strong>机器学习方法</strong>：
+<ul>
+<li>分类模型：训练文本二分类器（内容/非内容）</li>
+<li>最新进展：LLM辅助清洗（如用GPT-3.5判断段落相关性）</li>
+</ul></li>
+</ul>
+
+<h4>文本切块</h4>
+
+<ul>
+<li><strong>固定长度分块</strong>：
+<ul>
+<li>按字符/词数切分（如512个token）</li>
+<li>问题：可能切断语义连贯性</li>
+</ul></li>
+<li><strong>语义分块</strong>：
+<ul>
+<li>基于句子边界检测（spaCy等NLP工具）</li>
+<li>递归分块：直到块大小符合模型输入限制</li>
+<li>最新方法：使用嵌入相似度检测语义边界</li>
+</ul></li>
+</ul>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>分块重叠（overlap）设计：相邻块保留10-20%重叠内容避免信息断裂</li>
+<li>结构化文档处理：PDF/PPT需先提取文本再分块</li>
+<li>评估指标：检索召回率、生成质量人工评估</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 示例：结合语义的分块实现（使用LangChain）</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">langchain.text_splitter</span><span class="w"> </span><span class="kn">import</span> <span class="n">RecursiveCharacterTextSplitter</span>
+
+<span class="n">text_splitter</span> <span class="o">=</span> <span class="n">RecursiveCharacterTextSplitter</span><span class="p">(</span>
+    <span class="n">chunk_size</span><span class="o">=</span><span class="mi">500</span><span class="p">,</span>
+    <span class="n">chunk_overlap</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span>
+    <span class="n">length_function</span><span class="o">=</span><span class="nb">len</span><span class="p">,</span>
+    <span class="n">separators</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;</span><span class="se">\n\n</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;。&quot;</span><span class="p">,</span> <span class="s2">&quot;？&quot;</span><span class="p">,</span> <span class="s2">&quot;！&quot;</span><span class="p">]</span>
+<span class="p">)</span>
+
+<span class="n">chunks</span> <span class="o">=</span> <span class="n">text_splitter</span><span class="o">.</span><span class="n">create_documents</span><span class="p">([</span><span class="n">raw_text</span><span class="p">])</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>强调处理流程的层次性：原始文本→清洗→分块→向量化</li>
+<li>区分不同场景需求：技术文档需保留代码块，新闻需保持段落完整</li>
+<li>提及权衡：大块提高上下文完整性但降低检索效率',
+'simple_answer': '"在RAG系统中，我们首先用规则和模型去除无关内容（比如网页广告），然后用语义分块把文档切成适合检索的段落。比如技术文档会按函数说明分块，新闻可能按段落切分，同时保留部分重叠避免信息断裂。最新方法还会用LLM辅助判断内容相关性。"'
+}</li>
+</ul>
+
+<p>{
+'question': '7. 怎样处理过拟合和欠拟合问题？',
+'response': '## 1. 问题拆解与考察核心
+该问题考察机器学习基础能力，面试官希望了解：
+- 对模型偏差-方差权衡的理解深度
+- 针对不同问题的具体解决方案
+- 工程实践中的权衡取舍意识</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<ul>
+<li><strong>过拟合</strong>：模型在训练集表现好但测试集差（高方差）</li>
+<li><strong>欠拟合</strong>：模型在训练集和测试集都表现差（高偏差）</li>
+</ul>
+
+<h3>底层原理</h3>
+
+<h4>过拟合处理</h4>
+
+<ol>
+<li><strong>数据层面</strong>：
+<ul>
+<li>增加训练数据（数据增强）</li>
+<li>添加噪声（如标签平滑）</li>
+</ul></li>
+<li><strong>模型层面</strong>：
+<ul>
+<li>简化模型结构（减少层数/参数）</li>
+<li>正则化：L1/L2权重惩罚</li>
+<li>Dropout（随机失活神经元）</li>
+</ul></li>
+<li><strong>训练策略</strong>：
+<ul>
+<li>早停法（Early Stopping）</li>
+<li>交叉验证选择超参</li>
+</ul></li>
+</ol>
+
+<h4>欠拟合处理</h4>
+
+<ol>
+<li><strong>数据层面</strong>：
+<ul>
+<li>特征工程（添加交叉特征）</li>
+<li>减少不必要的特征筛选</li>
+</ul></li>
+<li><strong>模型层面</strong>：
+<ul>
+<li>增加模型复杂度（更多层/更大参数量）</li>
+<li>减少正则化强度</li>
+</ul></li>
+<li><strong>训练策略</strong>：
+<ul>
+<li>延长训练时间</li>
+<li>使用更先进的优化器（如AdamW）</li>
+</ul></li>
+</ol>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>最新进展：
+<ul>
+<li>LLM时代的过拟合：提示工程/PEFT技术（LoRA）</li>
+<li>自监督预训练缓解欠拟合</li>
+</ul></li>
+<li>诊断工具：
+<ul>
+<li>学习曲线分析</li>
+<li>混淆矩阵检查</li>
+</ul></li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 过拟合处理示例（PyTorch）</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Sequential</span><span class="p">(</span>
+    <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">50</span><span class="p">),</span>
+    <span class="n">nn</span><span class="o">.</span><span class="n">Dropout</span><span class="p">(</span><span class="mf">0.2</span><span class="p">),</span>  <span class="c1"># 添加dropout</span>
+    <span class="n">nn</span><span class="o">.</span><span class="n">ReLU</span><span class="p">(),</span>
+    <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="mi">50</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+<span class="p">)</span>
+
+<span class="n">optimizer</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">optim</span><span class="o">.</span><span class="n">AdamW</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">parameters</span><span class="p">(),</span> <span class="n">weight_decay</span><span class="o">=</span><span class="mf">1e-4</span><span class="p">)</span>  <span class="c1"># L2正则</span>
+<span class="n">scheduler</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">optim</span><span class="o">.</span><span class="n">lr_scheduler</span><span class="o">.</span><span class="n">ReduceLROnPlateau</span><span class="p">(</span><span class="n">optimizer</span><span class="p">)</span>  <span class="c1"># 动态调参</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>诊断先行：通过验证集表现判断问题类型</li>
+<li>组合策略：如数据增强+Dropout+早停</li>
+<li>领域差异：CV常用数据增强，NLP更多用Dropout',
+'simple_answer': '"处理过拟合常用增加数据、简化模型或加Dropout这些方法，比如在训练CNN时会随机翻转图片。欠拟合则相反，可能需要更复杂的模型或更好的特征工程。实际要先看学习曲线判断问题类型，现在大模型时代还会用LoRA这种参数高效微调技术。"'
+}</li>
+</ul>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

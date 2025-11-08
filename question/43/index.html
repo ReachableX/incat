@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">针对大模型的prompt模版是怎样的？system、user和 assistant的区别？</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '针对大模型的prompt模版是怎样的？system、user和 assistant的区别？',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察对大模型交互机制的理解，尤其是对话系统中角色划分和prompt设计能力。面试官想评估：
+- 你是否清楚LLM（大语言模型）交互中不同角色的功能边界
+- 能否设计有效的prompt模版来引导模型行为
+- 对实际应用（如ChatGPT API）的工程实践是否了解</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>在对话式AI系统中（如OpenAI的Chat Completions API），通常存在三个核心角色：
+1. <strong>System</strong>：设定AI助手的底层行为准则和身份（如"你是一个专业的Python程序员"），相当于导演给演员的剧本大纲
+2. <strong>User</strong>：实际用户输入的问题或指令（如"写一个快速排序函数"）
+3. <strong>Assistant</strong>：模型根据system设定和user输入生成的回复</p>
+
+<h3>底层原理</h3>
+
+<p><strong>Prompt模版设计要点</strong>：
+1. <strong>System提示词</strong>：
+   - 作用：定义模型的行为边界、专业领域和回答风格
+   - 示例："你是一个严谨的医学顾问，只回答已验证的医疗信息，对不确定的内容必须声明'需要医生确认'"
+   - 技术实现：在API调用中作为<code>messages</code>列表的第一个元素传入</p>
+
+<ol start="2">
+<li><p><strong>User提示词</strong>：</p>
+
+<ul>
+<li>作用：提供具体任务需求</li>
+<li>优化技巧：
+<ul>
+<li>明确指令（Bad："说点什么" → Good："用200字介绍量子计算"）</li>
+<li>提供示例（Few-shot prompting）</li>
+<li>结构化输入（用XML/JSON标记关键部分）</li>
+</ul></li>
+</ul></li>
+<li><p><strong>Assistant响应</strong>：</p>
+
+<ul>
+<li>特点：基于前两者的上下文生成</li>
+<li>控制手段：可通过temperature参数调整创造性，max_tokens限制长度</li>
+</ul></li>
+</ol>
+
+<p><strong>技术实现差异</strong>：
+- System消息通常只在对话开始时出现一次
+- User和Assistant消息会交替出现形成多轮对话
+- 部分平台（如Claude）可能没有显式system角色，需要通过首条user消息模拟</p>
+
+<h3>延伸知识点</h3>
+
+<ol>
+<li><p><strong>高级技巧</strong>：</p>
+
+<ul>
+<li>角色扮演：通过system提示词让模型模拟特定人物（如莎士比亚风格）</li>
+<li>思维链（Chain-of-Thought）：在user提示中要求"逐步推理"</li>
+<li>格式约束：明确要求输出Markdown/JSON等结构化数据</li>
+</ul></li>
+<li><p><strong>常见误区</strong>：</p>
+
+<ul>
+<li>在system中放入具体问题（应放在user）</li>
+<li>忽略system导致模型行为不稳定</li>
+<li>未清理多轮对话中的历史消息导致上下文污染</li>
+</ul></li>
+</ol>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># OpenAI API调用示例（Python）</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">openai</span><span class="w"> </span><span class="kn">import</span> <span class="n">OpenAI</span>
+
+<span class="n">client</span> <span class="o">=</span> <span class="n">OpenAI</span><span class="p">()</span>
+
+<span class="n">response</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">chat</span><span class="o">.</span><span class="n">completions</span><span class="o">.</span><span class="n">create</span><span class="p">(</span>
+    <span class="n">model</span><span class="o">=</span><span class="s2">&quot;gpt-4&quot;</span><span class="p">,</span>
+    <span class="n">messages</span><span class="o">=</span><span class="p">[</span>
+        <span class="p">{</span><span class="s2">&quot;role&quot;</span><span class="p">:</span> <span class="s2">&quot;system&quot;</span><span class="p">,</span> <span class="s2">&quot;content&quot;</span><span class="p">:</span> <span class="s2">&quot;你是一个幽默的科技专栏作家&quot;</span><span class="p">},</span>
+        <span class="p">{</span><span class="s2">&quot;role&quot;</span><span class="p">:</span> <span class="s2">&quot;user&quot;</span><span class="p">,</span> <span class="s2">&quot;content&quot;</span><span class="p">:</span> <span class="s2">&quot;用段子解释Transformer模型&quot;</span><span class="p">},</span>
+        <span class="c1"># 可继续添加多轮对话</span>
+        <span class="c1"># {&quot;role&quot;: &quot;assistant&quot;, &quot;content&quot;: &quot;上次的回复...&quot;},</span>
+        <span class="c1"># {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;追问...&quot;}</span>
+    <span class="p">],</span>
+    <span class="n">temperature</span><span class="o">=</span><span class="mf">0.7</span><span class="p">,</span>
+    <span class="n">max_tokens</span><span class="o">=</span><span class="mi">500</span>
+<span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">response</span><span class="o">.</span><span class="n">choices</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">message</span><span class="o">.</span><span class="n">content</span><span class="p">)</span>
+</code></pre>
+</div>
+
+<p><strong>工程场景</strong>：
+- 客服系统：system定义服务规范，user是客户问题，assistant生成回复
+- 教育应用：system设定辅导老师角色，user提交作业问题
+- 内容生成：通过多轮对话逐步优化输出（如先大纲后正文）</p>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>答题框架：先说明三者定义（What），再解释设计原则（How），最后举例应用场景（Where）</li>
+<li>加分点：提及few-shot prompting、思维链等高级技巧</li>
+<li>避坑：区分system的"战略定位"和user的"战术指令"</li>
+</ul>
+
+<h2>5. 口语化总结</h2>
+
+<p>"在和大模型对话时，system就像给AI设定人设和工作手册——比如告诉它'你现在是个律师'，user是咱们实际提的问题，而assistant就是AI的回复。好的prompt模版要先用system框定方向，再用user清晰表达需求。比如做客服机器人时，system里写明'用亲切语气回答'，user里放客户的具体问题，这样AI才能给出符合场景的回答。"'
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">ocr处理数据遇到什么问题？pfd中商品的表格，艺术字怎么办？</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': 'OCR处理数据遇到什么问题？PDF中商品的表格，艺术字怎么办？',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察OCR（光学字符识别）技术在实际应用中的挑战和解决方案。面试官想评估：
+- 你对OCR技术局限性的理解（如复杂文档结构、特殊字体等）。
+- 你处理PDF文档中非标准内容（表格、艺术字）的工程经验。
+- 你对最新OCR技术（如深度学习模型）的掌握程度。</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>OCR是将图像中的文字转换为可编辑文本的技术。但在实际应用中，尤其是处理PDF等复杂文档时，会遇到多种挑战：
+- <strong>表格问题</strong>：PDF中的表格可能没有明确的边框线，或存在跨页、合并单元格等情况。
+- <strong>艺术字问题</strong>：艺术字（如倾斜、扭曲、特殊字体）会破坏字符的标准形状，传统OCR难以识别。
+- 其他常见问题：低分辨率、背景干扰、多语言混排等。</p>
+
+<h3>底层原理</h3>
+
+<p><strong>表格处理难点</strong>：
+- 结构识别：传统OCR按行识别文字，但表格需要理解二维布局（行/列关系）。
+- 解决方案：现代OCR结合计算机视觉技术（如OpenCV）检测表格线，或使用深度学习模型（如TableNet）直接预测表格结构。</p>
+
+<p><strong>艺术字处理难点</strong>：
+- 字体变形：艺术字的装饰性笔画会干扰字符特征提取。
+- 解决方案：使用基于深度学习的OCR（如Tesseract 4.0+的LSTM模型），或训练自定义模型（如数据增强生成艺术字样本）。</p>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li><strong>最新技术</strong>：
+<ul>
+<li><strong>PP-Structure</strong>（PaddleOCR）：同时处理文本、表格和标题的端到端模型。</li>
+<li><strong>Donut</strong>（Transformer-based）：直接解析文档图像生成结构化文本，无需传统OCR步骤。</li>
+</ul></li>
+<li><strong>PDF特殊性</strong>：PDF可能是矢量图（文字可选中）或扫描图（纯图像），处理方式不同。矢量PDF可直接提取文字，但可能丢失样式信息。</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 示例：使用PaddleOCR处理PDF中的表格和艺术字</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">paddleocr</span><span class="w"> </span><span class="kn">import</span> <span class="n">PaddleOCR</span><span class="p">,</span> <span class="n">draw_ocr</span>
+
+<span class="c1"># 初始化OCR模型（启用表格识别）</span>
+<span class="n">ocr</span> <span class="o">=</span> <span class="n">PaddleOCR</span><span class="p">(</span><span class="n">use_angle_cls</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">&quot;ch&quot;</span><span class="p">,</span> <span class="n">table</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="c1"># 处理PDF（需先转换为图像）</span>
+<span class="n">result</span> <span class="o">=</span> <span class="n">ocr</span><span class="o">.</span><span class="n">ocr</span><span class="p">(</span><span class="s2">&quot;document.pdf&quot;</span><span class="p">,</span> <span class="bp">cls</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="c1"># 可视化结果（表格和文字会以不同颜色标注）</span>
+<span class="n">draw_ocr</span><span class="p">(</span><span class="s2">&quot;document.pdf&quot;</span><span class="p">,</span> <span class="n">result</span><span class="p">)</span>
+
+<span class="c1"># 实际工程中还需后处理：</span>
+<span class="c1"># - 表格数据转换为Excel/Pandas DataFrame</span>
+<span class="c1"># - 艺术字区域单独优化（如超分辨率增强）</span>
+</code></pre>
+</div>
+
+<p><strong>工程场景</strong>：
+- 电商场景：从商品PDF中提取价格表（合并单元格需特殊处理）。
+- 设计文档：识别海报中的艺术字（需训练字体适配模型）。</p>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>答题框架：先分类问题（表格/艺术字），再说明技术难点，最后给出解决方案（传统方法+深度学习）。</li>
+<li>注意事项：强调实际工程经验（如PDF预处理、后处理），避免只谈理论模型。',
+'simple_answer': '"面试官您好，OCR处理PDF时主要遇到两类问题：一是表格结构复杂，传统OCR会丢失行列关系，现在常用PP-Structure这类模型整体解析；二是艺术字变形严重，需要依赖深度学习模型（如Tesseract LSTM）或针对性地训练数据。实际项目中，我们会先判断PDF是矢量还是扫描图，对表格用计算机视觉辅助定位，对艺术字可能增加超分辨率预处理。"'
+}</li>
+</ul>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">"1.如何进行多文档提取
+使用ocr技术,大模型识别</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '如何进行多文档提取（使用OCR技术、大模型识别）',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察对多模态信息提取技术的综合应用能力。面试官想评估：
+- 你是否掌握OCR技术的基本原理和实际应用场景
+- 你如何结合大模型（如LLM）提升文档理解的智能化水平
+- 你对完整文档处理流程（从原始文档到结构化信息）的设计能力
+- 是否了解当前行业的最新技术方案</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>多文档提取是指从多种格式（PDF/图片/扫描件等）的文档中自动提取结构化信息的过程。典型技术栈包括：
+1. OCR（光学字符识别）：将图像中的文字转换为机器可读文本
+2. 大模型（如GPT-4、Claude等）：用于理解文档语义、处理复杂格式
+3. 后处理技术：实体识别、关系抽取等</p>
+
+<h3>底层原理</h3>
+
+<h4>OCR技术</h4>
+
+<ul>
+<li>传统OCR（如Tesseract）：基于图像处理和模式识别，对规整印刷体效果好</li>
+<li>深度学习OCR（如PaddleOCR）：使用CNN+RNN+CTC/Attention架构，能处理手写体、复杂版式</li>
+<li>关键挑战：表格识别、数学公式、多语言混合等特殊场景</li>
+</ul>
+
+<h4>大模型增强</h4>
+
+<ul>
+<li>文本理解：使用LLM进行关键信息抽取（如合同中的金额、日期）</li>
+<li>逻辑推理：处理"甲方：XX公司"这类非结构化表述</li>
+<li>最新方案：GPT-4V等多模态模型可直接处理图像+文本</li>
+</ul>
+
+<h4>处理流程</h4>
+
+<ol>
+<li>文档预处理：去噪、旋转校正、分页</li>
+<li>OCR识别：文字定位+识别</li>
+<li>信息结构化：通过规则/NLP模型提取字段</li>
+<li>校验与输出：人工复核或自动校验</li>
+</ol>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>行业方案对比：Azure Form Recognizer vs. 阿里云OCR vs. 开源方案</li>
+<li>处理复杂文档的技巧：
+<ul>
+<li>表格：使用Table Transformer等专用模型</li>
+<li>公式：LaTeX识别后使用Mathpix渲染</li>
+<li>印章：OpenCV轮廓检测+文字分离</li>
+</ul></li>
+<li>性能优化：分布式处理、GPU加速、缓存机制</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 示例：使用PaddleOCR+GPT-3.5的文档处理流程</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">paddleocr</span><span class="w"> </span><span class="kn">import</span> <span class="n">PaddleOCR</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">openai</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+
+<span class="c1"># 初始化OCR引擎</span>
+<span class="n">ocr</span> <span class="o">=</span> <span class="n">PaddleOCR</span><span class="p">(</span><span class="n">use_angle_cls</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">&quot;ch&quot;</span><span class="p">)</span>
+
+<span class="c1"># 文档识别函数</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">extract_document</span><span class="p">(</span><span class="n">img_path</span><span class="p">):</span>
+    <span class="c1"># 执行OCR</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="n">ocr</span><span class="o">.</span><span class="n">ocr</span><span class="p">(</span><span class="n">img_path</span><span class="p">,</span> <span class="bp">cls</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">full_text</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="n">line</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">result</span><span class="p">[</span><span class="mi">0</span><span class="p">]])</span>
+
+    <span class="c1"># 使用大模型结构化</span>
+    <span class="n">prompt</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;&quot;&quot;请从以下文本提取关键信息：</span>
+<span class="si">{</span><span class="n">full_text</span><span class="si">}</span>
+<span class="s2">按JSON格式返回：公司名称、金额、签约日期&quot;&quot;&quot;</span>
+
+    <span class="n">response</span> <span class="o">=</span> <span class="n">openai</span><span class="o">.</span><span class="n">ChatCompletion</span><span class="o">.</span><span class="n">create</span><span class="p">(</span>
+        <span class="n">model</span><span class="o">=</span><span class="s2">&quot;gpt-3.5-turbo&quot;</span><span class="p">,</span>
+        <span class="n">messages</span><span class="o">=</span><span class="p">[{</span><span class="s2">&quot;role&quot;</span><span class="p">:</span> <span class="s2">&quot;user&quot;</span><span class="p">,</span> <span class="s2">&quot;content&quot;</span><span class="p">:</span> <span class="n">prompt</span><span class="p">}]</span>
+    <span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">response</span><span class="o">.</span><span class="n">choices</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">message</span><span class="o">.</span><span class="n">content</span><span class="p">)</span>
+
+<span class="c1"># 使用示例</span>
+<span class="n">contract_info</span> <span class="o">=</span> <span class="n">extract_document</span><span class="p">(</span><span class="s2">&quot;contract.jpg&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">contract_info</span><span class="p">)</span>
+</code></pre>
+</div>
+
+<p>工程注意事项：
+1. OCR阶段要处理多页PDF（使用pdf2image转换）
+2. 大模型调用需要设计有效的prompt engineering
+3. 敏感数据需做脱敏处理</p>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>回答框架：先说明技术栈组成 -> 分阶段解释处理流程 -> 强调技术选型依据</li>
+<li>加分点：提及最新技术（如GPT-4V多模态）、处理特殊场景的方案</li>
+<li>避坑指南：不要忽视文档预处理和质量控制环节</li>
+</ul>
+
+<h2>5. 口语化总结</h2>
+
+<p>"面试官好，多文档提取我们通常采用OCR+大模型的组合方案。首先用PaddleOCR这类工具把图片/PDF转成文本，然后通过GPT等模型理解内容。比如处理合同时，OCR识别文字后，让大模型提取关键字段。现在最新方案像GPT-4V还能直接读图片，省去OCR步骤。实际应用中要特别注意表格、印章等复杂元素的处理，最后还要设计校验机制保证准确性。"
+',
+'simple_answer': '"我们一般分三步走：先用OCR把文档图片转文字（比如PaddleOCR），然后用大模型像GPT来理解内容提取关键信息，最后做结构化输出。现在最新的多模态模型比如GPT-4V可以直接读图片，连OCR步骤都能简化。实际处理时要特别注意表格、印章这些复杂情况，最后一定要加人工校验环节。"'
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

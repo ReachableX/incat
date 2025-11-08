@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">（4）讲一下回溯检索和子问题检索，以及子问题检索是怎么实现的</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '讲一下回溯检索和子问题检索，以及子问题检索是怎么实现的',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察对信息检索和问题求解技术的理解，特别是两种检索策略的区别与实现。面试官想评估：
+- 你是否清楚回溯检索和子问题检索的基本概念和应用场景。
+- 你能否解释子问题检索的具体实现方法。
+- 你对当前技术趋势（如结合大语言模型的检索增强生成）是否有了解。</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>回溯检索（Backtracking Search）是一种系统性的搜索方法，通过尝试所有可能的解决方案并在遇到失败时回退（回溯）来找到正确答案。它常用于解决约束满足问题（如数独、八皇后问题）。</p>
+
+<p>子问题检索（Subproblem Retrieval）是一种将复杂问题分解为更小、更易管理的子问题，然后通过检索或解决这些子问题来构建最终解决方案的方法。这种方法在规划、推理和问答系统中很常见。</p>
+
+<h3>底层原理</h3>
+
+<p>回溯检索的工作原理：
+- 逐步构建候选解。
+- 当发现当前候选解无法满足约束条件时，回退到上一步并尝试其他选项。
+- 通过递归或栈结构实现。</p>
+
+<p>子问题检索的实现方法：
+1. 问题分解：将原始问题分解为多个子问题。例如，在问答系统中，"如何治疗感冒？"可以分解为"感冒的症状"、"可用的药物"等子问题。
+2. 子问题检索：使用信息检索技术（如向量检索）从知识库中查找与子问题相关的信息。
+3. 答案合成：将子问题的答案组合成最终解决方案。</p>
+
+<p>最新技术发展：
+- 结合大语言模型（LLM）的检索增强生成（RAG）：先检索相关文档/子问题答案，再让LLM生成最终回答。
+- 多跳检索（Multi-hop Retrieval）：通过迭代检索和推理解决复杂问题。</p>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>回溯检索的效率优化：剪枝（Pruning）、启发式搜索。</li>
+<li>子问题检索的评估指标：召回率、准确率、答案相关性。</li>
+<li>常见追问：如何选择子问题分解策略？如何处理子问题间的依赖关系？</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<p>python</p>
+
+<h1>子问题检索的简化实现示例（基于向量检索）</h1>
+
+<p>from sentence_transformers import SentenceTransformer
+from sklearn.metrics.pairwise import cosine_similarity</p>
+
+<h1>初始化模型</h1>
+
+<p>model = SentenceTransformer('all-MiniLM-L6-v2')</p>
+
+<h1>知识库中的问题和答案</h1>
+
+<p>knowledge_base = {
+    "感冒的症状": "流鼻涕、咳嗽、发烧等",
+    "感冒的治疗药物": "布洛芬、对乙酰氨基酚等",
+    "感冒的预防": "勤洗手、戴口罩、增强免疫力"
+}</p>
+
+<h1>将知识库编码为向量</h1>
+
+<p>questions = list(knowledge_base.keys())
+question_embeddings = model.encode(questions)</p>
+
+<p>def retrieve_subproblem(query):
+    # 编码查询
+    query_embedding = model.encode([query])</p>
+
+<pre><code># 计算相似度
+similarities = cosine_similarity(query_embedding, question_embeddings)
+
+# 获取最相关的子问题
+most_similar_idx = similarities.argmax()
+return questions[most_similar_idx], knowledge_base[questions[most_similar_idx]]
+</code></pre>
+
+<h1>示例使用</h1>
+
+<p>subproblem, answer = retrieve_subproblem("感冒了吃什么药")
+print(f"检索到的子问题: {subproblem}, 答案: {answer}")</p>
+
+<p>工程场景：
+- 在问答系统中，子问题检索可用于处理复杂查询。
+- 在规划系统中，将大任务分解为可执行的小任务。</p>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>答题框架：先分别解释两种检索方法（定义、用途），再重点说明子问题检索的实现步骤，最后可提及最新技术趋势。</li>
+<li>注意事项：强调子问题检索与问题分解的关系；准备实际应用案例。</li>
+<li>加分点：提到RAG、多跳检索等前沿技术。',
+'simple_answer': '"回溯检索是通过尝试所有可能解并在失败时回退的搜索方法，常用于解谜题等场景。而子问题检索则是把大问题拆解成小问题分别解决，比如在问答系统中先找相关子问题再组合答案。具体实现上，子问题检索通常包括三步：1)分解问题，2)用向量检索等技术找到相关子问题答案，3)合成最终答案。现在常结合大语言模型，先检索相关知识再让模型生成回答，效果更好。"'
+}</li>
+</ul>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">五、word解析过程有没有遇到什么问题</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': 'word解析过程有没有遇到什么问题',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察候选人在处理Word文档解析时的实际经验和技术难点。面试官想评估：
+- 对Word文档结构的理解（如.docx与.doc的区别）
+- 解析过程中常见的技术挑战（格式兼容性、复杂内容提取等）
+- 解决问题的思路和工具选型能力</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>Word文档解析指从.docx/.doc文件中提取文本、表格、图片等内容的过程。现代解析通常基于：
+- <strong>Office Open XML（OOXML）</strong>：.docx本质是ZIP压缩包，包含XML文件（如document.xml存放正文）
+- <strong>COM接口（仅Windows）</strong>：通过Word应用程序对象模型直接操作
+- <strong>第三方库</strong>：如python-docx、Apache POI等</p>
+
+<h3>底层原理与技术难点</h3>
+
+<ol>
+<li><p><strong>格式兼容性问题</strong>：</p>
+
+<ul>
+<li>旧版.doc（二进制格式）解析需要专用库（如antiword）</li>
+<li>新版.docx的OOXML标准存在版本差异（如Word 2019新增功能）</li>
+<li>案例：表格嵌套表格时，部分库会丢失内层表格结构</li>
+</ul></li>
+<li><p><strong>复杂内容提取</strong>：</p>
+
+<ul>
+<li><strong>混合格式文本</strong>：同一段落中不同字体/颜色的文本（如红色警告文字）</li>
+<li><strong>浮动元素</strong>：图片/文本框的定位信息可能丢失</li>
+<li><strong>公式与特殊符号</strong>：Office MathML公式需特殊处理</li>
+</ul></li>
+<li><p><strong>性能与内存</strong>：</p>
+
+<ul>
+<li>大文件（如100+页）解析易内存溢出</li>
+<li>流式处理（SAX模式）与DOM模式的取舍</li>
+</ul></li>
+<li><p><strong>元数据与修订记录</strong>：</p>
+
+<ul>
+<li>批注、修订历史等需显式启用解析</li>
+<li>隐私风险（如隐藏的作者信息）</li>
+</ul></li>
+</ol>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li><p><strong>最新技术动态</strong>：</p>
+
+<ul>
+<li><strong>LLM辅助解析</strong>：用GPT-4等模型理解非结构化内容（如报告生成）</li>
+<li><strong>无头浏览器方案</strong>：通过puppeteer控制Word Online渲染后抓取</li>
+<li><strong>云服务API</strong>：微软Graph API直接获取结构化数据</li>
+</ul></li>
+<li><p><strong>常见追问方向</strong>：</p>
+
+<ul>
+<li>如何处理加密文档？（需用户提供密码或使用VBA破解）</li>
+<li>跨平台方案？（优先使用纯Python库避免COM依赖）</li>
+</ul></li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 示例：使用python-docx解析复杂表格（注意潜在问题）</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">docx</span><span class="w"> </span><span class="kn">import</span> <span class="n">Document</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">parse_nested_tables</span><span class="p">(</span><span class="n">doc_path</span><span class="p">):</span>
+    <span class="n">doc</span> <span class="o">=</span> <span class="n">Document</span><span class="p">(</span><span class="n">doc_path</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">table</span> <span class="ow">in</span> <span class="n">doc</span><span class="o">.</span><span class="n">tables</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">table</span><span class="o">.</span><span class="n">rows</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">cell</span> <span class="ow">in</span> <span class="n">row</span><span class="o">.</span><span class="n">cells</span><span class="p">:</span>
+                <span class="c1"># 问题：嵌套表格时cell.tables可能为空（依赖库版本）</span>
+                <span class="k">if</span> <span class="n">cell</span><span class="o">.</span><span class="n">tables</span><span class="p">:</span>  
+                    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;发现嵌套表格！&quot;</span><span class="p">)</span>
+                <span class="c1"># 问题：合并单元格可能导致行列计数异常</span>
+                <span class="nb">print</span><span class="p">(</span><span class="n">cell</span><span class="o">.</span><span class="n">text</span><span class="p">)</span>
+
+<span class="c1"># 更健壮的方案：使用docx2python（支持嵌套表格）</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">docx2python</span><span class="w"> </span><span class="kn">import</span> <span class="n">docx2python</span>
+<span class="n">docx2python</span><span class="p">(</span><span class="s2">&quot;file.docx&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">text</span>
+</code></pre>
+</div>
+
+<p><strong>工程建议</strong>：
+1. 优先使用.docx格式（避免二进制解析）
+2. 对关键业务数据添加校验逻辑（如表格行数检查）
+3. 大文件采用分块处理（如逐页解析）</p>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>回答框架：先说明常见格式（docx/doc）→ 列举3-4个典型问题 → 给出解决方案</li>
+<li>加分项：提及实际案例（如"我们项目曾遇到...通过...解决"）</li>
+<li>避免：只提工具名不解释原理（如"用python-docx就行"）</li>
+</ul>
+
+<h2>5. 口语化总结</h2>
+
+<p>"面试官好，Word解析的坑主要集中在三方面：一是老.doc格式需要特殊处理，二是复杂内容像嵌套表格或浮动图片容易丢失，三是大文件解析可能内存爆炸。我们项目里用docx2python库时，就遇到过合并单元格导致行列错乱的问题，后来通过预检查单元格坐标解决了。现在更推荐用微软Graph API这类云服务，能规避本地解析的兼容性问题。"'
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

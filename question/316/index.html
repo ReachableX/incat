@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">6.异步编程会吗？多进程呢？
+7.说一下线程和协程的区别
+8.提示词的三种角色的作用和区别"</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '6.异步编程会吗？多进程呢？',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察对并发编程的理解，面试官想评估：
+- 你是否掌握异步编程和多进程的基本概念及应用场景
+- 能否区分不同并发模型（异步/多进程/多线程）的优缺点
+- 对Python中相关库（asyncio、multiprocessing）的实际使用经验</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>异步编程：通过非阻塞I/O操作实现并发，程序在等待I/O时能执行其他任务（如网页请求时处理数据）。Python通过asyncio库实现。</p>
+
+<p>多进程：利用操作系统进程实现并行计算，每个进程有独立内存空间，适合CPU密集型任务。Python通过multiprocessing库实现。</p>
+
+<h3>底层原理</h3>
+
+<p>异步编程：
+- 事件循环（Event Loop）为核心，管理任务调度
+- 协程（Coroutine）作为执行单元，遇到await时挂起
+- 单线程下实现高并发，减少线程切换开销</p>
+
+<p>多进程：
+- 基于fork系统调用创建子进程
+- 通过IPC（管道/共享内存等）通信
+- GIL限制的绕过方案（每个进程独立GIL）</p>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>异步适用场景：高I/O密集型（网络服务/爬虫）</li>
+<li>多进程适用场景：CPU密集型（数据处理/科学计算）</li>
+<li>常见追问：与多线程对比、进程池/线程池选择</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 异步编程示例</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">asyncio</span>
+
+<span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">fetch_data</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;开始请求&quot;</span><span class="p">)</span>
+    <span class="k">await</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>  <span class="c1"># 模拟I/O等待</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;请求完成&quot;</span><span class="p">)</span>
+
+<span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
+    <span class="k">await</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">gather</span><span class="p">(</span><span class="n">fetch_data</span><span class="p">(),</span> <span class="n">fetch_data</span><span class="p">())</span>  <span class="c1"># 并发执行</span>
+
+<span class="n">asyncio</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">main</span><span class="p">())</span>
+
+<span class="c1"># 多进程示例</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">multiprocessing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Process</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">cpu_task</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+    <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="n">i</span><span class="o">*</span><span class="n">i</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">))</span>
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
+    <span class="n">processes</span> <span class="o">=</span> <span class="p">[</span><span class="n">Process</span><span class="p">(</span><span class="n">target</span><span class="o">=</span><span class="n">cpu_task</span><span class="p">,</span> <span class="n">args</span><span class="o">=</span><span class="p">(</span><span class="mi">10_000_000</span><span class="p">,))</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">4</span><span class="p">)]</span>
+    <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">processes</span><span class="p">:</span>
+        <span class="n">p</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
+    <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">processes</span><span class="p">:</span>
+        <span class="n">p</span><span class="o">.</span><span class="n">join</span><span class="p">()</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>明确区分I/O密集和CPU密集场景</li>
+<li>强调GIL对多线程的影响</li>
+<li>准备实际项目中的使用案例</li>
+</ul>
+
+<p>\'simple_answer\': "异步编程适合需要大量网络请求等I/O操作场景，比如爬虫或Web服务，通过asyncio实现单线程内的高效并发。多进程则适合计算密集型任务，像数据处理，利用multiprocessing绕过GIL限制。两者关键区别在于：异步是单线程事件驱动，多进程是真正的并行执行。"'
+}</p>
+
+<p>{
+'question': '7.说一下线程和协程的区别',
+'response': '## 1. 问题拆解与考察核心
+面试官考察：
+- 对轻量级并发单元的理解深度
+- 能否区分操作系统级和语言级并发机制
+- 对Python并发模型的实际掌握情况</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>线程：操作系统调度的最小单位，共享进程内存空间，受GIL限制。</p>
+
+<p>协程：用户态轻量级线程，由程序控制调度，无需上下文切换。</p>
+
+<h3>底层原理</h3>
+
+<p>线程：
+- 内核态实现，切换需要系统调用
+- 抢占式调度，可能引发竞态条件
+- 内存开销较大（默认约8MB栈）</p>
+
+<p>协程：
+- 用户态实现，切换在函数调用层面
+- 协作式调度（显式yield/await）
+- 内存开销极小（通常KB级）</p>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>Python中协程实现：生成器/yield → asyncio</li>
+<li>常见追问：GIL影响、协程适用场景</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 线程示例</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">threading</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">thread_task</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Thread ID:&quot;</span><span class="p">,</span> <span class="n">threading</span><span class="o">.</span><span class="n">get_ident</span><span class="p">())</span>
+
+<span class="n">threads</span> <span class="o">=</span> <span class="p">[</span><span class="n">threading</span><span class="o">.</span><span class="n">Thread</span><span class="p">(</span><span class="n">target</span><span class="o">=</span><span class="n">thread_task</span><span class="p">)</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">)]</span>
+<span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">threads</span><span class="p">:</span>
+    <span class="n">t</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
+<span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">threads</span><span class="p">:</span>
+    <span class="n">t</span><span class="o">.</span><span class="n">join</span><span class="p">()</span>
+
+<span class="c1"># 协程示例</span>
+<span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">coro_task</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Coroutine running&quot;</span><span class="p">)</span>
+    <span class="k">await</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+
+<span class="n">asyncio</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">asyncio</span><span class="o">.</span><span class="n">gather</span><span class="p">(</span><span class="n">coro_task</span><span class="p">(),</span> <span class="n">coro_task</span><span class="p">()))</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>从调度层级（系统/用户）切入</li>
+<li>结合GIL解释Python的特殊情况</li>
+<li>准备性能对比数据（如切换耗时）</li>
+</ul>
+
+<p>\'simple_answer\': "线程是操作系统管理的执行单元，切换成本高但能利用多核；协程是用户态轻量级线程，像asyncio的协程切换只需微秒级开销。关键区别在于：线程会被系统强制切换，需要锁机制，而协程主动让出控制权，更适合高并发I/O场景。在Python中，由于GIL存在，多线程并不适合CPU密集型任务。"'
+}</p>
+
+<p>{
+'question': '8.提示词的三种角色的作用和区别',
+'response': '## 1. 问题拆解与考察核心
+考察对大模型交互设计的理解：
+- 是否掌握系统提示词的基础架构
+- 能否区分不同角色提示词的功能边界
+- 对实际工程应用的思考深度</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>系统角色（System）：定义AI的基础行为和边界（如"你是个有帮助的助手"）</p>
+
+<p>用户角色（User）：实际的问题或指令输入（如"写首诗"）</p>
+
+<p>助手角色（Assistant）：AI的回复内容（包含历史对话中的AI输出）</p>
+
+<h3>底层原理</h3>
+
+<ul>
+<li>系统提示词：在对话开始前注入，塑造模型行为模式</li>
+<li>用户提示词：直接影响本次输出的内容相关性</li>
+<li>助手提示词：用于多轮对话的上下文保持</li>
+</ul>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>温度参数（Temperature）对不同角色的影响</li>
+<li>常见追问：few-shot learning中的示例编排</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 模拟OpenAI API调用中的角色设置</span>
+<span class="n">messages</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">{</span><span class="s2">&quot;role&quot;</span><span class="p">:</span> <span class="s2">&quot;system&quot;</span><span class="p">,</span> <span class="s2">&quot;content&quot;</span><span class="p">:</span> <span class="s2">&quot;你是个专业的技术面试官&quot;</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">&quot;role&quot;</span><span class="p">:</span> <span class="s2">&quot;user&quot;</span><span class="p">,</span> <span class="s2">&quot;content&quot;</span><span class="p">:</span> <span class="s2">&quot;解释下RESTful API&quot;</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">&quot;role&quot;</span><span class="p">:</span> <span class="s2">&quot;assistant&quot;</span><span class="p">,</span> <span class="s2">&quot;content&quot;</span><span class="p">:</span> <span class="s2">&quot;RESTful API是基于HTTP协议的...&quot;</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">&quot;role&quot;</span><span class="p">:</span> <span class="s2">&quot;user&quot;</span><span class="p">,</span> <span class="s2">&quot;content&quot;</span><span class="p">:</span> <span class="s2">&quot;和SOAP有什么区别？&quot;</span><span class="p">}</span>
+<span class="p">]</span>
+
+<span class="c1"># 实际调用时会保持这个对话历史</span>
+<span class="c1"># response = openai.ChatCompletion.create(model=&quot;gpt-4&quot;, messages=messages)</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>按"系统→用户→助手"顺序说明</li>
+<li>强调系统提示词的基础性作用</li>
+<li>举例说明多轮对话中的角色交替</li>
+</ul>
+
+<p>\'simple_answer\': "三种角色中，系统提示词像导演，设定AI的基本人设和行为准则；用户提示词是具体问题，像演员的台词；助手提示词则是AI之前的回复，用于保持对话连贯性。比如系统设定'你是个医生'，用户问'我头疼怎么办'，AI就会以专业医疗建议回应，而不是随便开玩笑。这种分工让大模型能更可控地输出内容。"'
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

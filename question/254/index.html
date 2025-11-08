@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">2. 模型跨卡部署？
+3. LoRA推理延迟等问题如何解决？
+4. 你做过其它微调吗？</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '2. 模型跨卡部署？',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察分布式训练和推理的实践经验，面试官想评估：
+- 你是否理解多GPU/多卡环境下的模型部署原理
+- 你能否根据场景选择合适的并行策略
+- 你对显存优化和通信开销的解决能力</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>跨卡部署指将大型模型拆分到多个GPU上运行，解决单卡显存不足问题。主流方式包括：
+1. 数据并行：每卡存完整模型，处理不同数据批次（适合参数少、数据量大的场景）
+2. 模型并行：
+   - 张量并行（Tensor Parallelism）：将单个矩阵运算拆分到多卡（如Megatron-LM）
+   - 流水线并行（Pipeline Parallelism）：按模型层拆分到不同卡（如GPipe）
+3. 混合并行：结合上述方法（如DeepSpeed的3D并行）</p>
+
+<h3>底层原理</h3>
+
+<p>关键实现技术：
+- 通信优化：使用NCCL库实现高速GPU间通信，梯度同步采用All-Reduce
+- 显存管理：
+  - Zero Redundancy Optimizer（ZeRO）分阶段优化（DeepSpeed）
+  - 激活检查点（Activation Checkpointing）换时间省显存
+- 负载均衡：流水线并行需微调micro-batch大小避免气泡（bubble）问题</p>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>框架选择：DeepSpeed/FairScale（PyTorch生态） vs TensorFlow的MirroredStrategy</li>
+<li>最新趋势：FSDP（Fully Sharded Data Parallel）成为PyTorch 2.0推荐方案</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<p>python</p>
+
+<h1>DeepSpeed配置示例（数据并行+ZeRO Stage 2）</h1>
+
+<p>{
+  "train_batch_size": 32,
+  "zero_optimization": {
+    "stage": 2,
+    "offload_optimizer": {"device": "cpu"}
+  },
+  "fp16": {"enabled": true}
+}</p>
+
+<h1>启动命令</h1>
+
+<p>deepspeed --num_gpus=4 train.py --deepspeed_config ds_config.json</p>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>回答逻辑：先说明需求背景（大模型显存不足），再对比不同方案优劣</li>
+<li>加分项：提及具体框架（如DeepSpeed）的调参经验</li>
+</ul>
+
+<p>simple_answer: "跨卡部署主要解决大模型显存不够的问题。常用数据并行处理大批量数据，模型并行则拆分网络层或矩阵运算。我们团队用DeepSpeed的ZeRO优化器，配合流水线并行，在8卡A100上跑过20B参数的模型。关键要平衡通信开销和显存占用，比如用梯度累积减少同步频率。"'
+}</p>
+
+<p>{
+'question': '3. LoRA推理延迟等问题如何解决？',
+'response': '## 1. 问题拆解与考察核心
+面试官关注：
+- 对参数高效微调技术的深度理解
+- 实际部署中的性能优化能力
+- 问题定位和解决思路</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>LoRA（Low-Rank Adaptation）通过低秩矩阵微调大模型，但推理时需合并权重可能引入延迟：
+1. 原始延迟来源：
+   - 额外矩阵加法运算（W = W0 + BA）
+   - 动态加载不同适配器（adapter）
+   - 合并操作占用显存带宽</p>
+
+<h3>解决方案</h3>
+
+<ol>
+<li>预合并（Pre-merge）：
+<ul>
+<li>训练后合并权重固化模型</li>
+<li>牺牲灵活性换取速度</li>
+</ul></li>
+<li>算子融合：
+<ul>
+<li>将W0+BA融合为单个矩阵</li>
+<li>使用TensorRT/CUDA优化</li>
+</ul></li>
+<li>动态卸载：
+<ul>
+<li>高频适配器常驻内存</li>
+<li>低频适配器按需加载</li>
+</ul></li>
+<li>量化加速：
+<ul>
+<li>8-bit/4-bit量化合并后模型</li>
+<li>使用bitsandbytes库</li>
+</ul></li>
+</ol>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>最新进展：QLoRA（4-bit量化+LoRA）可减少显存需求</li>
+<li>替代方案：AdaLoRA动态调整秩大小</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<p>python</p>
+
+<h1>使用PEFT库合并LoRA权重示例</h1>
+
+<p>from peft import PeftModel
+base_model = AutoModelForCausalLM.from_pretrained("bigscience/bloomz")
+merged_model = PeftModel.from_pretrained(base_model, "lora_weights")
+merged_model = merged_model.merge_and_unload()  # 永久合并</p>
+
+<h1>量化推理示例</h1>
+
+<p>from transformers import BitsAndBytesConfig
+bnb_config = BitsAndBytesConfig(load_in_4bit=True)
+model = AutoModelForCausalLM.from_pretrained("merged_model", quantization_config=bnb_config)</p>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>强调权衡：速度 vs 灵活性</li>
+<li>量化指标：如"在A10G上延迟从120ms降至45ms"</li>
+</ul>
+
+<p>simple_answer: "我们遇到LoRA推理慢主要是权重合并开销大。现在方案是：①训练后预合并成单个模型；②用TensorRT优化矩阵运算；③对合并后模型做4-bit量化。比如7B模型在T4卡上，延迟能从200ms降到80ms。对于需要动态切换的场景，我们会把热点适配器缓存在显存。"'
+}</p>
+
+<p>{
+'question': '4. 你做过其它微调吗？',
+'response': '## 1. 问题拆解与考察核心
+面试官意图：
+- 评估微调技术的实践经验广度
+- 了解技术选型决策能力
+- 考察对前沿方法的掌握</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>主流微调方法</h3>
+
+<ol>
+<li><p>全参数微调（Full Fine-tuning）：</p>
+
+<ul>
+<li>适用场景：数据充足+算力允许</li>
+<li>案例：医疗领域BERT微调</li>
+</ul></li>
+<li><p>参数高效方法：</p>
+
+<ul>
+<li>Adapter：插入小型网络层
+<ul>
+<li>优点：模块化设计</li>
+<li>缺点：增加推理延迟</li>
+</ul></li>
+<li>Prefix-tuning：学习虚拟token
+<ul>
+<li>优点：不修改原参数</li>
+<li>缺点：长文本效果下降</li>
+</ul></li>
+<li>(IA)^3：学习缩放向量
+<ul>
+<li>最新成果：在T0模型表现优异</li>
+</ul></li>
+</ul></li>
+<li><p>混合方法：</p>
+
+<ul>
+<li>MAM-Adapter：结合LoRA和Prefix</li>
+<li>UniPELT：动态路由不同方法</li>
+</ul></li>
+</ol>
+
+<h3>技术选型考量</h3>
+
+<ul>
+<li>数据量：小数据优先参数高效方法</li>
+<li>领域差异：领域差距大需更多参数更新</li>
+<li>硬件限制：边缘设备考虑量化+Adapter</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<p>python</p>
+
+<h1>AdapterHub微调示例</h1>
+
+<p>from transformers import AdapterConfig
+config = AdapterConfig(mh_adapter=True, output_adapter=True, reduction_factor=16)
+model.add_adapter("medical", config=config)
+model.train_adapter("medical")</p>
+
+<h1>混合微调（LoRA+Prefix）</h1>
+
+<p>from peft import get_peft_model
+peft_config = LoraConfig(task_type="SEQ_CLS", r=8) 
+peft_config = PrefixTuningConfig(task_type="SEQ_CLS", num_virtual_tokens=10)
+model = get_peft_model(model, peft_config)</p>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>按STAR法则回答：场景(Situation)-任务(Task)-行动(Action)-结果(Result)</li>
+<li>突出技术对比：如"相比全量微调，用(IA)^3节省了70%显存"</li>
+</ul>
+
+<p>simple_answer: "除了LoRA，我们在客服场景试过Adapter和Prefix-tuning。比如用AdapterHub给BERT加医疗适配器，在1万条问诊数据上F1达到92%，训练成本只有全量微调的1/5。最近还在实验(IA)^3，发现对多任务学习特别有效，能自动调节不同任务的参数影响程度。"'
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

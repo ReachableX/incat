@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">"1.项目中遇到了哪些问题
+2.成千上万个api中，llm如何做到工具调用
+3.bert架构和缺点</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '1.项目中遇到了哪些问题 2.成千上万个api中，llm如何做到工具调用 3.bert架构和缺点',
+'response': '## 1. 问题拆解与考察核心
+这三个问题分别考察：
+1. <strong>项目经验与问题解决能力</strong>：面试官想了解你在实际项目中遇到的挑战、分析问题的思路和解决方案。
+2. <strong>LLM应用能力</strong>：评估你对大模型工具调用机制的理解，尤其是在复杂API环境下的处理能力。
+3. <strong>模型基础与前沿认知</strong>：测试你对BERT架构的掌握程度，以及是否关注最新技术动态。</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>问题1：项目中遇到了哪些问题</h3>
+
+<h4>基础概念</h4>
+
+<ul>
+<li>这个问题是行为面试题，重点考察你的实际工程经验和解决问题的能力。</li>
+<li>需要具体描述项目背景、遇到的问题、你的解决方法和最终结果。</li>
+</ul>
+
+<h4>底层原理</h4>
+
+<ul>
+<li>常见问题类型：数据质量、模型性能、工程部署、团队协作等。</li>
+<li>回答技巧：使用STAR法则（Situation, Task, Action, Result）结构化描述。</li>
+</ul>
+
+<h4>延伸知识点</h4>
+
+<ul>
+<li>面试官可能追问：如何权衡不同解决方案？从中学到了什么？</li>
+</ul>
+
+<h3>问题2：成千上万个API中，LLM如何做到工具调用</h3>
+
+<h4>基础概念</h4>
+
+<ul>
+<li>工具调用（Tool Use）是让LLM能够识别用户需求并调用外部API完成任务的能力（如查天气、订机票）。</li>
+<li>核心挑战：如何在大量API中快速准确选择最合适的工具。</li>
+</ul>
+
+<h4>底层原理</h4>
+
+<ul>
+<li><strong>API索引与检索</strong>：
+<ul>
+<li>向量数据库：将API文档转换为嵌入向量，通过相似度搜索匹配用户请求（如使用Faiss、Milvus）。</li>
+<li>元数据管理：为每个API添加标签和描述，便于分类过滤。</li>
+</ul></li>
+<li><strong>动态选择机制</strong>：
+<ul>
+<li>思维链（Chain-of-Thought）：让LLM逐步推理是否需要调用工具、选择哪个API。</li>
+<li>小样本学习（Few-shot Learning）：提供API调用示例引导模型行为。</li>
+</ul></li>
+<li><strong>最新方案</strong>：
+<ul>
+<li>OpenAI的Function Calling：定义工具schema，模型返回结构化调用请求。</li>
+<li>Gorilla项目（UC Berkeley）：微调LLM专门用于API调用，支持实时更新API库。</li>
+</ul></li>
+</ul>
+
+<h4>延伸知识点</h4>
+
+<ul>
+<li>可能追问：如何处理API变更？如何降低幻觉导致的错误调用？</li>
+</ul>
+
+<h3>问题3：BERT架构和缺点（2024年最新视角）</h3>
+
+<h4>基础概念</h4>
+
+<ul>
+<li>BERT（Bidirectional Encoder Representations from Transformers）是基于Transformer编码器的预训练语言模型。</li>
+<li>核心创新：双向上下文理解（通过MLM任务）和通用语义表示。</li>
+</ul>
+
+<h4>底层原理</h4>
+
+<ul>
+<li><strong>架构细节</strong>：
+<ul>
+<li>多层Transformer编码器堆叠（Base版12层，Large版24层）。</li>
+<li>预训练任务：掩码语言建模（MLM）和下一句预测（NSP）。</li>
+</ul></li>
+<li><strong>2024年已知缺点</strong>：
+<ol>
+<li><strong>计算效率低</strong>：相比新模型（如Mamba、RWKV），自注意力复杂度O(n²)不适合长文本。</li>
+<li><strong>静态知识局限</strong>：预训练后知识难以更新（可通过RAG缓解但非根本解决）。</li>
+<li><strong>任务偏差</strong>：NSP任务被证明效果有限，后续模型（如RoBERTa）已移除。</li>
+<li><strong>生成能力弱</strong>：纯编码器架构不适合文本生成任务。</li>
+</ol></li>
+</ul>
+
+<h4>延伸知识点</h4>
+
+<ul>
+<li>对比新模型：
+<ul>
+<li>Mamba：状态空间模型，线性复杂度处理长序列。</li>
+<li>Mixtral：MoE架构，动态激活专家提升效率。</li>
+</ul></li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<h3>问题2代码示例（API调用流程）</h3>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 伪代码：基于OpenAI Function Calling的API调用</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">openai</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">vector_db</span><span class="w"> </span><span class="kn">import</span> <span class="n">search_apis</span>  <span class="c1"># 假设的API向量检索模块</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">call_tool</span><span class="p">(</span><span class="n">user_query</span><span class="p">):</span>
+    <span class="c1"># 1. 检索最相关API</span>
+    <span class="n">api_candidates</span> <span class="o">=</span> <span class="n">search_apis</span><span class="p">(</span><span class="n">user_query</span><span class="p">,</span> <span class="n">top_k</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+
+    <span class="c1"># 2. 构建工具schema</span>
+    <span class="n">tools</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="p">{</span>
+            <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="n">api</span><span class="p">[</span><span class="s2">&quot;name&quot;</span><span class="p">],</span>
+            <span class="s2">&quot;description&quot;</span><span class="p">:</span> <span class="n">api</span><span class="p">[</span><span class="s2">&quot;desc&quot;</span><span class="p">],</span>
+            <span class="s2">&quot;parameters&quot;</span><span class="p">:</span> <span class="n">api</span><span class="p">[</span><span class="s2">&quot;params&quot;</span><span class="p">]</span>
+        <span class="p">}</span> <span class="k">for</span> <span class="n">api</span> <span class="ow">in</span> <span class="n">api_candidates</span>
+    <span class="p">]</span>
+
+    <span class="c1"># 3. LLM生成调用请求</span>
+    <span class="n">response</span> <span class="o">=</span> <span class="n">openai</span><span class="o">.</span><span class="n">ChatCompletion</span><span class="o">.</span><span class="n">create</span><span class="p">(</span>
+        <span class="n">model</span><span class="o">=</span><span class="s2">&quot;gpt-4&quot;</span><span class="p">,</span>
+        <span class="n">messages</span><span class="o">=</span><span class="p">[{</span><span class="s2">&quot;role&quot;</span><span class="p">:</span> <span class="s2">&quot;user&quot;</span><span class="p">,</span> <span class="s2">&quot;content&quot;</span><span class="p">:</span> <span class="n">user_query</span><span class="p">}],</span>
+        <span class="n">tools</span><span class="o">=</span><span class="n">tools</span>
+    <span class="p">)</span>
+
+    <span class="c1"># 4. 执行API调用</span>
+    <span class="n">tool_call</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">choices</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">message</span><span class="o">.</span><span class="n">tool_calls</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">api_name</span> <span class="o">=</span> <span class="n">tool_call</span><span class="o">.</span><span class="n">function</span><span class="o">.</span><span class="n">name</span>
+    <span class="n">params</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">tool_call</span><span class="o">.</span><span class="n">function</span><span class="o">.</span><span class="n">arguments</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">call_external_api</span><span class="p">(</span><span class="n">api_name</span><span class="p">,</span> <span class="n">params</span><span class="p">)</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ol>
+<li><strong>问题1</strong>：准备2-3个真实案例，突出技术深度和量化结果（如"通过优化数据流水线，训练速度提升40%"）。</li>
+<li><strong>问题2</strong>：分步骤说明（检索→选择→调用），强调可扩展性和错误处理。</li>
+<li><strong>问题3</strong>：对比经典BERT与新技术（如"相比BERT，Mamba在长文档处理中..."）。</li>
+</ol>
+
+<h2>5. 口语化总结（simple_answer）</h2>
+
+<ol>
+<li><strong>项目问题</strong>："在XX项目中，我们遇到训练数据噪声导致模型过拟合的问题。我通过设计数据清洗规则和添加对抗训练，使准确率从85%提升到92%。"</li>
+<li><strong>API调用</strong>："面对海量API，现代LLM会先用向量数据库快速检索候选API，再通过Function Calling等机制生成结构化请求。比如Gorilla项目还能实时学习新API文档。"</li>
+<li><strong>BERT缺点</strong>："BERT虽然强大，但现在看有三个主要问题：一是计算量大，二是知识更新麻烦，三是不擅长生成任务。所以现在很多团队会用Mamba这类新架构替代。"
+}</li>
+</ol>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

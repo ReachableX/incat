@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">11、训练过程中，loss一直在上升，这是什么原因？怎么解决？
+12、了解模型部署？</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '11、训练过程中，loss一直在上升，这是什么原因？怎么解决？',
+'response': '## 1. 问题拆解与考察核心
+这道题考察对深度学习训练过程的故障排查能力。面试官想评估：
+- 你对训练动态的理解（如loss曲线的正常/异常模式）
+- 常见训练问题的归因分析能力
+- 实际调参和debug的经验</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>Loss上升通常意味着模型在训练过程中不仅没有学到有效模式，反而性能在退化。这是典型的异常现象（正常情况应为loss波动下降）。</p>
+
+<h3>底层原理</h3>
+
+<p>可能原因及解决方案：
+1. <strong>学习率过大</strong>：
+   - 现象：loss剧烈震荡后持续上升
+   - 原理：过大的步长导致参数在最优解附近反复横跳甚至发散
+   - 解决：使用学习率预热（warmup）或逐步衰减（如CosineAnnealing）</p>
+
+<ol start="2">
+<li><p><strong>数据/标签问题</strong>：</p>
+
+<ul>
+<li>现象：loss从第一个epoch就开始上升</li>
+<li>原理：标签噪声或特征-标签错位（如shuffle出错）</li>
+<li>解决：检查数据预处理流程，验证样本-标签对应关系</li>
+</ul></li>
+<li><p><strong>模型结构缺陷</strong>：</p>
+
+<ul>
+<li>现象：特定结构改动后出现loss上升</li>
+<li>原理：梯度爆炸/消失（如深层网络无残差连接）</li>
+<li>解决：添加归一化层（BatchNorm）、残差连接或梯度裁剪</li>
+</ul></li>
+<li><p><strong>优化器选择不当</strong>：</p>
+
+<ul>
+<li>现象：使用Adam等自适应优化器时出现后期上升</li>
+<li>原理：自适应方法在后期可能因累积梯度平方项导致不稳定</li>
+<li>解决：切换为SGD with momentum或调小Adam的epsilon参数</li>
+</ul></li>
+<li><p><strong>损失函数错误</strong>：</p>
+
+<ul>
+<li>现象：自定义loss实现后异常</li>
+<li>原理：数值不稳定（如log(0)）或反向传播错误</li>
+<li>解决：添加微小epsilon（如1e-7）或检查autograd</li>
+</ul></li>
+</ol>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>诊断工具：TensorBoard/PyTorch Lightning的loss可视化</li>
+<li>高级技巧：梯度检查（gradient checking）、权重直方图监控</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 示例：学习率搜索代码（PyTorch）</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch.optim</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">optim</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">torch.optim.lr_scheduler</span><span class="w"> </span><span class="kn">import</span> <span class="n">LambdaLR</span>
+
+<span class="c1"># 解决方案1：学习率预热</span>
+<span class="n">optimizer</span> <span class="o">=</span> <span class="n">optim</span><span class="o">.</span><span class="n">Adam</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">parameters</span><span class="p">(),</span> <span class="n">lr</span><span class="o">=</span><span class="mf">1e-3</span><span class="p">)</span>
+<span class="n">warmup_steps</span> <span class="o">=</span> <span class="mi">1000</span>
+<span class="n">scheduler</span> <span class="o">=</span> <span class="n">LambdaLR</span><span class="p">(</span><span class="n">optimizer</span><span class="p">,</span> 
+                    <span class="n">lr_lambda</span><span class="o">=</span><span class="k">lambda</span> <span class="n">step</span><span class="p">:</span> <span class="nb">min</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">step</span><span class="o">/</span><span class="n">warmup_steps</span><span class="p">))</span>
+
+<span class="c1"># 解决方案2：梯度裁剪</span>
+<span class="n">torch</span><span class="o">.</span><span class="n">nn</span><span class="o">.</span><span class="n">utils</span><span class="o">.</span><span class="n">clip_grad_norm_</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">parameters</span><span class="p">(),</span> <span class="n">max_norm</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span>
+
+<span class="c1"># 解决方案3：损失函数稳定性处理</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">stable_loss</span><span class="p">(</span><span class="n">pred</span><span class="p">,</span> <span class="n">target</span><span class="p">,</span> <span class="n">eps</span><span class="o">=</span><span class="mf">1e-7</span><span class="p">):</span>
+    <span class="k">return</span> <span class="o">-</span> <span class="p">(</span><span class="n">target</span> <span class="o">*</span> <span class="n">torch</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">pred</span> <span class="o">+</span> <span class="n">eps</span><span class="p">))</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>回答框架：先列举常见原因（学习率/数据/模型/优化器），再结合现象具体分析</li>
+<li>加分项：提到可视化工具或具体调参经验</li>
+</ul>
+
+<h2>5. 口语化总结</h2>
+
+<p>"遇到loss上升，我会先检查学习率是否太大导致参数发散，然后验证数据是否有错乱。如果是深层网络，可能需要添加归一化层或残差连接。另外Adam优化器在训练后期可以尝试调小学习率或切换成SGD。最后别忘了检查自定义loss的实现是否有数值问题。"'
+}</p>
+
+<p>{
+'question': '12、了解模型部署？',
+'response': '## 1. 问题拆解与考察核心
+此题考察工程化能力，重点评估：
+- 对完整ML pipeline的理解（从训练到上线）
+- 不同部署场景的适配能力
+- 性能优化和资源权衡意识</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>模型部署是将训练好的模型集成到生产环境的过程，核心挑战包括：
+- 延迟/吞吐量要求
+- 资源限制（内存/计算单元）
+- 服务稳定性保障</p>
+
+<h3>底层原理</h3>
+
+<p>主流部署方案对比：
+1. <strong>云端服务</strong>：
+   - 方案：AWS SageMaker/Azure ML
+   - 优势：弹性伸缩，适合高并发
+   - 劣势：持续计费成本高</p>
+
+<ol start="2">
+<li><p><strong>边缘设备</strong>：</p>
+
+<ul>
+<li>方案：TensorFlow Lite/ONNX Runtime</li>
+<li>优势：低延迟，隐私性好</li>
+<li>劣势：需量化/剪枝等优化</li>
+</ul></li>
+<li><p><strong>Web服务</strong>：</p>
+
+<ul>
+<li>方案：Flask/FastAPI + Docker</li>
+<li>优势：开发速度快</li>
+<li>劣势：需自行处理负载均衡</li>
+</ul></li>
+</ol>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>模型优化技术：
+<ul>
+<li>量化（FP32→INT8）</li>
+<li>知识蒸馏（大模型→小模型）</li>
+<li>算子融合（减少计算图节点）</li>
+</ul></li>
+<li>新兴趋势：
+<ul>
+<li>大模型专属方案（如vLLM的PagedAttention）</li>
+<li>编译优化（TVM/AITemplate）</li>
+</ul></li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 示例：使用FastAPI创建模型服务</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fastapi</span><span class="w"> </span><span class="kn">import</span> <span class="n">FastAPI</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">transformers</span><span class="w"> </span><span class="kn">import</span> <span class="n">pipeline</span>
+
+<span class="n">app</span> <span class="o">=</span> <span class="n">FastAPI</span><span class="p">()</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">pipeline</span><span class="p">(</span><span class="s2">&quot;text-classification&quot;</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="s2">&quot;cuda:0&quot;</span><span class="p">)</span>
+
+<span class="nd">@app</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="s2">&quot;/predict&quot;</span><span class="p">)</span>
+<span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">predict</span><span class="p">(</span><span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">model</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+
+<span class="c1"># 部署命令（需配合Docker）：</span>
+<span class="c1"># uvicorn main:app --host 0.0.0.0 --port 8000</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>回答框架：先说明部署目标（延迟/成本），再对比不同方案</li>
+<li>加分项：提及实际部署指标（如QPS提升百分比）</li>
+</ul>
+
+<h2>5. 口语化总结</h2>
+
+<p>"我们团队最近用TensorRT优化了ResNet50，在T4显卡上实现了3倍加速。对于移动端则用TFLite做INT8量化，模型大小缩小了75%。如果是初创项目，我会推荐先用FastAPI快速搭建服务，等流量上来后再迁移到Kubernetes做自动扩缩容。"'
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

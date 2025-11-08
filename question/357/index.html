@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">15.用大模型怎么做语义切分呢？这个上下文会特别长，怎么解决这个上下文超长的问题？</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '15.用大模型怎么做语义切分呢？这个上下文会特别长，怎么解决这个上下文超长的问题？',
+'response': '## 1. 问题拆解与考察核心
+这道题考察两个核心能力：
+1. <strong>大模型在语义切分任务中的应用</strong>：如何利用大语言模型（LLM）处理文本切分任务（如分词、分句、段落划分等）。
+2. <strong>长上下文处理技术</strong>：当输入文本超过模型的最大上下文长度时，如何有效解决这一问题。</p>
+
+<p>面试官想评估：
+- 你对大模型在NLP任务中实际应用的理解。
+- 你对当前长文本处理技术的掌握程度（如分块、滑动窗口、记忆机制等）。
+- 你是否了解最新的技术进展（如GPT-4 Turbo的128K上下文窗口）。</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p><strong>语义切分</strong>：将连续文本按语义边界划分为有意义的单元（如词、短语、句子、段落）。传统方法依赖规则或统计模型，而大模型可通过上下文理解实现更智能的切分。</p>
+
+<p><strong>长上下文问题</strong>：大模型（如GPT-3）通常有固定长度限制（如4096 tokens），超出部分会被截断，导致信息丢失。</p>
+
+<h3>底层原理</h3>
+
+<h4>大模型语义切分的实现方式</h4>
+
+<ol>
+<li><strong>直接生成式</strong>：让大模型直接输出切分结果（如"输入文本：今天天气真好。输出：['今天', '天气', '真好']"）。依赖模型的指令跟随能力。</li>
+<li><strong>概率标注式</strong>：利用模型的token概率预测切分边界（如高概率对应边界位置）。</li>
+<li><strong>微调适配</strong>：针对特定切分任务微调大模型（如用标注数据训练LLaMA）。</li>
+</ol>
+
+<h4>长上下文解决方案</h4>
+
+<ol>
+<li><p><strong>分块处理（Chunking）</strong>：</p>
+
+<ul>
+<li>将长文本分割为多个短块，分别输入模型后合并结果。</li>
+<li>关键点：块间重叠（避免切分边界信息丢失）、块大小优化（平衡效率与效果）。</li>
+</ul></li>
+<li><p><strong>滑动窗口（Sliding Window）</strong>：</p>
+
+<ul>
+<li>动态滑动窗口覆盖文本，逐步处理并整合结果。</li>
+<li>适用于需要全局一致性的任务（如核心ference解析）。</li>
+</ul></li>
+<li><p><strong>层次化处理</strong>：</p>
+
+<ul>
+<li>先粗粒度切分（如分段落），再逐层细化（段落内分句）。</li>
+</ul></li>
+<li><p><strong>记忆增强</strong>：</p>
+
+<ul>
+<li>使用外部存储（如向量数据库）保存历史信息，通过检索增强当前窗口的上下文。</li>
+</ul></li>
+<li><p><strong>最新模型支持</strong>：</p>
+
+<ul>
+<li>采用原生支持长上下文的模型（如GPT-4 Turbo支持128K tokens，Claude 3支持200K tokens）。</li>
+</ul></li>
+</ol>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li><strong>评估指标</strong>：切分准确率、边界F1值、语义一致性。</li>
+<li><strong>常见追问</strong>：
+<ul>
+<li>如何处理切分歧义（如"苹果手机"是一个词还是两个词）？</li>
+<li>分块时如何选择重叠窗口大小？</li>
+<li>如何解决分块导致的上下文碎片化问题？</li>
+</ul></li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 示例：使用分块处理长文本语义切分（伪代码）</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">transformers</span><span class="w"> </span><span class="kn">import</span> <span class="n">AutoTokenizer</span><span class="p">,</span> <span class="n">AutoModelForTokenClassification</span>
+
+<span class="c1"># 加载预训练模型（如用于分词的BERT）</span>
+<span class="n">tokenizer</span> <span class="o">=</span> <span class="n">AutoTokenizer</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span><span class="s2">&quot;bert-base-multilingual-cased&quot;</span><span class="p">)</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">AutoModelForTokenClassification</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span><span class="s2">&quot;bert-base-multilingual-cased&quot;</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">chunked_segmentation</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">chunk_size</span><span class="o">=</span><span class="mi">512</span><span class="p">,</span> <span class="n">overlap</span><span class="o">=</span><span class="mi">64</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    分块处理长文本语义切分</span>
+<span class="sd">    - chunk_size: 每块的最大token数</span>
+<span class="sd">    - overlap: 块间重叠的token数</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">tokens</span> <span class="o">=</span> <span class="n">tokenizer</span><span class="o">.</span><span class="n">tokenize</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+    <span class="n">chunks</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">start</span> <span class="o">=</span> <span class="mi">0</span>
+
+    <span class="k">while</span> <span class="n">start</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">tokens</span><span class="p">):</span>
+        <span class="n">end</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">start</span> <span class="o">+</span> <span class="n">chunk_size</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">tokens</span><span class="p">))</span>
+        <span class="n">chunk</span> <span class="o">=</span> <span class="n">tokens</span><span class="p">[</span><span class="n">start</span><span class="p">:</span><span class="n">end</span><span class="p">]</span>
+        <span class="n">chunks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">chunk</span><span class="p">)</span>
+        <span class="n">start</span> <span class="o">=</span> <span class="n">end</span> <span class="o">-</span> <span class="n">overlap</span>  <span class="c1"># 应用重叠</span>
+
+    <span class="c1"># 处理每个块并合并结果</span>
+    <span class="n">results</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">chunk</span> <span class="ow">in</span> <span class="n">chunks</span><span class="p">:</span>
+        <span class="n">inputs</span> <span class="o">=</span> <span class="n">tokenizer</span><span class="o">.</span><span class="n">convert_tokens_to_ids</span><span class="p">(</span><span class="n">chunk</span><span class="p">)</span>
+        <span class="n">outputs</span> <span class="o">=</span> <span class="n">model</span><span class="p">(</span><span class="n">inputs</span><span class="p">)</span>  <span class="c1"># 实际使用需调整输入格式</span>
+        <span class="n">results</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">process_outputs</span><span class="p">(</span><span class="n">outputs</span><span class="p">))</span>
+
+    <span class="k">return</span> <span class="n">merge_results</span><span class="p">(</span><span class="n">results</span><span class="p">)</span>  <span class="c1"># 合并重叠部分结果</span>
+
+<span class="c1"># 注：实际工程中可使用LangChain等库的文本分割器</span>
+<span class="c1"># from langchain.text_splitter import RecursiveCharacterTextSplitter</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>答题框架：
+<ol>
+<li>先说明语义切分的定义和大模型的优势（上下文理解能力）。</li>
+<li>分两部分回答：切分方法 + 长文本处理技术。</li>
+<li>结合最新技术（如GPT-4 Turbo的长上下文支持）体现技术敏感度。</li>
+</ol></li>
+<li>注意事项：
+<ul>
+<li>强调不同场景的解决方案差异（如法律文书需要更高精度，可接受低效率）。</li>
+<li>提及权衡点：分块大小与计算成本的trade-off。</li>
+</ul></li>
+</ul>
+
+<h2>5. 口语化总结（simple_answer）</h2>
+
+<p>"对于语义切分，大模型可以通过直接生成或概率预测来实现，比传统方法更智能。遇到长文本时，常用分块处理并设置重叠区域来避免信息丢失，或者直接用最新的长上下文模型（如支持128K的GPT-4 Turbo）。实际工程中还要考虑分块大小和计算成本的平衡，比如法律文本可能需要小分块保证精度，而日常对话可以用大分块提高速度。"'
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

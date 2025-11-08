@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">11-检索到的上下文是怎么交给大模型的？提示词会占用大模型的绘画窗口大小吗？</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '检索到的上下文是怎么交给大模型的？提示词会占用大模型的上下文窗口大小吗？',
+'response': '## 1. 问题拆解与考察核心
+这道题考察对大模型（如GPT-4、Claude等）处理检索增强生成（RAG）机制的理解，以及上下文窗口的资源分配逻辑。面试官想评估：
+- 你是否了解RAG中检索结果与用户提示词的整合方式
+- 你对大模型上下文窗口限制的认知深度
+- 能否分析提示词与检索内容在资源占用上的权衡</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>检索增强生成（RAG）流程：
+1. 检索阶段：从外部知识库中检索与用户查询相关的文档片段
+2. 注入阶段：将检索结果与用户原始提示词拼接，形成最终输入
+3. 生成阶段：大模型基于拼接后的完整上下文生成响应</p>
+
+<p>上下文窗口（Context Window）是大模型单次处理的最大token数量限制（如GPT-4-turbo约128k tokens）。</p>
+
+<h3>底层原理</h3>
+
+<p>上下文注入方式：
+- 前缀拼接（主流方案）：将检索内容直接插入用户提示词之前
+  示例结构：[系统指令] + [检索内容1] + [检索内容2] + ... + [用户问题]
+- 动态插值：通过特殊标记（如<doc>...</doc>）将检索内容插入提示词中间
+- 注意：无论采用哪种方式，检索内容和提示词都会共享同一个上下文窗口</p>
+
+<p>资源占用机制：
+1. 所有输入内容（包括系统指令/检索内容/用户提示词）都会消耗上下文窗口
+2. 典型分配比例（以128k窗口为例）：
+   - 系统指令：0.5-1k tokens
+   - 检索内容：通常控制在20-50k tokens（需平衡信息量与剩余生成空间）
+   - 用户提示词：实际占用剩余空间
+3. 当总输入超过窗口限制时，会触发截断策略（通常优先保留用户提示词）</p>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>优化方案：
+<ul>
+<li>检索结果重排序（让最相关的内容优先占用窗口）</li>
+<li>内容压缩（使用小模型对检索结果摘要）</li>
+<li>分块处理（对超长内容分多次请求）</li>
+</ul></li>
+<li>常见追问：
+<ul>
+<li>如何评估检索内容的相关性？</li>
+<li>上下文窗口扩展对模型性能的影响？</li>
+<li>多轮对话中如何管理上下文？</li>
+</ul></li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<p>python</p>
+
+<h1>伪代码示例：RAG上下文拼接</h1>
+
+<p>def build_rag_input(
+    system_prompt: str, 
+    retrieved_docs: List[str],
+    user_query: str,
+    max_length: int = 128000
+) -> str:
+    # 基础拼接
+    context = system_prompt + "\n\n"
+    for doc in retrieved_docs:
+        context += f"<DOC>{doc}</DOC>\n"</p>
+
+<pre><code># 长度检查与截断
+remaining_space = max_length - len(context.encode()) - len(user_query.encode())
+if remaining_space &lt; 0:
+    # 优先截断检索内容（实际工程会更复杂的策略）
+    context = context[:max_length - len(user_query.encode())]
+
+return context + "\n\n" + user_query
+</code></pre>
+
+<p>工程建议：
+- 使用tiktoken等库精确计算token数
+- 对重要内容添加XML标签便于模型识别
+- 监控上下文使用率（如通过埋点统计截断率）</p>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>回答框架：
+<ol>
+<li>明确RAG流程阶段</li>
+<li>说明上下文窗口的共享特性</li>
+<li>强调资源分配的权衡逻辑</li>
+</ol></li>
+<li>加分项：
+<ul>
+<li>提及实际工程中的优化经验</li>
+<li>对比不同模型的窗口限制差异</li>
+<li>讨论长上下文对推理成本的影响',
+'simple_answer': '"面试官好，检索到的上下文会直接拼接到用户提示词前面，两者共享同一个上下文窗口。比如用128k窗口的模型时，系统指令、检索内容和用户问题会共同占用这个额度。如果总长度超限，通常会优先截断检索内容保留用户问题。实际工程中我们需要平衡检索信息的丰富度和留给模型生成的空间，有时还会对检索结果做压缩优化。"'
+}</li>
+</ul></li>
+</ul>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">29:为什么要用层归一化，而不是batch归一化
+30:迭代器和生成器
+31:二叉树的3种遍历</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '29:为什么要用层归一化，而不是batch归一化',
+'response': '## 1. 问题拆解与考察核心
+这道题考察对深度学习归一化技术的理解，特别是层归一化（Layer Normalization）和批归一化（Batch Normalization）的区别与应用场景。面试官想评估：
+- 你是否理解两种归一化的基本原理和计算方式。
+- 你能否分析它们在训练动态、适用场景上的差异。
+- 你是否了解实际工程中的选择依据（如模型类型、数据特性）。</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<ul>
+<li><strong>批归一化（BN）</strong>：对同一批次（batch）中所有样本的同一特征通道进行归一化（均值方差计算跨样本）。适用于CNN等固定维度输入。</li>
+<li><strong>层归一化（LN）</strong>：对单个样本的所有特征通道进行归一化（均值方差计算跨特征）。适用于RNN/Transformer等变长输入。</li>
+</ul>
+
+<h3>底层原理</h3>
+
+<p><strong>为什么用LN而非BN？</strong>
+1. <strong>动态序列问题</strong>：RNN/Transformer处理变长序列时，BN因依赖固定batch统计量而失效（不同序列长度导致统计不稳定），而LN仅依赖当前样本，不受影响。
+2. <strong>小批量场景</strong>：BN在batch较小时（如在线学习）统计噪声大，LN则无此限制。
+3. <strong>训练-推理一致性</strong>：BN需维护移动平均的统计量，导致训练/推理行为差异；LN无额外参数，行为一致。
+4. <strong>案例对比</strong>：Transformer中，LN对每个token的embedding向量独立归一化，而BN需对齐batch内所有token的同一维度，破坏序列独立性。</p>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li><strong>其他归一化</strong>：实例归一化（IN）、组归一化（GN）的适用场景。</li>
+<li><strong>LN的实现细节</strong>：通常放在残差连接之后（Post-LN）或之前（Pre-LN），影响梯度流动。</li>
+<li><strong>常见追问</strong>：为什么BERT/GPT都用LN？LN如何解决梯度问题？</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># PyTorch示例：LN与BN的实现对比</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch.nn</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nn</span>
+
+<span class="c1"># 层归一化（常用在Transformer中）</span>
+<span class="n">layer_norm</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">LayerNorm</span><span class="p">(</span><span class="n">d_model</span><span class="p">)</span>  <span class="c1"># d_model为特征维度</span>
+
+<span class="c1"># 批归一化（常用在CNN中）</span>
+<span class="n">batch_norm</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">BatchNorm1d</span><span class="p">(</span><span class="n">feature_dim</span><span class="p">)</span>  <span class="c1"># 需要固定特征维度</span>
+
+<span class="c1"># 实际应用：Transformer层的LN</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">TransformerLayer</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">d_model</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ln1</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">LayerNorm</span><span class="p">(</span><span class="n">d_model</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ln2</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">LayerNorm</span><span class="p">(</span><span class="n">d_model</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">):</span>
+        <span class="c1"># 假设x形状为(batch_size, seq_len, d_model)</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="n">x</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">ln1</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>  <span class="c1"># 残差连接 + LN</span>
+        <span class="k">return</span> <span class="n">x</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>答题框架：先对比定义→分析BN的局限性→说明LN的优势→举例实际模型（如Transformer）。</li>
+<li>注意事项：强调场景依赖性（非绝对优劣），避免贬低BN在CNN中的有效性。</li>
+</ul>
+
+<h2>5. 口语化总结</h2>
+
+<p>"层归一化（LN）和批归一化（BN）核心区别在于统计量的计算维度。LN更适合处理变长数据（如文本序列），因为它对每个样本独立归一化，不依赖batch内其他样本。比如Transformer必须用LN，因为不同句子的长度不同，BN会导致统计量波动剧烈。另外LN在小batch或在线学习时也更稳定，训练和推理行为完全一致。"'
+}</p>
+
+<p>{
+'question': '30:迭代器和生成器',
+'response': '## 1. 问题拆解与考察核心
+这道题考察Python中迭代协议和惰性计算的掌握程度。面试官想评估：
+- 你是否理解迭代器和生成器的概念及实现原理。
+- 你能否区分两者的异同及适用场景。
+- 你是否了解Python协程等延伸应用。</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<ul>
+<li><strong>迭代器（Iterator）</strong>：实现<code>__iter__</code>和<code>__next__</code>方法的对象，支持惰性访问集合元素（如文件读取）。</li>
+<li><strong>生成器（Generator）</strong>：用<code>yield</code>关键字定义的特殊迭代器，自动实现迭代协议，可暂停/恢复执行。</li>
+</ul>
+
+<h3>底层原理</h3>
+
+<p><strong>关键区别</strong>：
+1. <strong>实现方式</strong>：
+   - 迭代器需手动实现<code>__next__</code>（如自定义链表迭代）。
+   - 生成器通过函数+yield自动生成，保留函数上下文（闭包特性）。
+2. <strong>内存效率</strong>：两者均惰性计算，但生成器更简洁（无需显式维护状态）。
+3. <strong>双向通信</strong>：生成器支持<code>.send()</code>发送数据（协程基础），迭代器不能。</p>
+
+<p><strong>案例说明</strong>：</p>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 迭代器示例</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">CountIterator</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="nb">max</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">max</span> <span class="o">=</span> <span class="nb">max</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">n</span> <span class="o">=</span> <span class="mi">0</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__iter__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__next__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">n</span> <span class="o">&lt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">max</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">n</span> <span class="o">+=</span> <span class="mi">1</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">n</span>
+        <span class="k">raise</span> <span class="ne">StopIteration</span>
+
+<span class="c1"># 生成器等效实现</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">count_generator</span><span class="p">(</span><span class="nb">max</span><span class="p">):</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">while</span> <span class="n">n</span> <span class="o">&lt;</span> <span class="nb">max</span><span class="p">:</span>
+        <span class="n">n</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="k">yield</span> <span class="n">n</span>
+</code></pre>
+</div>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li><strong>生成器表达式</strong>：<code>(x*2 for x in range(10))</code>比列表推导式更省内存。</li>
+<li><strong>协程进阶</strong>：<code>yield from</code>语法、async/await与生成器的关系。</li>
+<li><strong>常见追问</strong>：如何实现无限流数据处理？为什么<code>for</code>循环能处理生成器？</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 典型应用：大文件逐行处理</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">read_large_file</span><span class="p">(</span><span class="n">file_path</span><span class="p">):</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">file_path</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">f</span><span class="p">:</span>  <span class="c1"># 文件对象本身就是迭代器</span>
+            <span class="k">yield</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+
+<span class="c1"># 使用生成器管道</span>
+<span class="n">lines</span> <span class="o">=</span> <span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span> <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">read_large_file</span><span class="p">(</span><span class="s1">&#39;data.txt&#39;</span><span class="p">)</span> <span class="k">if</span> <span class="s1">&#39;error&#39;</span> <span class="ow">in</span> <span class="n">line</span><span class="p">)</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>答题框架：定义→实现对比→内存优势→扩展应用（如协程）。</li>
+<li>注意事项：强调生成器是迭代器的语法糖，但功能更强大。</li>
+</ul>
+
+<h2>5. 口语化总结</h2>
+
+<p>"迭代器和生成器都用于惰性计算，但生成器写起来更简单。比如处理大文件时，用<code>yield</code>定义一个生成器，可以逐行读取而不撑爆内存。生成器还能通过<code>.send()</code>实现双向通信，这是普通迭代器做不到的。本质上，<code>for</code>循环背后就是调用了迭代协议，而生成器让这种模式写起来更Pythonic。"'
+}</p>
+
+<p>{
+'question': '31:二叉树的3种遍历',
+'response': '## 1. 问题拆解与考察核心
+这道题考察基础数据结构算法的掌握，特别是树的遍历逻辑。面试官想评估：
+- 你是否能清晰描述前序、中序、后序遍历的定义和顺序。
+- 你能否用递归/迭代两种方式实现。
+- 你是否了解实际应用场景（如表达式树、序列化）。</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<ul>
+<li><strong>前序遍历（Pre-order）</strong>：根→左子树→右子树（适合复制树结构）</li>
+<li><strong>中序遍历（In-order）</strong>：左子树→根→右子树（二叉搜索树得到有序序列）</li>
+<li><strong>后序遍历（Post-order）</strong>：左子树→右子树→根（适合计算子树属性）</li>
+</ul>
+
+<h3>底层原理</h3>
+
+<p><strong>递归与迭代对比</strong>：
+1. <strong>递归</strong>：直观但可能栈溢出，时间复杂度O(n)，空间复杂度O(h)（h为树高）。
+2. <strong>迭代</strong>：显式用栈模拟递归，避免栈溢出，Morris遍历可优化空间到O(1)。</p>
+
+<p><strong>案例说明</strong>：</p>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 二叉树节点定义</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">TreeNode</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">val</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">left</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">right</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">val</span> <span class="o">=</span> <span class="n">val</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">left</span> <span class="o">=</span> <span class="n">left</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">right</span> <span class="o">=</span> <span class="n">right</span>
+</code></pre>
+</div>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li><strong>层序遍历（BFS）</strong>：用队列实现，LeetCode 102题变种。</li>
+<li><strong>Morris遍历</strong>：利用线索二叉树实现O(1)空间的中序遍历。</li>
+<li><strong>常见追问</strong>：如何用两种遍历结果重建二叉树？非递归后序遍历为什么需要双栈？</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 迭代前序遍历（栈实现）</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">preorderTraversal</span><span class="p">(</span><span class="n">root</span><span class="p">):</span>
+    <span class="n">stack</span><span class="p">,</span> <span class="n">res</span> <span class="o">=</span> <span class="p">[</span><span class="n">root</span><span class="p">],</span> <span class="p">[]</span>
+    <span class="k">while</span> <span class="n">stack</span><span class="p">:</span>
+        <span class="n">node</span> <span class="o">=</span> <span class="n">stack</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">node</span><span class="p">:</span>
+            <span class="n">res</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">node</span><span class="o">.</span><span class="n">val</span><span class="p">)</span>
+            <span class="n">stack</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">node</span><span class="o">.</span><span class="n">right</span><span class="p">)</span>  <span class="c1"># 先右后左</span>
+            <span class="n">stack</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">node</span><span class="o">.</span><span class="n">left</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">res</span>
+
+<span class="c1"># 迭代中序遍历（模板写法）</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">inorderTraversal</span><span class="p">(</span><span class="n">root</span><span class="p">):</span>
+    <span class="n">stack</span><span class="p">,</span> <span class="n">res</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[]</span>
+    <span class="n">curr</span> <span class="o">=</span> <span class="n">root</span>
+    <span class="k">while</span> <span class="n">curr</span> <span class="ow">or</span> <span class="n">stack</span><span class="p">:</span>
+        <span class="k">while</span> <span class="n">curr</span><span class="p">:</span>  <span class="c1"># 压左边界</span>
+            <span class="n">stack</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">curr</span><span class="p">)</span>
+            <span class="n">curr</span> <span class="o">=</span> <span class="n">curr</span><span class="o">.</span><span class="n">left</span>
+        <span class="n">curr</span> <span class="o">=</span> <span class="n">stack</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
+        <span class="n">res</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">curr</span><span class="o">.</span><span class="n">val</span><span class="p">)</span>
+        <span class="n">curr</span> <span class="o">=</span> <span class="n">curr</span><span class="o">.</span><span class="n">right</span>
+    <span class="k">return</span> <span class="n">res</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>答题框架：定义遍历顺序→递归/迭代实现→应用场景→延伸问题。</li>
+<li>注意事项：强调迭代写法是面试重点，需熟练掌握栈/队列的使用。</li>
+</ul>
+
+<h2>5. 口语化总结</h2>
+
+<p>"二叉树遍历分前中后序，区别在于根节点的访问时机。前序是根左右，中序是左根右，后序是左右根。比如中序遍历二叉搜索树会直接得到有序列表。实际写代码时，递归最简单，但面试常考迭代写法，得用栈模拟调用过程。像前序迭代就是把右左子节点压栈，这样出栈顺序就是根左右了。"'
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

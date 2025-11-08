@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">（7）bert的话一般设置多少？</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': 'bert的话一般设置多少？',
+'response': '## 1. 问题拆解与考察核心
+这道题考察对BERT模型超参数设置的实践经验，面试官想评估：
+- 你对BERT标准配置的熟悉程度（如层数、隐藏层维度等）
+- 是否了解不同规模BERT变体的设计差异
+- 能否根据任务需求合理选择模型规模</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>BERT（Bidirectional Encoder Representations from Transformers）是Google提出的预训练语言模型，其核心参数包括：
+- 层数（num_layers）：Transformer编码器的堆叠层数
+- 隐藏层维度（hidden_size）：每层的神经元数量
+- 注意力头数（num_attention_heads）：多头注意力的头数</p>
+
+<h3>标准配置（基于原始论文）</h3>
+
+<ol>
+<li><p><strong>BERT-Base</strong>：</p>
+
+<ul>
+<li>层数：12层</li>
+<li>隐藏层维度：768</li>
+<li>注意力头数：12</li>
+<li>参数量：约110M</li>
+</ul></li>
+<li><p><strong>BERT-Large</strong>：</p>
+
+<ul>
+<li>层数：24层</li>
+<li>隐藏层维度：1024</li>
+<li>注意力头数：16</li>
+<li>参数量：约340M</li>
+</ul></li>
+</ol>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li><p>现代实践变化（2023年更新）：</p>
+
+<ul>
+<li>工业界更常用蒸馏版（如DistilBERT）或量化版以减少计算成本</li>
+<li>中文场景：华为的NEZHA、哈工大的Chinese-BERT等针对中文特性优化</li>
+<li>资源受限时可采用6层/384维的轻量级配置</li>
+</ul></li>
+<li><p>参数选择原则：</p>
+
+<div class="codehilite">
+<pre><span></span><code>1. 计算资源充足 → BERT-Large
+<ol start="2">
+<li>普通服务器/GPU → BERT-Base</li>
+<li>移动端/嵌入式 → 蒸馏模型（如TinyBERT）
+</code></pre>
+</div></li>
+
+<p></ol></p></li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># Hugging Face加载不同规模BERT的示例</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">transformers</span><span class="w"> </span><span class="kn">import</span> <span class="n">BertModel</span>
+
+<span class="c1"># 标准配置</span>
+<span class="n">base_model</span> <span class="o">=</span> <span class="n">BertModel</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span><span class="s1">&#39;bert-base-uncased&#39;</span><span class="p">)</span>  <span class="c1"># 12层/768维</span>
+<span class="n">large_model</span> <span class="o">=</span> <span class="n">BertModel</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span><span class="s1">&#39;bert-large-uncased&#39;</span><span class="p">)</span> <span class="c1"># 24层/1024维</span>
+
+<span class="c1"># 中文模型</span>
+<span class="n">chinese_model</span> <span class="o">=</span> <span class="n">BertModel</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span><span class="s1">&#39;bert-base-chinese&#39;</span><span class="p">)</span>
+
+<span class="c1"># 轻量级选择（实际项目推荐）</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">transformers</span><span class="w"> </span><span class="kn">import</span> <span class="n">AutoModel</span>
+<span class="n">distil_model</span> <span class="o">=</span> <span class="n">AutoModel</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span><span class="s1">&#39;distilbert-base-uncased&#39;</span><span class="p">)</span>  <span class="c1"># 6层/768维</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>必答点：明确区分Base/Large配置</li>
+<li>加分项：提及模型压缩技术（蒸馏/量化）</li>
+<li>避坑：不要说固定值，强调根据场景选择</li>
+</ul>
+
+<h2>5. 口语化总结</h2>
+
+<p>"BERT通常有base和large两个标准配置：base是12层Transformer加768维隐藏层，参数量1.1亿；large是24层加1024维，约3.4亿参数。实际使用时，如果数据量不大或设备有限，建议用base版甚至蒸馏版。像我们团队处理中文任务时，会用bert-base-chinese这个预训练版本，在保证效果的同时控制计算成本。"
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

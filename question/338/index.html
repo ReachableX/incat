@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">17.你如何在llama-factory中去实现模型的切分？具体是要调整哪个参数？</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '你如何在llama-factory中去实现模型的切分？具体是要调整哪个参数？',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察对大规模语言模型（LLM）分布式训练的理解，特别是对llama-factory工具的使用和模型并行技术的掌握。面试官想评估：
+- 你是否了解模型切分（如张量并行、流水线并行）的基本原理。
+- 你能否在llama-factory中实际配置模型切分参数。
+- 你对分布式训练中的关键参数调整是否有经验。</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>模型切分（Model Sharding）是将大型神经网络模型分割到多个设备（如GPU）上的技术，主要包括：
+- <strong>张量并行（Tensor Parallelism）</strong>：将单个矩阵运算拆分到多个设备上（如按行或列切分权重矩阵）。
+- <strong>流水线并行（Pipeline Parallelism）</strong>：按模型层切分，不同设备负责不同层的计算。
+- <strong>数据并行（Data Parallelism）</strong>：每个设备拥有完整的模型副本，处理不同批次的数据。</p>
+
+<p>在llama-factory中，主要通过调整并行策略参数实现模型切分。</p>
+
+<h3>底层原理</h3>
+
+<p>llama-factory基于PyTorch和DeepSpeed/FSDP等框架实现分布式训练：
+1. <strong>张量并行</strong>：例如将Transformer层的注意力头（Attention Heads）或前馈网络（FFN）的矩阵分块计算。需要设备间频繁通信（All-Reduce）。
+2. <strong>流水线并行</strong>：将模型层分组分配到不同设备，通过微批次（Micro-batches）隐藏通信延迟。
+3. <strong>关键参数</strong>：<code>tensor_model_parallel_size</code>控制张量并行度，<code>pipeline_model_parallel_size</code>控制流水线并行度。</p>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li><strong>混合并行</strong>：实际场景中常组合多种并行策略（如同时使用数据并行和张量并行）。</li>
+<li><strong>通信优化</strong>：3D并行（数据+张量+流水线）需要平衡计算/通信开销。</li>
+<li><strong>硬件适配</strong>：切分策略需考虑GPU显存大小和NVLink带宽。</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># llama-factory配置文件示例（config.yml）</span>
+<span class="nt">train</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">parallel</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">tensor_model_parallel_size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">4</span><span class="w">  </span><span class="c1"># 张量并行度为4（需4的倍数个GPU）</span>
+<span class="w">    </span><span class="nt">pipeline_model_parallel_size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2</span><span class="w">  </span><span class="c1"># 流水线并行度为2</span>
+<span class="w">    </span><span class="nt">data_parallel_size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">8</span><span class="w">  </span><span class="c1"># 数据并行度为8（总GPU数=4*2*8=64）</span>
+</code></pre>
+</div>
+
+<p>关键参数说明：
+- <code>tensor_model_parallel_size</code>：直接影响模型权重如何切分（如设置为4时，每个GPU只存储1/4的权重）。
+- 调整时需确保总GPU数等于各并行度的乘积。</p>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>答题框架：先说明模型切分的类型，再聚焦llama-factory的具体参数，最后结合配置示例。</li>
+<li>注意事项：强调参数间的约束关系（如GPU总数=张量并行×流水线并行×数据并行）。</li>
+</ul>
+
+<h2>5. 口语化总结（simple_answer）</h2>
+
+<p>"在llama-factory中实现模型切分，主要通过调整并行策略参数。比如设置<code>tensor_model_parallel_size</code>控制张量并行（如切分注意力头的计算），<code>pipeline_model_parallel_size</code>控制流水线并行（按层切分）。实际配置时需要保证这些参数的乘积等于总GPU数。例如在64卡集群上，可以配成4（张量）×2（流水线）×8（数据）的混合并行模式。"'
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

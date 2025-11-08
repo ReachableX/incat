@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">13.你知道MMF吗，讲一下你的了解
+14.如果你的显存不够的话，你要怎么去做性能调优呢？</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '13.你知道MMF吗，讲一下你的了解',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察对多模态机器学习框架的理解。面试官想评估：
+- 你是否了解MMF的基本概念和核心功能。
+- 你对多模态学习领域的实际应用是否熟悉。
+- 你是否能与其他相关技术（如Transformer多模态模型）进行对比。</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>MMF（MultiModal Framework）是Facebook AI（现Meta AI）开源的深度学习框架，专门用于多模态（文本、图像、视频等）机器学习任务。它基于PyTorch构建，提供了预训练模型、数据集和标准化接口，简化多模态研究的开发流程。</p>
+
+<h3>底层原理</h3>
+
+<p>MMF的核心设计：
+- 模块化架构：将数据集、模型、损失函数等组件解耦，支持快速实验。
+- 预训练支持：内置如VisualBERT、ViLBERT等多模态预训练模型。
+- 统一接口：通过配置文件（YAML）管理实验，降低代码冗余。
+- 多任务学习：支持同时处理多种模态和任务（如视觉问答、图文匹配）。</p>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>应用场景：视觉问答（VQA）、图文检索、视频理解等。</li>
+<li>对比其他框架：HuggingFace Transformers（侧重文本）、Detectron2（侧重视觉），MMF的特色是多模态融合。</li>
+<li>最新发展：2023年后MMF逐渐被Omnivore等新框架取代，但其设计理念仍具参考价值。</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<p>python</p>
+
+<h1>示例：使用MMF进行视觉问答（需先安装mmf）</h1>
+
+<p>from mmf.models import model_factory
+from mmf.datasets import dataset_factory</p>
+
+<h1>加载预训练模型和数据集</h1>
+
+<p>model = model_factory.build_model("visual_bert")
+dataset = dataset_factory.build_dataset("vqa2")</p>
+
+<h1>预测示例（伪代码）</h1>
+
+<p>results = model.predict(dataset.sample())
+print(results["answers"])</p>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>答题框架：先说明MMF的定位（多模态框架），再强调其模块化设计和预训练支持，最后举例典型应用。</li>
+<li>注意事项：可提及Meta的生态关联（如与PyTorch的协同），但避免过度技术细节。',
+'simple_answer': '"MMF是Meta开源的专门用于多模态任务的框架，比如同时处理图像和文本。它提供了现成的模型如VisualBERT和标准化接口，能快速做视觉问答这类实验。有点像多模态版的HuggingFace，但这两年逐渐被新框架替代了。"'
+}</li>
+</ul>
+
+<p>{
+'question': '14.如果你的显存不够的话，你要怎么去做性能调优呢？',
+'response': '## 1. 问题拆解与考察核心
+这道题考察深度学习工程优化能力。面试官想评估：
+- 你对显存瓶颈的解决思路是否系统化。
+- 是否掌握主流优化技术及其适用场景。
+- 能否权衡不同方案的优缺点。</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>显存不足常见于大模型训练/推理场景，主要原因包括：
+- 模型参数量过大（如LLM）
+- 批次尺寸（batch size）设置过高
+- 中间激活值占用过多（如Transformer的注意力矩阵）</p>
+
+<h3>底层原理与优化方案</h3>
+
+<ol>
+<li><p><strong>梯度检查点（Gradient Checkpointing）</strong>：</p>
+
+<ul>
+<li>原理：只保存部分层的激活值，其余在反向传播时重新计算。</li>
+<li>效果：显存降低30%-70%，计算量增加约25%。</li>
+<li>实现：PyTorch中可用<code>torch.utils.checkpoint</code>。</li>
+</ul></li>
+<li><p><strong>混合精度训练（AMP）</strong>：</p>
+
+<ul>
+<li>原理：用FP16存储参数和计算，关键部分保留FP32防溢出。</li>
+<li>效果：显存减半，速度提升1.5-3倍。</li>
+<li>注意：需GPU支持（如NVIDIA Tensor Core）。</li>
+</ul></li>
+<li><p><strong>模型并行</strong>：</p>
+
+<ul>
+<li>流水线并行：将模型按层拆分到不同设备。</li>
+<li>张量并行：将矩阵运算拆分（如Megatron-LM的列/行并行）。</li>
+<li>适用场景：超大规模模型（如GPT-3）。</li>
+</ul></li>
+<li><p><strong>显存优化技术</strong>：</p>
+
+<ul>
+<li>激活值压缩：如8-bit优化（bitsandbytes库）。</li>
+<li>动态卸载：将暂时不用的数据暂存到CPU内存（DeepSpeed的ZeRO-Offload）。</li>
+</ul></li>
+<li><p><strong>批次优化</strong>：</p>
+
+<ul>
+<li>梯度累积：小批次多次计算后统一更新，等效大批次。</li>
+<li>可变批次：根据序列长度动态调整批次大小（如HuggingFace的<code>packing</code>）。</li>
+</ul></li>
+</ol>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>工具链选择：
+<ul>
+<li>DeepSpeed（微软）：集成ZeRO、梯度检查点等。</li>
+<li>FSDP（PyTorch Fully Sharded Data Parallel）：2023年后主流方案。</li>
+</ul></li>
+<li>硬件适配：NVLink加速多卡通信，H100的FP8支持。</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<p>python</p>
+
+<h1>梯度检查点示例（PyTorch）</h1>
+
+<p>import torch
+from torch.utils.checkpoint import checkpoint</p>
+
+<p>model = ...  # 大型模型定义
+def forward_with_checkpoint(x):
+    # 每2层设置一个检查点
+    return checkpoint(model.block1, x)  </p>
+
+<h1>混合精度训练示例</h1>
+
+<p>from torch.cuda.amp import autocast, GradScaler
+scaler = GradScaler()
+with autocast():
+    outputs = model(inputs)
+    loss = criterion(outputs, labels)
+scaler.scale(loss).backward()
+scaler.step(optimizer)</p>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>答题框架：先分析显存占用原因，再分层次给出解决方案（从简单到复杂），最后说明工具选择。</li>
+<li>注意事项：强调根据场景权衡（如推理vs训练），优先推荐AMP等性价比高的方案。',
+'simple_answer': '"显存不够时我会分几步优化：首先用混合精度训练，能直接省一半显存；如果还不行就用梯度检查点，用计算换显存；对于超大模型就得上模型并行了。实际工作中DeepSpeed这类工具已经封装了很多优化，比如它的ZeRO可以自动管理显存。另外像减小批次或梯度累积也是常用技巧。"'
+}</li>
+</ul>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

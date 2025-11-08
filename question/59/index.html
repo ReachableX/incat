@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">4.用户输入的query是什么和你做的这个系统相匹配的</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '用户输入的query是什么和你做的这个系统相匹配的',
+'response': '## 1. 问题拆解与考察核心
+这道题考察的是对搜索/推荐系统中query与系统匹配逻辑的理解。面试官想评估：
+- 你是否理解query与系统匹配的核心技术（如语义理解、向量检索等）
+- 能否结合实际场景说明匹配策略的优化方向
+- 对当前主流技术方案（如大模型、多模态）的应用是否了解</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>query匹配是指将用户输入（文本/语音/图片等）与系统内容/服务进行关联的过程。匹配质量直接影响用户体验，核心挑战在于：
+- 语义鸿沟：用户表达与实际需求可能存在差异
+- 多模态处理：现代系统需处理文本、图像、视频等多种输入
+- 实时性要求：需在毫秒级完成匹配</p>
+
+<h3>底层原理</h3>
+
+<p>当前主流匹配技术栈：
+1. 传统方法：
+   - 关键词匹配（TF-IDF/BM25）
+   - 规则引擎（正则表达式、业务规则）</p>
+
+<ol start="2">
+<li><p>深度学习时代：</p>
+
+<ul>
+<li>双塔模型（DSSM）：将query和内容分别编码为向量，计算余弦相似度</li>
+<li>交互式模型（BERT Cross-Encoder）：联合编码query和内容，精度更高但耗时更长</li>
+</ul></li>
+<li><p>大模型时代（2023-2024最新实践）：</p>
+
+<ul>
+<li>向量检索：使用GPT-4/Claude等模型生成embedding，通过FAISS/Milvus等向量数据库检索</li>
+<li>混合检索：结合关键词+向量+业务规则的多阶段排序</li>
+<li>在线微调：基于用户反馈实时调整匹配模型（如LoRA微调）</li>
+</ul></li>
+</ol>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>冷启动问题：如何处理新query或新内容</li>
+<li>多语言/方言支持：跨语言匹配方案</li>
+<li>可解释性：如何向用户解释匹配结果</li>
+<li>评估指标：NDCG、MRR、A/B测试等</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<p>python</p>
+
+<h1>现代query匹配的典型流程示例</h1>
+
+<p>import openai
+import faiss
+import numpy as np</p>
+
+<h1>1. 使用大模型生成embedding（实际生产环境会用批量处理）</h1>
+
+<p>def get_embedding(text):
+    response = openai.Embedding.create(
+        input=[text],
+        model="text-embedding-3-large"
+    )
+    return np.array(response['data'][0]['embedding'])</p>
+
+<h1>2. 构建向量索引（假设已有内容库）</h1>
+
+<p>content_embeddings = np.load('content_vectors.npy')  # 形状为[N, 1536]
+index = faiss.IndexFlatIP(1536)
+index.add(content_embeddings)</p>
+
+<h1>3. 实时查询匹配</h1>
+
+<p>def match_query(query_text, top_k=5):
+    query_vec = get_embedding(query_text)
+    D, I = index.search(query_vec.reshape(1,-1), top_k)
+    return I[0]  # 返回最匹配的内容ID列表</p>
+
+<p>工程优化方向：
+- 降维处理：使用PCA将1536维降至768维加速检索
+- 量化压缩：FP16 -> INT8减少内存占用
+- 分级索引：先粗筛再精排</p>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>回答框架：先说明匹配的核心目标，再分层讲解技术演进，最后结合业务场景</li>
+<li>加分项：提及RAG（检索增强生成）、多模态大模型等前沿技术</li>
+<li>避坑：区分搜索（精确匹配）和推荐（模糊匹配）的场景差异</li>
+</ul>
+
+<h2>5. 口语化总结</h2>
+
+<p>"在我们系统中，query匹配主要分三步走：首先用大模型（如GPT-4）把用户query转成高维向量，然后通过向量数据库快速查找相似内容，最后结合业务规则做精排。比如用户搜'性价比高的蓝牙耳机'，系统不仅能匹配字面意思，还能理解'平价'、'降噪'等关联需求。现在最前沿的是用RAG技术，把检索结果喂给大模型生成更精准的答案。"'
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

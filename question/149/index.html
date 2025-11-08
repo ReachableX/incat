@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">10-子块与子块之间有做一些冗合吗？</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '10-子块与子块之间有做一些冗合吗？',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察对区块链技术中分片（Sharding）设计的理解，特别是子块（Shard）之间的交互机制。面试官想评估：
+- 你是否了解区块链分片技术中子块的独立性设计。
+- 你能否解释子块间冗余设计的必要性和实现方式。
+- 你对跨分片通信和安全性保障的理解。</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>在区块链分片技术中，网络被分割成多个子块（Shard），每个子块独立处理交易和存储数据，以提高整体吞吐量。子块之间通常保持一定的独立性，但为了确保安全性和一致性，会设计特定的冗余机制。</p>
+
+<h3>底层原理</h3>
+
+<p>子块间的冗余设计主要体现在：
+1. <strong>跨分片交易验证</strong>：当交易涉及多个分片时，需要跨分片通信来验证交易的有效性。例如，分片A的用户向分片B的用户转账时，两个分片需要协同验证余额和交易合法性。
+2. <strong>信标链（Beacon Chain）协调</strong>：在以太坊2.0等分片方案中，信标链作为主链协调所有子块，定期同步子块的状态和交易信息，确保全局一致性。
+3. <strong>数据抽样验证</strong>：为了防范恶意分片，其他分片的节点会随机抽样验证子块的数据，确保其真实性（如以太坊2.0的数据可用性抽样DAS）。
+4. <strong>冗余存储</strong>：部分关键数据（如区块头）可能在多个子块中备份，以便快速恢复和验证。</p>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li><strong>安全性权衡</strong>：完全独立的子块可能面临"单分片攻击"（1%攻击），因此需要冗余设计来提升安全性。</li>
+<li><strong>最新实践</strong>：以太坊2.0通过分片链+信标链的架构实现冗余，而Zilliqa等链采用目录服务委员会（DS Committee）协调分片。</li>
+<li><strong>常见追问</strong>：如何解决跨分片交易延迟？子块冗余如何影响性能？</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 伪代码示例：跨分片交易验证流程</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">cross_shard_transaction</span><span class="p">(</span><span class="n">shard_A</span><span class="p">,</span> <span class="n">shard_B</span><span class="p">,</span> <span class="n">tx</span><span class="p">):</span>
+    <span class="c1"># 步骤1：在源分片锁定资产</span>
+    <span class="k">if</span> <span class="n">shard_A</span><span class="o">.</span><span class="n">validate_transaction</span><span class="p">(</span><span class="n">tx</span><span class="p">):</span>
+        <span class="n">shard_A</span><span class="o">.</span><span class="n">lock_assets</span><span class="p">(</span><span class="n">tx</span><span class="o">.</span><span class="n">sender</span><span class="p">,</span> <span class="n">tx</span><span class="o">.</span><span class="n">amount</span><span class="p">)</span>
+
+        <span class="c1"># 步骤2：生成跨分片证明（通过信标链或直接通信）</span>
+        <span class="n">proof</span> <span class="o">=</span> <span class="n">generate_crosslink_proof</span><span class="p">(</span><span class="n">shard_A</span><span class="p">,</span> <span class="n">tx</span><span class="p">)</span>
+
+        <span class="c1"># 步骤3：目标分片验证并执行</span>
+        <span class="k">if</span> <span class="n">shard_B</span><span class="o">.</span><span class="n">verify_proof</span><span class="p">(</span><span class="n">proof</span><span class="p">):</span>
+            <span class="n">shard_B</span><span class="o">.</span><span class="n">execute_transaction</span><span class="p">(</span><span class="n">tx</span><span class="o">.</span><span class="n">receiver</span><span class="p">,</span> <span class="n">tx</span><span class="o">.</span><span class="n">amount</span><span class="p">)</span>
+            <span class="k">return</span> <span class="kc">True</span>
+    <span class="k">return</span> <span class="kc">False</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>答题框架：先说明分片的基本设计目标（提升吞吐量），再解释冗余的必要性（安全/一致性），最后列举具体实现方式（跨分片验证、信标链等）。</li>
+<li>注意事项：避免将冗余等同于完全数据复制，强调是"必要的最小冗余"；可对比不同项目的设计差异（如以太坊 vs Zilliqa）。</li>
+</ul>
+
+<h2>5. 口语化总结</h2>
+
+<p>"在区块链分片设计中，子块之间会保持一定的独立性来提升性能，但为了安全和跨分片交易，仍然需要冗余设计。比如通过信标链同步关键信息，或者让其他分片节点随机检查数据。就像团队分工时既要各司其职，又需要定期开会同步进度。以太坊2.0就是典型例子，它的信标链就像项目经理，确保所有分片的工作能最终对齐。"'
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

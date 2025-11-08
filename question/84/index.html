@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">十三、父块和子块是怎么定义，父块的切分逻辑是什么，什么样的情况是一个父块 # 回答固定长度</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '父块和子块是怎么定义，父块的切分逻辑是什么，什么样的情况是一个父块',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察对分布式系统或数据处理中分块（chunking）机制的理解。面试官想评估：
+- 你是否清楚父块和子块在分布式计算或存储中的定义和关系。
+- 你能否解释父块切分的逻辑和触发条件。
+- 你对实际应用场景（如大数据处理、分布式存储）的理解深度。</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<ul>
+<li><strong>父块（Parent Chunk）</strong>：在分布式系统中，父块是指一个较大的数据块或任务块，它可以被进一步切分成更小的子块进行处理或存储。</li>
+<li><strong>子块（Child Chunk）</strong>：子块是父块切分后的结果，通常是更小的数据单元或任务单元，便于并行处理或分布式存储。</li>
+</ul>
+
+<h3>底层原理</h3>
+
+<ul>
+<li><p><strong>父块的切分逻辑</strong>：</p>
+
+<ol>
+<li><strong>数据大小阈值</strong>：当父块的大小超过系统设定的阈值（如HDFS中默认128MB），系统会自动触发切分。</li>
+<li><strong>任务复杂度</strong>：在分布式计算中，如果父块的任务计算量过大，调度器会将其切分为多个子任务（子块）以并行执行。</li>
+<li><strong>负载均衡</strong>：为了均衡集群中各个节点的负载，系统可能会动态切分父块，避免单个节点处理过大的数据或任务。</li>
+<li><strong>容错性</strong>：切分后的子块可以分布在不同的节点上，提高系统的容错能力（如某个子块失败只需重试该子块）。</li>
+</ol></li>
+<li><p><strong>父块的触发条件</strong>：</p>
+
+<ol>
+<li><strong>静态切分</strong>：在数据写入或任务提交时，系统根据预设规则（如固定大小）直接切分。</li>
+<li><strong>动态切分</strong>：在运行时根据实际负载或资源情况动态调整切分策略（如Spark的动态分区）。</li>
+</ol></li>
+</ul>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li><strong>常见系统中的应用</strong>：
+<ul>
+<li><strong>HDFS</strong>：文件被切分为固定大小的块（如128MB），每个块是一个父块，存储在不同DataNode上。</li>
+<li><strong>MapReduce</strong>：输入数据被切分为多个分片（Split），每个分片作为一个父块，由Map任务处理。</li>
+<li><strong>Spark</strong>：RDD的分区（Partition）是父块，可根据算子需求进一步切分为子块。</li>
+</ul></li>
+<li><strong>常见追问</strong>：
+<ul>
+<li>父块和子块的元数据如何管理？（如NameNode记录块位置）</li>
+<li>切分后的子块如何保证数据一致性？（如通过校验和或副本机制）</li>
+</ul></li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 示例：模拟父块切分为子块的逻辑（伪代码）</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">split_parent_chunk</span><span class="p">(</span><span class="n">parent_chunk</span><span class="p">,</span> <span class="n">threshold</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    根据阈值切分父块为子块</span>
+<span class="sd">    - parent_chunk: 父块数据或任务描述</span>
+<span class="sd">    - threshold: 切分阈值（如大小或任务量）</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">chunks</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">current_size</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">current_chunk</span> <span class="o">=</span> <span class="p">[]</span>
+
+    <span class="k">for</span> <span class="n">data_unit</span> <span class="ow">in</span> <span class="n">parent_chunk</span><span class="p">:</span>
+        <span class="n">current_chunk</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">data_unit</span><span class="p">)</span>
+        <span class="n">current_size</span> <span class="o">+=</span> <span class="n">calculate_size</span><span class="p">(</span><span class="n">data_unit</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">current_size</span> <span class="o">&gt;=</span> <span class="n">threshold</span><span class="p">:</span>
+            <span class="n">chunks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">current_chunk</span><span class="p">)</span>
+            <span class="n">current_chunk</span> <span class="o">=</span> <span class="p">[]</span>
+            <span class="n">current_size</span> <span class="o">=</span> <span class="mi">0</span>
+
+    <span class="k">if</span> <span class="n">current_chunk</span><span class="p">:</span>  <span class="c1"># 处理剩余部分</span>
+        <span class="n">chunks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">current_chunk</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">chunks</span>
+
+<span class="c1"># 实际场景：HDFS中的块切分由客户端在写入时完成，并通过NameNode协调存储。</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li><strong>答题框架</strong>：先定义父块和子块（What），再解释切分逻辑和触发条件（How/Why），最后举例说明（如HDFS/Spark）。</li>
+<li><strong>注意事项</strong>：
+<ul>
+<li>区分不同系统中父块的具体实现（如HDFS的块 vs. Spark的分区）。</li>
+<li>强调切分的目的是为了提高并行性和容错性。</li>
+</ul></li>
+</ul>
+
+<h2>5. 口语化总结</h2>
+
+<p>"父块和子块是分布式系统中数据或任务的分级单元。比如在HDFS中，一个大文件会被切分成多个128MB的块（父块），每个块可能进一步切分为更小的子块以便并行处理。切分通常基于大小阈值或负载均衡需求，目的是提升处理效率和系统可靠性。像MapReduce或Spark这类框架，都会自动处理这种切分逻辑。"'
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

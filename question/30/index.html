@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">（4）你有没有做过agent？</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '你有没有做过agent？',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察你对AI Agent（智能代理）开发的实际经验和技术理解。面试官想评估：
+- 你是否参与过Agent相关项目（如对话系统、自动化流程、LLM应用等）。
+- 你对Agent技术栈（如LLM、工具调用、记忆机制）的掌握程度。
+- 你能否清晰描述Agent的设计思路和解决的实际问题。</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>AI Agent是指能感知环境、自主决策并执行动作的智能系统。当前主流Agent通常基于大语言模型（LLM）构建，具备以下能力：
+- <strong>工具调用</strong>（如搜索API、执行代码）
+- <strong>记忆机制</strong>（短期/长期记忆）
+- <strong>多步推理</strong>（ReAct、Chain-of-Thought）
+- <strong>多Agent协作</strong>（如AutoGen）</p>
+
+<h3>底层原理</h3>
+
+<p>现代Agent的核心技术栈：
+1. <strong>规划与决策</strong>：通过LLM生成任务分解计划（如Tree-of-Thought），或使用强化学习优化策略。
+2. <strong>工具增强</strong>：通过函数调用（如OpenAI的<code>tools</code>参数）扩展LLM能力，例如：
+   <div class="codehilite">
+   <pre><span></span><code><span class="n">tools</span> <span class="o">=</span> <span class="p">[{</span>
+       <span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="s2">&quot;function&quot;</span><span class="p">,</span>
+       <span class="s2">&quot;function&quot;</span><span class="p">:</span> <span class="p">{</span>
+           <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;get_weather&quot;</span><span class="p">,</span>
+           <span class="s2">&quot;description&quot;</span><span class="p">:</span> <span class="s2">&quot;查询城市天气&quot;</span><span class="p">,</span>
+           <span class="s2">&quot;parameters&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="s2">&quot;object&quot;</span><span class="p">,</span> <span class="s2">&quot;properties&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;location&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="s2">&quot;string&quot;</span><span class="p">}}}</span>
+       <span class="p">}</span>
+   <span class="p">}]</span>
+   </code></pre>
+   </div></p>
+
+<ol start="3">
+<li><strong>记忆管理</strong>：采用向量数据库（如FAISS）存储长期记忆，通过检索增强生成（RAG）实现上下文感知。</li>
+</ol>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li><strong>评估指标</strong>：任务完成率、工具调用准确率、人工审核通过率。</li>
+<li><strong>常见挑战</strong>：幻觉控制、工具选择歧义、长程记忆失效。</li>
+<li><strong>热门框架</strong>：LangChain、LlamaIndex、AutoGen。</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 示例：基于OpenAI API的简易Agent</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">openai</span><span class="w"> </span><span class="kn">import</span> <span class="n">OpenAI</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+
+<span class="n">client</span> <span class="o">=</span> <span class="n">OpenAI</span><span class="p">()</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">run_agent</span><span class="p">(</span><span class="n">query</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
+    <span class="c1"># 第一步：让LLM决定是否需要调用工具</span>
+    <span class="n">response</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">chat</span><span class="o">.</span><span class="n">completions</span><span class="o">.</span><span class="n">create</span><span class="p">(</span>
+        <span class="n">model</span><span class="o">=</span><span class="s2">&quot;gpt-4&quot;</span><span class="p">,</span>
+        <span class="n">messages</span><span class="o">=</span><span class="p">[{</span><span class="s2">&quot;role&quot;</span><span class="p">:</span> <span class="s2">&quot;user&quot;</span><span class="p">,</span> <span class="s2">&quot;content&quot;</span><span class="p">:</span> <span class="n">query</span><span class="p">}],</span>
+        <span class="n">tools</span><span class="o">=</span><span class="n">tools</span>  <span class="c1"># 接上文定义的tools</span>
+    <span class="p">)</span>
+
+    <span class="c1"># 第二步：处理工具调用</span>
+    <span class="k">if</span> <span class="n">tool_calls</span> <span class="o">:=</span> <span class="n">response</span><span class="o">.</span><span class="n">choices</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">message</span><span class="o">.</span><span class="n">tool_calls</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">tool_call</span> <span class="ow">in</span> <span class="n">tool_calls</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">tool_call</span><span class="o">.</span><span class="n">function</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s2">&quot;get_weather&quot;</span><span class="p">:</span>
+                <span class="n">args</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">tool_call</span><span class="o">.</span><span class="n">function</span><span class="o">.</span><span class="n">arguments</span><span class="p">)</span>
+                <span class="k">return</span> <span class="n">fetch_weather_api</span><span class="p">(</span><span class="n">args</span><span class="p">[</span><span class="s2">&quot;location&quot;</span><span class="p">])</span>  <span class="c1"># 实际调用天气API</span>
+
+    <span class="c1"># 若无工具调用则直接返回LLM响应</span>
+    <span class="k">return</span> <span class="n">response</span><span class="o">.</span><span class="n">choices</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">message</span><span class="o">.</span><span class="n">content</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>如果有经验：按STAR法则描述项目（情境、任务、行动、结果），突出技术选型原因和量化效果。</li>
+<li>如果无经验：展示对Agent原理的理解，可结合课程/实验项目说明学习成果。</li>
+<li>必提趋势：Agent与具身智能（Embodied AI）、多模态交互的结合。</li>
+</ul>
+
+<h2>5. 口语化总结</h2>
+
+<p>"是的，我基于LLM开发过XX场景的Agent（如有具体项目）。比如用LangChain搭建了一个能调用搜索引擎和日历API的智能助手，通过ReAct框架实现多步任务分解。在工具调用准确率上，我们通过few-shot提示工程优化到了92%。如果没有直接经验，可以说：'我深入研究过AutoGen等框架，在个人项目中模拟过客服Agent的工作流，理解工具调用、记忆管理等核心机制。'"'
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">5.（针对候选人提到的 UIBot）有实际试过吗？ 效果怎么样？它能帮你完成工作吗？</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '（针对候选人提到的 UIBot）有实际试过吗？ 效果怎么样？它能帮你完成工作吗？',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察候选人对自动化工具的实际应用经验和技术判断力。面试官想评估：
+- 你是否真实使用过UIBot这类RPA（机器人流程自动化）工具，还是仅停留在理论层面。
+- 你对工具效果的评价是否客观，能否结合具体场景分析优缺点。
+- 你如何平衡自动化工具与人工操作的关系，体现工程思维。</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>UIBot是一款RPA工具，通过模拟人类操作（如点击、输入、数据抓取）实现流程自动化，常用于重复性办公任务（如Excel处理、网页数据采集、系统间数据同步）。其核心能力包括：
+- 可视化流程设计：通过拖拽组件搭建自动化流程，无需深入编程。
+- 多平台支持：可操作Windows应用、浏览器、Java/SAP等企业软件。
+- AI扩展：部分版本集成OCR、NLP等能力处理非结构化数据。</p>
+
+<h3>底层原理</h3>
+
+<ul>
+<li><strong>技术实现</strong>：基于底层API钩子和图像识别技术，捕获UI元素属性（如控件ID、坐标）或通过屏幕截图匹配元素。</li>
+<li><strong>适用场景</strong>：规则明确、重复性高且无需复杂判断的任务（例如每月从固定格式报表中提取数据并填入ERP系统）。</li>
+<li><strong>局限性</strong>：
+<ul>
+<li>对动态界面（如频繁更新的网页结构）适应性较差，需频繁维护脚本。</li>
+<li>无法处理需要创造性决策的任务（如客服对话中的语义理解）。</li>
+</ul></li>
+</ul>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li><strong>效果评估维度</strong>：
+<ul>
+<li>准确率：在稳定环境可达95%+，但受界面变动影响大。</li>
+<li>效率：通常比人工快3-10倍，但需考虑异常处理耗时。</li>
+<li>维护成本：约30%的脚本需要每月调整（根据Forrester调研数据）。</li>
+</ul></li>
+<li><strong>竞品对比</strong>：与UiPath、Blue Prism相比，UIBot更轻量但企业级功能较弱。</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 伪代码示例：UIBot实现网页数据抓取</span>
+<span class="mf">1.</span> <span class="n">打开浏览器导航至目标网址</span>
+<span class="mf">2.</span> <span class="n">识别表格元素</span><span class="err">（</span><span class="n">通过XPath或图像匹配</span><span class="err">）</span>
+<span class="mf">3.</span> <span class="n">循环读取每一行数据</span>
+<span class="mf">4.</span> <span class="n">将数据写入Excel模板</span>
+<span class="mf">5.</span> <span class="n">如遇验证码</span><span class="err">，</span><span class="n">触发人工干预流程</span>
+
+<span class="c1"># 实际案例：某电商价格监控</span>
+<span class="o">-</span> <span class="n">原人工流程</span><span class="err">：</span><span class="n">每天人工检查10个平台共200个商品价格</span><span class="err">，</span><span class="n">耗时4小时</span><span class="err">。</span>
+<span class="o">-</span> <span class="n">UIBot方案</span><span class="err">：</span><span class="mi">2</span><span class="n">小时自动完成</span><span class="err">，</span><span class="n">准确率92</span><span class="o">%</span><span class="err">，</span><span class="n">主要误差来自平台反爬机制导致的元素识别失败</span><span class="err">。</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li><strong>回答框架</strong>：
+<ol>
+<li>明确使用场景（如"我在XX项目中用它处理发票录入"）</li>
+<li>量化效果（如"效率提升70%，但每周需修复2-3次识别问题"）</li>
+<li>辩证评价（工具定位+人工补充的必要性）</li>
+</ol></li>
+<li><strong>避坑提示</strong>：
+<ul>
+<li>避免夸大效果，承认维护成本体现专业性。</li>
+<li>可提及与其他工具/脚本的混合使用（如Python补足复杂逻辑）。',
+'simple_answer': '"是的，我在上家公司用UIBot做过电商价格监控和财务对账。比如自动抓取竞品价格，每天能省下3小时人工操作，但遇到网页改版时需要手动调整定位规则。总的来说，它适合规则固定的重复任务，能完成80%的基础工作，剩下20%的异常情况还是需要人工检查——我们当时就设计了‘人工复核’环节作为补充。"'
+}</li>
+</ul></li>
+</ul>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

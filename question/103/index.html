@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">2.说一下BM25算法
+3.谈谈RAG的未来展望
+4.会不会文本生成任务，说说你会怎么做"</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '2.说一下BM25算法',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察对信息检索（IR）经典算法的理解。面试官想评估：
+- 你是否掌握BM25的核心思想和数学原理
+- 能否解释其与传统TF-IDF的区别
+- 对实际应用场景的理解（如搜索引擎、RAG中的检索模块）</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>BM25（Best Matching 25）是信息检索领域最成功的概率相关性评分算法之一，由Okapi系统提出。它用于计算查询词与文档的相关性分数，广泛应用于搜索引擎和问答系统。</p>
+
+<h3>底层原理</h3>
+
+<p>核心公式：</p>
+
+<pre><code>score(D, Q) = Σ IDF(q_i) * (f(q_i, D) * (k1 + 1)) / (f(q_i, D) + k1 * (1 - b + b * |D| / avgdl))
+</code></pre>
+
+<p>关键参数：
+- f(q_i, D)：词q_i在文档D中的词频
+- |D|：文档长度
+- avgdl：语料库平均文档长度
+- k1（通常1.2-2.0）：控制词频饱和度的参数
+- b（通常0.75）：控制文档长度惩罚的系数</p>
+
+<p>与TF-IDF的区别：
+1. 引入非线性词频处理（通过k1防止高频词主导）
+2. 加入文档长度归一化（通过b惩罚长文档）
+3. 基于概率模型推导而非启发式</p>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>常见变体：BM25F（处理结构化文档）、BM25+（解决低频词问题）</li>
+<li>现代应用：Elasticsearch/Lucene的默认算法，RAG系统的常见检索组件</li>
+<li>对比学习：可结合讲解ColBERT等神经检索模型</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">rank_bm25</span><span class="w"> </span><span class="kn">import</span> <span class="n">BM25Okapi</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">jieba</span>
+
+<span class="n">corpus</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;苹果是一种水果&quot;</span><span class="p">,</span> <span class="s2">&quot;苹果公司发布了新手机&quot;</span><span class="p">,</span> <span class="s2">&quot;香蕉是热带水果&quot;</span><span class="p">]</span>
+<span class="n">tokenized_corpus</span> <span class="o">=</span> <span class="p">[</span><span class="nb">list</span><span class="p">(</span><span class="n">jieba</span><span class="o">.</span><span class="n">cut</span><span class="p">(</span><span class="n">doc</span><span class="p">))</span> <span class="k">for</span> <span class="n">doc</span> <span class="ow">in</span> <span class="n">corpus</span><span class="p">]</span>
+<span class="n">bm25</span> <span class="o">=</span> <span class="n">BM25Okapi</span><span class="p">(</span><span class="n">tokenized_corpus</span><span class="p">)</span>
+
+<span class="n">query</span> <span class="o">=</span> <span class="s2">&quot;苹果手机&quot;</span>
+<span class="n">tokenized_query</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">jieba</span><span class="o">.</span><span class="n">cut</span><span class="p">(</span><span class="n">query</span><span class="p">))</span>
+<span class="n">scores</span> <span class="o">=</span> <span class="n">bm25</span><span class="o">.</span><span class="n">get_scores</span><span class="p">(</span><span class="n">tokenized_query</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">scores</span><span class="p">)</span>  <span class="c1"># 输出各文档相关性得分</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>答题框架：定义→公式解析→参数说明→对比TF-IDF→应用场景</li>
+<li>注意强调：参数调优经验（如k1/b的选择）、与深度学习模型的结合</li>
+</ul>
+
+<p>simple_answer: "BM25是一种改进版的TF-IDF算法，它通过非线性词频处理和文档长度归一化，更准确地评估查询与文档的相关性。比如在搜索'苹果手机'时，BM25会平衡'苹果'的词频，并考虑文档长度，避免长文档获得不公平优势。现在仍是Elasticsearch等系统的核心算法。"'
+}</p>
+
+<p>{
+'question': '3.谈谈RAG的未来展望',
+'response': '## 1. 问题拆解与考察核心
+这道题考察对前沿技术趋势的理解。面试官想评估：
+- 对RAG技术瓶颈的认知
+- 对行业发展趋势的洞察
+- 技术创新思考能力</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>当前技术现状</h3>
+
+<p>RAG（Retrieval-Augmented Generation）通过结合检索与生成，显著提升大模型的事实性和时效性。典型架构：
+1. 检索模块：BM25/稠密检索获取相关文档
+2. 生成模块：LLM基于检索结果生成回答</p>
+
+<h3>未来发展方向（2024年趋势）</h3>
+
+<ol>
+<li><p>检索增强：</p>
+
+<ul>
+<li>多模态检索：支持图像/视频/表格等跨模态数据</li>
+<li>动态检索：在生成过程中实时调整检索策略（如FLARE算法）</li>
+<li>小样本适应：few-shot的检索器微调</li>
+</ul></li>
+<li><p>生成优化：</p>
+
+<ul>
+<li>细粒度注意力：对检索结果的关键片段进行聚焦</li>
+<li>可验证生成：输出附带引用和置信度评分</li>
+<li>迭代式生成：多次检索-生成循环（如Self-RAG）</li>
+</ul></li>
+<li><p>系统级创新：</p>
+
+<ul>
+<li>端到端训练：联合优化检索器与生成器（如RA-DIT）</li>
+<li>轻量化部署：适合边缘设备的RAG方案</li>
+<li>安全增强：防御检索注入攻击</li>
+</ul></li>
+</ol>
+
+<h3>行业应用展望</h3>
+
+<ul>
+<li>企业知识管理：实时接入内部文档库</li>
+<li>教育领域：基于教材的精准问答</li>
+<li>医疗诊断：结合最新医学文献</li>
+</ul>
+
+<h2>3. 实践案例</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 新兴的Self-RAG实现示例</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">transformers</span><span class="w"> </span><span class="kn">import</span> <span class="n">pipeline</span>
+
+<span class="n">rag_pipeline</span> <span class="o">=</span> <span class="n">pipeline</span><span class="p">(</span>
+    <span class="s2">&quot;text-generation&quot;</span><span class="p">,</span>
+    <span class="n">model</span><span class="o">=</span><span class="s2">&quot;selfrag/selfrag-llama-2-7b&quot;</span><span class="p">,</span>
+    <span class="n">retriever</span><span class="o">=</span><span class="s2">&quot;colbert-v2&quot;</span>
+<span class="p">)</span>
+<span class="n">response</span> <span class="o">=</span> <span class="n">rag_pipeline</span><span class="p">(</span>
+    <span class="s2">&quot;量子计算的最新进展是什么？&quot;</span><span class="p">,</span>
+    <span class="n">retrieval_mode</span><span class="o">=</span><span class="s2">&quot;adaptive&quot;</span>  <span class="c1"># 动态决定是否需要检索</span>
+<span class="p">)</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>答题框架：现状→技术突破方向→应用场景→潜在挑战</li>
+<li>建议提及：Cohere/Anthropic等公司的最新动态</li>
+</ul>
+
+<p>simple_answer: "我认为RAG会向三个方向发展：一是检索更智能，比如能处理多模态数据和在生成中动态调整检索；二是生成更可控，比如提供可验证的引用；三是系统更高效，比如端到端联合训练。特别是在专业领域，RAG能帮助大模型克服幻觉问题，成为企业知识管理的标配。"'
+}</p>
+
+<p>{
+'question': '4.会不会文本生成任务，说说你会怎么做',
+'response': '## 1. 问题拆解与考察核心
+这道题考察工程实践能力。面试官想评估：
+- 对文本生成技术栈的掌握
+- 解决实际问题的流程方法论
+- 对新技术的关注程度</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>标准处理流程</h3>
+
+<ol>
+<li><p>需求分析：</p>
+
+<ul>
+<li>确定生成类型（开放/封闭域）</li>
+<li>评估质量要求（流畅性/事实性/创造性）</li>
+</ul></li>
+<li><p>技术选型：</p>
+
+<ul>
+<li>小规模场景：T5/BART等序列到序列模型</li>
+<li>复杂任务：GPT-4/Claude等大模型API</li>
+<li>领域特定：BioGPT/FinGPT等垂直模型</li>
+</ul></li>
+<li><p>关键实现：</p>
+
+<ul>
+<li>提示工程：设计system/user prompt模板</li>
+<li>约束生成：通过logit_bias控制输出</li>
+<li>后处理：去重、格式校验等</li>
+</ul></li>
+</ol>
+
+<h3>2024年最佳实践</h3>
+
+<ol>
+<li><p>控制技术：</p>
+
+<ul>
+<li>使用Guidance/LMQL等约束语言</li>
+<li>实现确定性生成（如JSON模式输出）</li>
+</ul></li>
+<li><p>增强技术：</p>
+
+<ul>
+<li>检索增强（RAG）</li>
+<li>多智能体协作生成</li>
+</ul></li>
+<li><p>评估指标：</p>
+
+<ul>
+<li>传统指标：BLEU/ROUGE</li>
+<li>新趋势：LLM-as-a-judge</li>
+</ul></li>
+</ol>
+
+<h2>3. 实践示例</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 使用vLLM实现高效生成</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">vllm</span><span class="w"> </span><span class="kn">import</span> <span class="n">LLM</span><span class="p">,</span> <span class="n">SamplingParams</span>
+
+<span class="n">llm</span> <span class="o">=</span> <span class="n">LLM</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="s2">&quot;meta-llama/Llama-2-13b-chat&quot;</span><span class="p">)</span>
+<span class="n">sampling_params</span> <span class="o">=</span> <span class="n">SamplingParams</span><span class="p">(</span>
+    <span class="n">temperature</span><span class="o">=</span><span class="mf">0.7</span><span class="p">,</span>
+    <span class="n">top_p</span><span class="o">=</span><span class="mf">0.9</span><span class="p">,</span>
+    <span class="n">max_tokens</span><span class="o">=</span><span class="mi">500</span><span class="p">,</span>
+    <span class="n">stop</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;</span><span class="se">\n\n</span><span class="s2">&quot;</span><span class="p">]</span>  <span class="c1"># 停止生成标记</span>
+<span class="p">)</span>
+
+<span class="n">prompt</span> <span class="o">=</span> <span class="s2">&quot;&quot;&quot;[INST] &lt;&lt;SYS&gt;&gt;</span>
+<span class="s2">你是一个专业的技术文档写手</span>
+<span class="s2">&lt;&lt;/SYS&gt;&gt;</span>
+
+<span class="s2">请用中文解释Transformer模型，不超过300字：[/INST]&quot;&quot;&quot;</span>
+<span class="n">outputs</span> <span class="o">=</span> <span class="n">llm</span><span class="o">.</span><span class="n">generate</span><span class="p">([</span><span class="n">prompt</span><span class="p">],</span> <span class="n">sampling_params</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">outputs</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">outputs</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">text</span><span class="p">)</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>答题框架：需求分析→技术选型→实现细节→评估优化</li>
+<li>强调：业务对齐、成本控制、可解释性</li>
+</ul>
+
+<p>simple_answer: "我会先明确需求是创意写作还是事实性输出。对于技术文档生成，可能选Llama-2这类开源模型，用vLLM加速推理，通过prompt工程控制风格。如果是客服场景，会加上RAG确保信息准确，最后用LLM本身评估生成质量。关键是根据场景平衡质量、速度和成本。"'
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

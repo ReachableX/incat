@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">（10）你这个最后人工评分的1000条数据集是怎么构造的？
+2.图书分类项目提问</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '你这个最后人工评分的1000条数据集是怎么构造的？',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察数据工程能力和项目落地的严谨性。面试官想评估：
+- 你是否掌握高质量数据集的构建方法论
+- 能否处理数据标注中的噪声和偏差问题
+- 对数据闭环（Data-Centric AI）的理解深度</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>人工评分数据集是模型效果验证的黄金标准（Golden Dataset），通常用于：
+1. 测试集：评估模型最终性能
+2. 难例分析：发现模型薄弱环节
+3. 标注一致性检查：验证自动标注质量</p>
+
+<h3>底层原理</h3>
+
+<p>专业数据集的构建流程（以图书分类为例）：
+1. <strong>数据采样</strong>：
+   - 分层抽样：按图书类别比例抽取样本（如文学30%、科技20%等）
+   - 边缘案例：故意包含模糊书名（如《未来简史》可能属于科技或社科）
+   - 对抗样本：加入易混淆项（如《Python编程》vs《Python动物图鉴》）</p>
+
+<ol start="2">
+<li><p><strong>标注规范</strong>：</p>
+
+<ul>
+<li>制定细粒度标签体系（如"计算机/编程语言/Python"三级分类）</li>
+<li>提供标注手册：明确边界案例处理规则（例如科普类归入科技还是社科）</li>
+<li>双盲标注：至少2名独立标注员，分歧案例由专家仲裁</li>
+</ul></li>
+<li><p><strong>质量控制</strong>：</p>
+
+<ul>
+<li>计算Krippendorff's α系数（&gt;0.8为优秀）</li>
+<li>设置锚点题（10%重复样本检测标注一致性）</li>
+<li>清洗标注冲突样本（如通过专家复核）</li>
+</ul></li>
+</ol>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>常见陷阱：标注员偏见（如将《女性科学家》误标为"社科"而非"科技"）</li>
+<li>数据版本化：使用dvc等工具管理数据集迭代</li>
+<li>成本估算：专业标注平台价格约$0.5-2/条</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 示例：用pandas实现数据集质量检查</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.metrics</span><span class="w"> </span><span class="kn">import</span> <span class="n">cohen_kappa_score</span>
+
+<span class="c1"># 加载双标注结果</span>
+<span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s1">&#39;double_annotation.csv&#39;</span><span class="p">)</span> 
+
+<span class="c1"># 计算标注一致性</span>
+<span class="n">kappa</span> <span class="o">=</span> <span class="n">cohen_kappa_score</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s1">&#39;annotator1&#39;</span><span class="p">],</span> <span class="n">df</span><span class="p">[</span><span class="s1">&#39;annotator2&#39;</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Kappa系数: </span><span class="si">{</span><span class="n">kappa</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>  <span class="c1"># &gt;0.6为可接受</span>
+
+<span class="c1"># 筛选分歧样本</span>
+<span class="n">conflict_cases</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="s1">&#39;annotator1&#39;</span><span class="p">]</span> <span class="o">!=</span> <span class="n">df</span><span class="p">[</span><span class="s1">&#39;annotator2&#39;</span><span class="p">]]</span>
+<span class="n">conflict_cases</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="s1">&#39;need_review.csv&#39;</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</code></pre>
+</div>
+
+<p>工程建议：
+1. 使用Prodigy/AWS SageMaker Ground Truth等专业标注工具
+2. 构建标注-复核-验收三级流水线
+3. 保留原始标注记录供审计</p>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>回答框架：采样方法→标注流程→质量控制→应用场景</li>
+<li>突出亮点：统计学质量控制方法、边缘案例处理</li>
+<li>避免：只说"随机抽取"而不解释策略</li>
+</ul>
+
+<h2>5. 图书分类项目特别提示</h2>
+
+<p>2023年行业新实践：
+1. 多模态分类：结合封面图片OCR和书名文本（CLIP模型）
+2. 动态标签体系：使用层次化分类应对新书类别
+3. 半自动标注：先用小模型预标注再人工修正',
+'simple_answer': '"在我们的图书分类项目中，这1000条测试集是通过分层抽样+边缘案例补充构建的。首先按类别比例抽取样本，然后专门加入易混淆书名。标注时由两名专业图书编辑独立操作，对分歧案例会请出版社主编仲裁。最终我们计算Kappa系数达到0.85，并通过10%的重复样本锚点题确保一致性。这个数据集后来不仅用于模型评估，还帮助我们发现了科普类图书的系统性误判问题。"'
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

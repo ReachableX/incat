@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">"RAG电商客服项目：数据从哪来的？一共多大？</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': 'RAG电商客服项目：数据从哪来的？一共多大？',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察对RAG（Retrieval-Augmented Generation）项目数据来源和规模的了解，面试官想评估：
+- 你对RAG系统数据管道的理解（数据采集、清洗、存储等）。
+- 你是否有处理大规模电商数据的经验。
+- 你对数据隐私和合规性的考虑。</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>RAG电商客服系统的数据通常分为两类：
+1. <strong>知识库数据</strong>：用于检索的结构化/非结构化数据（如商品信息、用户手册、FAQ）。
+2. <strong>对话数据</strong>：用户与客服的历史交互记录（需脱敏处理）。</p>
+
+<h3>底层原理</h3>
+
+<h4>数据来源（2024年最新实践）</h4>
+
+<ol>
+<li><p><strong>内部数据源</strong>：</p>
+
+<ul>
+<li>商品数据库（MySQL/MongoDB）：SKU详情、规格参数、价格库存等。</li>
+<li>CRM系统：用户订单、退换货记录（需去标识化）。</li>
+<li>客服工单系统：历史对话日志（含解决方案标签）。</li>
+<li>知识图谱：基于业务规则构建的实体关系（如"手机-品牌-内存"）。</li>
+</ul></li>
+<li><p><strong>外部数据源</strong>：</p>
+
+<ul>
+<li>公开电商平台API（如Amazon/淘宝商品数据，需合规抓取）。</li>
+<li>行业标准文档（如3C产品国标GB/T条款）。</li>
+<li>开源客服语料库（如ClariQ、MS MARCO的电商子集）。</li>
+</ul></li>
+<li><p><strong>合成数据</strong>：</p>
+
+<ul>
+<li>通过LLM（如GPT-4）生成的模拟用户问答对，用于增强长尾问题覆盖。</li>
+</ul></li>
+</ol>
+
+<h4>数据规模</h4>
+
+<ul>
+<li><strong>典型中型电商案例</strong>（参考2024年行业调研）：
+<ul>
+<li>知识库：50-200GB（商品数据约30GB，FAQ约10GB，知识图谱20GB）</li>
+<li>对话数据：日均1-5GB（需保留最近3-6个月数据，总量约500GB）</li>
+<li>向量数据库：使用FAISS或Milvus存储的embedding约100-300GB</li>
+</ul></li>
+</ul>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li><strong>数据合规</strong>：需符合GDPR/《个人信息保护法》，对话数据必须匿名化（如替换手机号为<PHONE>）。</li>
+<li><strong>数据更新</strong>：商品数据需实时同步（通过Kafka监听数据库变更），知识库每周增量更新。</li>
+<li><strong>常见追问</strong>：如何处理多语言数据？冷启动时数据不足怎么办？（答案：使用翻译API+合成数据增强）</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 示例：电商数据ETL流程伪代码（基于Airflow）</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">airflow</span><span class="w"> </span><span class="kn">import</span> <span class="n">DAG</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">airflow.operators.python</span><span class="w"> </span><span class="kn">import</span> <span class="n">PythonOperator</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">extract_product_data</span><span class="p">():</span>
+    <span class="c1"># 从MySQL导出商品数据（实际生产环境会用增量导出）</span>
+    <span class="n">engine</span> <span class="o">=</span> <span class="n">create_engine</span><span class="p">(</span><span class="s2">&quot;mysql://user:pass@db:3306/products&quot;</span><span class="p">)</span>
+    <span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_sql</span><span class="p">(</span><span class="s2">&quot;SELECT * FROM items WHERE updated_at &gt; NOW() - INTERVAL 1 DAY&quot;</span><span class="p">,</span> <span class="n">engine</span><span class="p">)</span>
+    <span class="n">df</span><span class="o">.</span><span class="n">to_parquet</span><span class="p">(</span><span class="s2">&quot;/data/product_latest.parquet&quot;</span><span class="p">)</span>  <span class="c1"># 列式存储节省空间</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">build_faiss_index</span><span class="p">():</span>
+    <span class="c1"># 使用sentence-transformers生成向量索引</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">sentence_transformers</span><span class="w"> </span><span class="kn">import</span> <span class="n">SentenceTransformer</span>
+    <span class="n">model</span> <span class="o">=</span> <span class="n">SentenceTransformer</span><span class="p">(</span><span class="s1">&#39;paraphrase-multilingual-MiniLM-L12-v2&#39;</span><span class="p">)</span>
+    <span class="n">texts</span> <span class="o">=</span> <span class="n">load_knowledge_base</span><span class="p">()</span>  <span class="c1"># 加载知识库文本</span>
+    <span class="n">embeddings</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="n">texts</span><span class="p">)</span>
+    <span class="n">save_faiss_index</span><span class="p">(</span><span class="n">embeddings</span><span class="p">)</span>   <span class="c1"># 保存到向量数据库</span>
+
+<span class="c1"># Airflow DAG定义</span>
+<span class="n">dag</span> <span class="o">=</span> <span class="n">DAG</span><span class="p">(</span><span class="s1">&#39;rag_data_pipeline&#39;</span><span class="p">,</span> <span class="n">schedule_interval</span><span class="o">=</span><span class="s1">&#39;@daily&#39;</span><span class="p">)</span>
+<span class="n">extract_task</span> <span class="o">=</span> <span class="n">PythonOperator</span><span class="p">(</span><span class="n">task_id</span><span class="o">=</span><span class="s1">&#39;extract&#39;</span><span class="p">,</span> <span class="n">python_callable</span><span class="o">=</span><span class="n">extract_product_data</span><span class="p">,</span> <span class="n">dag</span><span class="o">=</span><span class="n">dag</span><span class="p">)</span>
+<span class="n">index_task</span> <span class="o">=</span> <span class="n">PythonOperator</span><span class="p">(</span><span class="n">task_id</span><span class="o">=</span><span class="s1">&#39;index&#39;</span><span class="p">,</span> <span class="n">python_callable</span><span class="o">=</span><span class="n">build_faiss_index</span><span class="p">,</span> <span class="n">dag</span><span class="o">=</span><span class="n">dag</span><span class="p">)</span>
+<span class="n">extract_task</span> <span class="o">&gt;&gt;</span> <span class="n">index_task</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>答题框架：先分类说明数据来源（内部/外部/合成），再给出典型数据量级（分知识库/对话数据）。</li>
+<li>加分项：提及数据更新策略（如实时监听binlog）和合规处理（差分隐私/数据脱敏）。</li>
+<li>避坑指南：避免透露具体公司数据细节，用行业通用数据量级回答。</li>
+</ul>
+
+<h2>5. 口语化总结</h2>
+
+<p>"在RAG电商客服项目中，数据主要来自三部分：首先是内部商品数据库和客服日志（约占70%），比如商品详情和用户历史问题；其次是公开的行业数据；最后会用GPT-4生成一些模拟对话补充长尾问题。以中型电商为例，知识库大概100-200GB，每天新增的对话数据1-5GB，所有数据都会做脱敏处理。我们还会用FAISS存储文本向量方便快速检索，这部分大概300GB左右。"'
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

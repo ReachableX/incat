@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">十二、chunk切分是怎么切分的，你变成可编辑的文档后</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': 'chunk切分是怎么切分的，你变成可编辑的文档后',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察对数据处理中chunk切分的理解，特别是在处理大文件或流式数据时的应用。面试官想评估：
+- 你是否掌握chunk切分的基本原理和常见方法。
+- 你能否根据实际需求选择合适的切分策略。
+- 你对chunk切分在工程实践中的应用场景是否了解。</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>Chunk切分是指将大数据集或文件分割成较小的块（chunk），以便于处理、存储或传输。通俗来说，就像把一本大书分成几个章节，方便阅读和管理。在变成可编辑的文档后，chunk切分通常用于文本处理、数据库分片、文件上传等场景。</p>
+
+<h3>底层原理</h3>
+
+<p>Chunk切分的核心原理包括：
+- <strong>固定大小切分</strong>：按照固定的大小（如1MB）切分数据，适用于大多数文件处理场景。
+- <strong>动态切分</strong>：根据内容特征（如换行符、特定标记）切分，适用于文本处理。
+- <strong>并行处理</strong>：切分后的chunk可以并行处理，提高效率。
+- <strong>案例说明</strong>：例如，处理一个10GB的日志文件时，可以切分成100个100MB的chunk，分别由不同的工作节点处理。</p>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li><strong>边界处理</strong>：如何确保切分时不破坏数据的完整性（如一个完整的句子或记录）。</li>
+<li><strong>负载均衡</strong>：如何确保各chunk的处理负载均衡，避免某些chunk过大导致性能瓶颈。</li>
+<li><strong>常见追问</strong>：chunk切分在大数据处理框架（如Hadoop、Spark）中的应用，以及如何优化切分策略。</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 示例：固定大小切分的Python实现</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">split_into_chunks</span><span class="p">(</span><span class="n">file_path</span><span class="p">,</span> <span class="n">chunk_size</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    将文件切分为固定大小的chunk</span>
+<span class="sd">    - file_path: 文件路径</span>
+<span class="sd">    - chunk_size: 每个chunk的大小（字节）</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">chunks</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">file_path</span><span class="p">,</span> <span class="s1">&#39;rb&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+            <span class="n">chunk</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">chunk_size</span><span class="p">)</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">chunk</span><span class="p">:</span>
+                <span class="k">break</span>
+            <span class="n">chunks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">chunk</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">chunks</span>
+
+<span class="c1"># 示例：动态切分（按行切分）</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">split_by_lines</span><span class="p">(</span><span class="n">file_path</span><span class="p">,</span> <span class="n">lines_per_chunk</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    按行切分文件</span>
+<span class="sd">    - file_path: 文件路径</span>
+<span class="sd">    - lines_per_chunk: 每个chunk的行数</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">chunks</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">current_chunk</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">file_path</span><span class="p">,</span> <span class="s1">&#39;r&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">line</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">f</span><span class="p">):</span>
+            <span class="n">current_chunk</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">line</span><span class="p">)</span>
+            <span class="k">if</span> <span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">%</span> <span class="n">lines_per_chunk</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="n">chunks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s1">&#39;&#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">current_chunk</span><span class="p">))</span>
+                <span class="n">current_chunk</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">if</span> <span class="n">current_chunk</span><span class="p">:</span>  <span class="c1"># 处理剩余行</span>
+            <span class="n">chunks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s1">&#39;&#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">current_chunk</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">chunks</span>
+</code></pre>
+</div>
+
+<p>工程场景：Chunk切分广泛应用于大数据处理、分布式存储、文件上传（如断点续传）等场景。例如，HDFS（Hadoop分布式文件系统）默认将文件切分为128MB的块存储。</p>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>答题框架：先定义chunk切分（What），再解释其应用场景和优势（Why），然后说明常见切分方法（How），最后举例。</li>
+<li>注意事项：强调根据实际需求选择合适的切分策略，并考虑边界条件和性能优化。</li>
+</ul>
+
+<h2>5. 口语化总结（simple_answer）</h2>
+
+<p>"面试官您好，chunk切分就是把大文件或数据分成小块处理的技术。比如上传大文件时，可以切成1MB的小块，这样即使网络中断也能从断点继续上传。常见的切分方式有按固定大小切分或按内容特征（如行数）切分。在实际工程中，这种技术常用于大数据处理和分布式系统，能显著提高效率和可靠性。"'
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

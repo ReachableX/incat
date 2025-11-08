@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">为什么选择chatglm作为本地模型？lora微调的数据从哪来的？数据量？处理数据用多久？</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '为什么选择chatglm作为本地模型？lora微调的数据从哪来的？数据量？处理数据用多久？',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察对本地大模型选型依据和微调实践的掌握程度。面试官想评估：
+- 你对ChatGLM模型特性的理解（如性能、资源消耗、中文能力）
+- 实际微调经验（数据来源、处理流程、时间成本）
+- 工程落地时的权衡思考（如开源协议、硬件适配性）</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p><strong>ChatGLM</strong>是智谱AI开源的百亿参数中英双语对话模型，基于GLM架构（General Language Model）。选择它作为本地模型的核心优势包括：
+- <strong>中文优化</strong>：相比LLaMA等英文主导模型，对中文语境理解更优
+- <strong>资源友好</strong>：支持INT4量化，消费级显卡（如RTX 3090）即可部署
+- <strong>协议允许</strong>：Apache 2.0协议允许商业用途，规避法律风险</p>
+
+<p><strong>LoRA微调</strong>（Low-Rank Adaptation）是一种高效微调技术，通过冻结原模型参数、仅训练低秩矩阵来适配下游任务，大幅减少显存占用。</p>
+
+<h3>底层原理</h3>
+
+<p><strong>选型考量</strong>（以最新ChatGLM3为例）：
+1. <strong>性能平衡</strong>：6B参数版本在中文任务（如C-Eval）接近70B参数LLaMA表现
+2. <strong>显存效率</strong>：INT4量化后仅需6GB显存，适合本地开发环境
+3. <strong>生态支持</strong>：官方提供vLLM加速、LangChain集成等工业级工具链</p>
+
+<p><strong>数据来源典型场景</strong>：
+- <strong>垂直领域数据</strong>：如医疗问答使用公开诊疗数据集（约10万条）
+- <strong>用户日志脱敏</strong>：实际业务中的对话记录（需经隐私处理）
+- <strong>合成数据</strong>：通过GPT-4生成后人工校验（成本较高但质量可控）</p>
+
+<p><strong>数据处理关键步骤</strong>：
+1. 去重/清洗（约占总时间30%）
+2. 格式统一转换为instruction-input-output结构
+3. 分词长度统计与截断策略设计（如max_length=512）</p>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li><strong>数据量参考</strong>：实际业务中通常需要5k-50k条高质量样本，过少易欠拟合，过多增加成本</li>
+<li><strong>处理时间案例</strong>：处理10万条数据约需2-8人日（依赖自动化程度）</li>
+<li><strong>常见追问</strong>：如何处理数据不平衡？如何评估数据质量？</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 示例：LoRA微调数据预处理关键步骤（基于ChatGLM3）</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">datasets</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_dataset</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">jieba</span>
+
+<span class="c1"># 1. 加载原始数据（示例使用公开数据集）</span>
+<span class="n">dataset</span> <span class="o">=</span> <span class="n">load_dataset</span><span class="p">(</span><span class="s2">&quot;shibing624/medical&quot;</span><span class="p">,</span> <span class="n">split</span><span class="o">=</span><span class="s2">&quot;train&quot;</span><span class="p">)</span> 
+
+<span class="c1"># 2. 数据清洗函数</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">clean_text</span><span class="p">(</span><span class="n">text</span><span class="p">):</span>
+    <span class="n">text</span> <span class="o">=</span> <span class="n">text</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot; &quot;</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+    <span class="k">return</span> <span class="s2">&quot; &quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">jieba</span><span class="o">.</span><span class="n">cut</span><span class="p">(</span><span class="n">text</span><span class="p">))</span>  <span class="c1"># 中文分词</span>
+
+<span class="c1"># 3. 转换为微调格式</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">format_example</span><span class="p">(</span><span class="n">example</span><span class="p">):</span>
+    <span class="k">return</span> <span class="p">{</span>
+        <span class="s2">&quot;instruction&quot;</span><span class="p">:</span> <span class="s2">&quot;请回答医疗相关问题&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;input&quot;</span><span class="p">:</span> <span class="n">clean_text</span><span class="p">(</span><span class="n">example</span><span class="p">[</span><span class="s2">&quot;question&quot;</span><span class="p">]),</span>
+        <span class="s2">&quot;output&quot;</span><span class="p">:</span> <span class="n">clean_text</span><span class="p">(</span><span class="n">example</span><span class="p">[</span><span class="s2">&quot;answer&quot;</span><span class="p">])</span>
+    <span class="p">}</span>
+
+<span class="n">processed_data</span> <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">format_example</span><span class="p">)</span>
+<span class="n">processed_data</span><span class="o">.</span><span class="n">save_to_disk</span><span class="p">(</span><span class="s2">&quot;./lora_data&quot;</span><span class="p">)</span>  <span class="c1"># 保存处理结果</span>
+
+<span class="c1"># 实际微调时会使用transformers的Trainer配合peft库</span>
+<span class="c1"># from peft import LoraConfig, get_peft_model</span>
+</code></pre>
+</div>
+
+<p>工程建议：
+- 使用Doccano等工具进行数据标注
+- 处理流程建议容器化（Docker）以保证环境一致性</p>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>答题框架：先说明选型标准（性能/资源/合规），再分阶段解释数据工作</li>
+<li>突出量化指标：如"6B参数+INT4量化后显存降低75%"</li>
+<li>准备失败案例：如"曾因未做长度统计导致OOM，后增加truncation策略"</li>
+</ul>
+
+<h2>5. 口语化总结</h2>
+
+<p>"我们选ChatGLM主要考虑三点：一是它在中文场景明显优于同规模LLaMA，二是量化后单卡就能跑，三是完全开源可商用。微调数据来自业务日志（脱敏后约3万条）和公开医学数据集，处理时重点做了去重和指令格式化，整个流程大概花了5天。这里有个经验：数据不是越多越好，我们发现超过5万条后收益递减，后来改用数据增强提升质量。"
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

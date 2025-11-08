@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">"不同章节和不同文档的引用是怎么处理的，有多少种方法
+情感分析项目难点
+"</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '不同章节和不同文档的引用是怎么处理的，有多少种方法？情感分析项目难点',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察两个独立的技术方向：
+1. <strong>引用处理</strong>：评估对跨文档/章节引用机制的理解，涉及知识管理、信息检索或文档处理系统的设计能力。
+2. <strong>情感分析难点</strong>：考察NLP项目实践经验，尤其是对复杂场景（如上下文依赖、多语言、领域适配）的解决方案。</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>引用处理的常见方法</h3>
+
+<h4>基础概念</h4>
+
+<p>引用处理的核心是建立文档或章节间的关联关系，通常分为：
+- <strong>显式引用</strong>：通过超链接、标签（如<code>[1]</code>）或唯一标识符（如DOI）直接标注。
+- <strong>隐式引用</strong>：通过语义相似度或共现分析间接关联。</p>
+
+<h4>底层原理与实现方法</h4>
+
+<ol>
+<li><p><strong>唯一标识符法</strong>：</p>
+
+<ul>
+<li>为每个章节/文档分配唯一ID（如UUID或哈希值）。</li>
+<li>引用时存储ID，通过数据库或索引表反向查询。</li>
+<li>案例：学术论文的参考文献管理（EndNote/Zotero）。</li>
+</ul></li>
+<li><p><strong>超链接/锚点法</strong>：</p>
+
+<ul>
+<li>在HTML/XML等结构化文档中使用<code>&lt;a href="#section1"&gt;</code>标签。</li>
+<li>适用于电子书或网页文档。</li>
+</ul></li>
+<li><p><strong>图数据库建模</strong>：</p>
+
+<ul>
+<li>用Neo4j等图数据库存储文档节点和引用边。</li>
+<li>支持复杂查询（如“找出所有被引用的子章节”）。</li>
+</ul></li>
+<li><p><strong>向量化检索</strong>：</p>
+
+<ul>
+<li>将文档/章节转换为向量（如BERT嵌入）。</li>
+<li>通过余弦相似度匹配潜在引用关系。</li>
+</ul></li>
+<li><p><strong>版本控制系统</strong>：</p>
+
+<ul>
+<li>类似Git的差分管理，记录修改历史中的引用变更。</li>
+</ul></li>
+</ol>
+
+<h4>延伸知识点</h4>
+
+<ul>
+<li>处理动态文档时需考虑引用失效问题（如死链）。</li>
+<li>跨平台引用需统一标准（如BibTeX格式）。</li>
+</ul>
+
+<hr />
+
+<h3>情感分析项目难点</h3>
+
+<h4>基础概念</h4>
+
+<p>情感分析旨在判断文本的情感倾向（正面/负面/中性），但实际场景中面临多种挑战。</p>
+
+<h4>主要难点与解决方案</h4>
+
+<ol>
+<li><p><strong>上下文依赖</strong>：</p>
+
+<ul>
+<li>难点：如“这个手机便宜但好用”包含矛盾情感。</li>
+<li>解决：使用上下文感知模型（如LSTM/Transformer）。</li>
+</ul></li>
+<li><p><strong>领域适配</strong>：</p>
+
+<ul>
+<li>难点：医疗领域“激进治疗”可能是中性，但在政治中是负面。</li>
+<li>解决：领域预训练（Domain-Adapted BERT）或迁移学习。</li>
+</ul></li>
+<li><p><strong>多语言处理</strong>：</p>
+
+<ul>
+<li>难点：中文“呵呵”与英文“haha”情感不同。</li>
+<li>解决：多语言BERT（mBERT）或本地化词嵌入。</li>
+</ul></li>
+<li><p><strong>隐式情感</strong>：</p>
+
+<ul>
+<li>难点：“房间有蟑螂”隐含负面，但无情感词。</li>
+<li>解决：结合常识知识库（如ConceptNet）。</li>
+</ul></li>
+<li><p><strong>数据不平衡</strong>：</p>
+
+<ul>
+<li>难点：电商评论中90%是正面，模型偏向多数类。</li>
+<li>解决：过采样（SMOTE）或损失函数加权。</li>
+</ul></li>
+</ol>
+
+<h4>延伸知识点</h4>
+
+<ul>
+<li>最新进展：Prompt Learning通过模板增强少样本学习（如“这句话的情感是[MASK]”）。</li>
+<li>评估指标：除准确率外，需关注F1-score（尤其类别不平衡时）。</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<h3>引用处理代码示例（Python伪代码）</h3>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 方法1：唯一标识符管理</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">uuid</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Document</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">content</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">id</span> <span class="o">=</span> <span class="n">uuid</span><span class="o">.</span><span class="n">uuid4</span><span class="p">()</span>  <span class="c1"># 生成唯一ID</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">content</span> <span class="o">=</span> <span class="n">content</span>
+
+<span class="c1"># 引用存储为ID对</span>
+<span class="n">citations</span> <span class="o">=</span> <span class="p">[(</span><span class="n">doc1</span><span class="o">.</span><span class="n">id</span><span class="p">,</span> <span class="n">doc2</span><span class="o">.</span><span class="n">id</span><span class="p">),</span> <span class="p">(</span><span class="n">doc3</span><span class="o">.</span><span class="n">id</span><span class="p">,</span> <span class="n">doc1</span><span class="o">.</span><span class="n">id</span><span class="p">)]</span>
+
+<span class="c1"># 方法2：BERT向量化检索</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sentence_transformers</span><span class="w"> </span><span class="kn">import</span> <span class="n">SentenceTransformer</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">SentenceTransformer</span><span class="p">(</span><span class="s1">&#39;all-MiniLM-L6-v2&#39;</span><span class="p">)</span>
+
+<span class="c1"># 计算章节相似度</span>
+<span class="n">section1_embedding</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">&quot;第一章内容...&quot;</span><span class="p">)</span>
+<span class="n">section2_embedding</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">&quot;第二章内容...&quot;</span><span class="p">)</span>
+<span class="n">similarity</span> <span class="o">=</span> <span class="n">cosine_similarity</span><span class="p">(</span><span class="n">section1_embedding</span><span class="p">,</span> <span class="n">section2_embedding</span><span class="p">)</span>
+</code></pre>
+</div>
+
+<h3>情感分析难点应对（PyTorch示例）</h3>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 处理数据不平衡的加权损失</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch.nn</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nn</span>
+
+<span class="n">class_weight</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">5.0</span><span class="p">])</span>  <span class="c1"># 负面样本权重更高</span>
+<span class="n">criterion</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">CrossEntropyLoss</span><span class="p">(</span><span class="n">weight</span><span class="o">=</span><span class="n">class_weight</span><span class="p">)</span>
+
+<span class="c1"># 领域适配：加载医疗预训练模型</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">transformers</span><span class="w"> </span><span class="kn">import</span> <span class="n">AutoModelForSequenceClassification</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">AutoModelForSequenceClassification</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span><span class="s2">&quot;emilyalsentzer/Bio_ClinicalBERT&quot;</span><span class="p">)</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li><strong>引用处理</strong>：先分类方法（显式/隐式），再举例实际系统（如学术论文管理工具）。</li>
+<li><strong>情感分析</strong>：按“数据→模型→评估”框架展开，强调业务场景差异。</li>
+<li>共同技巧：结合项目经历说明如何解决具体问题。</li>
+</ul>
+
+<h2>5. 口语化总结</h2>
+
+<p>"面试官您好，引用处理主要有五种方法：一是用唯一ID（像论文参考文献），二是超链接，三是图数据库存关联，四是向量化搜索相似内容，五是用版本控制跟踪变更。情感分析的难点在于上下文理解、领域差异和数据不平衡，比如‘便宜但好用’这种矛盾表达，我们常用BERT结合领域微调来解决，同时会对少数类样本加权处理。"'
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

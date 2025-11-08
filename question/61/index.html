@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">6.部署的负责人是？(具体的部署内容和操作)
+7.AI agent的定义</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '6.部署的负责人是？(具体的部署内容和操作)',
+'response': '## 1. 问题拆解与考察核心
+这道题考察对AI项目落地流程的理解，面试官想评估：
+- 你是否清楚AI项目从开发到上线的全流程分工
+- 对部署环节的具体操作（如环境配置、服务化、监控等）是否有实践经验
+- 团队协作中角色定位的认知</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>部署负责人通常是：
+- <strong>DevOps工程师</strong>：负责基础设施搭建和CI/CD流水线
+- <strong>MLOps工程师</strong>：专注模型部署、版本管理和性能监控
+- <strong>后端工程师</strong>：处理API封装和系统集成
+- 中小团队可能由算法工程师兼任</p>
+
+<h3>具体部署内容</h3>
+
+<ol>
+<li><p><strong>环境准备</strong>：</p>
+
+<ul>
+<li>容器化：Docker镜像打包模型及依赖</li>
+<li>资源分配：GPU服务器/K8s集群申请</li>
+<li>示例：<code>docker build -t model-api:v1 .</code></li>
+</ul></li>
+<li><p><strong>服务化</strong>：</p>
+
+<ul>
+<li>REST API：Flask/FastAPI封装预测接口</li>
+<li>微服务：gRPC高性能通信</li>
+<li>流量控制：Nginx负载均衡</li>
+</ul></li>
+<li><p><strong>监控运维</strong>：</p>
+
+<ul>
+<li>日志收集：ELK栈</li>
+<li>性能指标：Prometheus+Grafana</li>
+<li>模型漂移检测：Evidently库</li>
+</ul></li>
+</ol>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>蓝绿部署/金丝雀发布策略</li>
+<li>模型版本管理（MLflow/DVC）</li>
+<li>边缘设备部署（TensorRT优化）</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># FastAPI部署示例</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fastapi</span><span class="w"> </span><span class="kn">import</span> <span class="n">FastAPI</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+
+<span class="n">app</span> <span class="o">=</span> <span class="n">FastAPI</span><span class="p">()</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">&quot;model.pt&quot;</span><span class="p">)</span>
+
+<span class="nd">@app</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="s2">&quot;/predict&quot;</span><span class="p">)</span>
+<span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">predict</span><span class="p">(</span><span class="n">input_data</span><span class="p">:</span> <span class="nb">dict</span><span class="p">):</span>
+    <span class="n">tensor_input</span> <span class="o">=</span> <span class="n">preprocess</span><span class="p">(</span><span class="n">input_data</span><span class="p">)</span>
+    <span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
+        <span class="n">output</span> <span class="o">=</span> <span class="n">model</span><span class="p">(</span><span class="n">tensor_input</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">{</span><span class="s2">&quot;prediction&quot;</span><span class="p">:</span> <span class="n">output</span><span class="o">.</span><span class="n">tolist</span><span class="p">()}</span>
+
+<span class="c1"># 启动命令：uvicorn main:app --host 0.0.0.0 --port 8000</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>分阶段说明：环境→服务→监控</li>
+<li>强调协作关系（如与测试/运维团队对接）</li>
+<li>准备实际案例（如A/B测试实施细节）',
+'simple_answer': '"部署通常由DevOps或MLOps工程师主导，算法团队配合。具体会先做Docker容器化，再用FastAPI封装成REST接口，最后通过K8s集群发布。比如我上家公司部署推荐模型时，我们用了金丝雀发布逐步替换旧模型，并通过Prometheus监控QPS和延迟。"'
+}</li>
+</ul>
+
+<p>{
+'question': '7.AI agent的定义',
+'response': '## 1. 问题拆解与考察核心
+此题考察对AI前沿技术的理解，面试官想验证：
+- 能否准确描述AI agent的核心特征
+- 是否了解当前技术进展（如AutoGPT、MetaGPT）
+- 对智能体架构的认知深度</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念（2024最新）</h3>
+
+<p>AI agent是能<strong>自主感知环境、制定决策并执行动作</strong>的智能系统，具有：
+- 目标导向性：完成特定任务（如订机票）
+- 自主性：无需逐步人工指导
+- 多工具调用：整合API/数据库等资源</p>
+
+<h3>技术实现</h3>
+
+<ol>
+<li><p><strong>核心组件</strong>：</p>
+
+<ul>
+<li>规划模块（LLM驱动）：拆解任务为子目标</li>
+<li>记忆机制：向量数据库存储经验</li>
+<li>工具使用：Python解释器/浏览器等</li>
+</ul></li>
+<li><p><strong>前沿进展</strong>：</p>
+
+<ul>
+<li>OpenAI的GPT-4 Turbo已支持函数调用</li>
+<li>Meta的Cicero实现战略博弈</li>
+<li>AutoGPT可自动迭代优化任务</li>
+</ul></li>
+</ol>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>与ChatGPT的区别（单次对话vs持续自治）</li>
+<li>多智能体协作（如ChatDev模拟软件开发）</li>
+<li>安全挑战（无限递归风险）</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 简易Agent伪代码</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">AIAgent</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">llm</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">memory</span> <span class="o">=</span> <span class="n">VectorDB</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">tools</span> <span class="o">=</span> <span class="p">[</span><span class="n">WebSearch</span><span class="p">(),</span> <span class="n">PythonREPL</span><span class="p">()]</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">goal</span><span class="p">):</span>
+        <span class="n">plan</span> <span class="o">=</span> <span class="n">llm</span><span class="o">.</span><span class="n">generate_plan</span><span class="p">(</span><span class="n">goal</span><span class="p">)</span>
+        <span class="k">while</span> <span class="ow">not</span> <span class="n">plan</span><span class="o">.</span><span class="n">complete</span><span class="p">():</span>
+            <span class="n">action</span> <span class="o">=</span> <span class="n">llm</span><span class="o">.</span><span class="n">select_action</span><span class="p">(</span><span class="n">plan</span><span class="p">)</span>
+            <span class="n">result</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="n">action</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">memory</span><span class="o">.</span><span class="n">store</span><span class="p">(</span><span class="n">result</span><span class="p">)</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>强调与普通AI模型的区别（自主性）</li>
+<li>结合大模型技术说明（如GPT的函数调用）</li>
+<li>准备应用案例（如自动数据分析Agent）',
+'simple_answer': '"AI agent是能自主完成复杂任务的智能系统，比如自动写代码或订酒店。现在的技术像AutoGPT，它用大模型做大脑，可以自己拆解任务、调用工具（如浏览器或计算器），还能从错误中学习。不同于ChatGPT单次对话，agent能持续运作直到达成目标，就像数字世界的智能助手。"'
+}</li>
+</ul>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

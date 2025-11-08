@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">使用ocr技术,大模型识别
+2.文件背景复杂，字体不同，多语种混合，垂直文本，文本分布不规律</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '使用OCR技术和大模型识别复杂背景、多语种混合、垂直文本等不规则分布的文档',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察OCR（光学字符识别）技术在实际复杂场景中的应用能力，以及如何结合大模型提升识别效果。面试官想评估：
+- 你对传统OCR技术局限性的理解
+- 对大模型在文档识别中应用场景的掌握
+- 处理复杂文档（多语种、非常规排版）的技术方案</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>OCR技术是将图像中的文字转换为可编辑文本的技术。传统OCR在规则文档上表现良好，但在复杂场景面临挑战：
+- 背景干扰：水印、纹理、阴影
+- 字体多样性：艺术字、手写体、极小字号
+- 排版复杂：垂直文本、曲线排列、多栏混排
+- 多语种混合：同一文档含中文、英文、阿拉伯文等</p>
+
+<h3>底层原理</h3>
+
+<p>现代解决方案结合计算机视觉与大语言模型：
+1. <strong>预处理增强</strong>：
+   - 使用U-Net等网络进行文档去噪/二值化
+   - 基于EAST或DBnet的文本检测定位非常规文本区域
+   - 案例：弯曲文本通过STN（空间变换网络）矫正</p>
+
+<ol start="2">
+<li><p><strong>多模态识别</strong>：</p>
+
+<ul>
+<li>传统OCR流程：图像→检测→识别→后处理</li>
+<li>大模型方案：端到端的Donut、Pix2Struct等视觉-语言模型</li>
+<li>垂直文本处理：通过CTCLoss+方向感知的CRNN网络</li>
+</ul></li>
+<li><p><strong>多语种处理</strong>：</p>
+
+<ul>
+<li>语言识别模块前置（FastText或LangDetect）</li>
+<li>按语种路由到专用识别模型（如中文用PP-OCRv3）</li>
+<li>大模型统一编码：TrOCR支持100+语言联合训练</li>
+</ul></li>
+</ol>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>最新技术：Google的DocEnTR通过自监督学习提升小样本语种识别</li>
+<li>评估指标：不再仅用字符准确率，引入ED（编辑距离）和BLEU等语义指标</li>
+<li>工业挑战：阿拉伯语右向书写与中文混排时的基线对齐问题</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 示例：使用PaddleOCR处理复杂文档</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">paddleocr</span><span class="w"> </span><span class="kn">import</span> <span class="n">PaddleOCR</span>
+
+<span class="c1"># 初始化多语种模型（支持中英日韩等80+语言）</span>
+<span class="n">ocr</span> <span class="o">=</span> <span class="n">PaddleOCR</span><span class="p">(</span><span class="n">use_angle_cls</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">&quot;multi&quot;</span><span class="p">)</span>
+
+<span class="c1"># 处理含垂直文本的图片</span>
+<span class="n">result</span> <span class="o">=</span> <span class="n">ocr</span><span class="o">.</span><span class="n">ocr</span><span class="p">(</span><span class="s2">&quot;complex_doc.jpg&quot;</span><span class="p">,</span> <span class="bp">cls</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="c1"># 结果包含文本区域、内容和置信度</span>
+<span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">result</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;文本位置：</span><span class="si">{</span><span class="n">line</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2">, 内容：</span><span class="si">{</span><span class="n">line</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2">, 置信度：</span><span class="si">{</span><span class="n">line</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+<span class="c1"># 进阶方案：结合LLM进行语义校正</span>
+<span class="c1"># 例如用GPT-4对OCR结果进行上下文纠错</span>
+</code></pre>
+</div>
+
+<p>工程场景：
+- 金融领域：识别混合中英文的银行回单
+- 跨境电商：处理日语竖排商品标签
+- 医疗档案：提取扫描件中的手写注释</p>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>答题框架：先分析挑战→分层解决方案（预处理/核心识别/后处理）→举例说明</li>
+<li>突出对比：传统OCR vs 大模型方案的准确率/泛化性差异</li>
+<li>准备数据：最好能引用具体指标（如PP-OCRv3中文准确率92% vs 传统OCR 65%）
+',
+'simple_answer': '"在实际业务中，我们会先用文本检测模型定位所有文字区域（包括垂直文本），然后通过多语种路由选择识别模型。对于特别复杂的背景，会先做文档图像增强。现在最有效的是端到端的大模型方案，比如百度PaddleOCR可以直接处理80多种语言的混合文档，对竖排文本的识别准确率能达到85%以上。我们还会用GPT类模型对结果进行语义级校验，解决像"0"和"O"这类易混淆字符的问题。"'
+}</li>
+</ul>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

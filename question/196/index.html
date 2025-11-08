@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">了解bert模型吗？他又有哪些变体？你们都用过那些bert模型？</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '了解bert模型吗？他又有哪些变体？你们都用过那些bert模型？',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察对BERT模型及其生态的掌握程度，面试官想评估：
+- 你对BERT基础架构和核心思想的理解深度
+- 是否熟悉主流BERT变体及其改进点
+- 是否有实际使用不同BERT模型的经验
+- 能否结合业务场景说明模型选型依据</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>BERT（Bidirectional Encoder Representations from Transformers）是Google 2018年提出的预训练语言模型，核心突破在于：
+1. 双向上下文建模：通过Masked Language Model（MLM）任务，同时学习左右上下文
+2. Transformer编码器：基于多层Transformer堆叠，处理长距离依赖
+3. 预训练-微调范式：先在大规模语料无监督预训练，再针对下游任务微调</p>
+
+<h3>底层原理</h3>
+
+<p>关键技术创新：
+- <strong>MLM任务</strong>：随机遮盖15%的token，预测被遮盖的词（如"今天[MASK]很好"→"天气"）
+- <strong>NSP任务</strong>：判断两个句子是否连续（Next Sentence Prediction）
+- <strong>注意力机制</strong>：12/24层Transformer编码器，每层12/16个注意力头</p>
+
+<h3>延伸知识点</h3>
+
+<p>主流BERT变体及改进方向：
+1. <strong>架构优化型</strong>：
+   - RoBERTa：移除NSP任务，更大batch size，更长时间训练
+   - ALBERT：参数共享（跨层参数共享）和分解嵌入矩阵降低参数量
+   - DistilBERT：知识蒸馏得到的轻量版，保留97%性能但体积小40%</p>
+
+<ol start="2">
+<li><p><strong>多模态扩展型</strong>：</p>
+
+<ul>
+<li>VideoBERT：结合视频帧特征</li>
+<li>BERT-of-Theseus：模块化替换实现高效推理</li>
+</ul></li>
+<li><p><strong>领域适配型</strong>：</p>
+
+<ul>
+<li>BioBERT：生物医学领域预训练</li>
+<li>SciBERT：科学文献领域</li>
+<li>LegalBERT：法律文本专用</li>
+</ul></li>
+<li><p><strong>多语言型</strong>：</p>
+
+<ul>
+<li>mBERT：104种语言联合训练</li>
+<li>XLM-R：更大规模的多语言模型</li>
+</ul></li>
+</ol>
+
+<h2>3. 实践应用</h2>
+
+<p>python</p>
+
+<h1>Hugging Face使用示例</h1>
+
+<p>from transformers import AutoTokenizer, AutoModel</p>
+
+<h1>加载不同BERT变体</h1>
+
+<p>models = {
+    'bert-base': 'bert-base-uncased',
+    'roberta': 'roberta-base',
+    'albert': 'albert-base-v2',
+    'distilbert': 'distilbert-base-uncased'
+}</p>
+
+<p>for name, path in models.items():
+    tokenizer = AutoTokenizer.from_pretrained(path)
+    model = AutoModel.from_pretrained(path)
+    print(f"{name} loaded with {model.config.num_hidden_layers} layers")</p>
+
+<h1>实际业务中会根据任务需求选择：</h1>
+
+<h1>- 高精度任务：RoBERTa</h1>
+
+<h1>- 移动端部署：DistilBERT</h1>
+
+<h1>- 跨语言任务：XLM-R</h1>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>回答框架：先说明BERT核心思想→分类列举变体→结合实际使用经验</li>
+<li>加分项：能对比不同变体在参数量/训练成本/性能的trade-off</li>
+<li>避坑指南：不要混淆BERT与GPT架构区别（编码器vs解码器）</li>
+</ul>
+
+<h2>5. 口语化总结</h2>
+
+<p>"BERT是通过双向Transformer预训练的语言模型，我们常用HuggingFace的bert-base做文本分类。后来发现RoBERTa去掉NSP任务后效果更好，而在手机APP里用DistilBERT保证速度。处理医疗工单时会切到BioBERT，它的医学术语理解更准。不同场景要权衡模型大小和效果，比如客服质检就要用大模型，而实时弹幕分析就得选轻量版。"'
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

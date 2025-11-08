@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">十八、向量库用的是milvus，有没有横向评估过其它的数据库 # 回答没有</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '向量库用的是milvus，有没有横向评估过其它的数据库',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察候选人对向量数据库生态的了解程度和技术选型能力。面试官想评估：
+- 你是否了解主流向量数据库的优缺点及适用场景
+- 技术选型的思考过程是否严谨（如性能、成本、社区支持等维度）
+- 对Milvus的定位是否有清晰认知</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>向量数据库是专门为高维向量数据优化的数据库系统，支持相似性搜索（如最近邻搜索）。Milvus是当前最流行的开源向量数据库之一，具有分布式架构、高性能索引（如IVF_FLAT、HNSW）和丰富的SDK支持等特点。</p>
+
+<h3>延伸知识点</h3>
+
+<p>虽然没有横向对比经验，但可以列举常见替代方案：
+1. <strong>Pinecone</strong>：全托管服务，适合云原生场景，但成本较高
+2. <strong>Weaviate</strong>：支持混合搜索（向量+关键词），内置机器学习能力
+3. <strong>FAISS</strong>：Facebook开发的库而非数据库，需自行构建服务层
+4. <strong>Chroma</strong>：轻量级方案，适合简单应用场景</p>
+
+<h3>技术选型考量维度（供参考）</h3>
+
+<ul>
+<li>规模需求：单机还是分布式</li>
+<li>延迟要求：毫秒级还是秒级响应</li>
+<li>功能需求：是否需要多模态、过滤条件等高级功能</li>
+<li>运维成本：是否需要托管服务</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<p>建议补充实际场景的思考示例：</p>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 以Milvus的典型使用场景为例</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pymilvus</span><span class="w"> </span><span class="kn">import</span> <span class="n">Collection</span><span class="p">,</span> <span class="n">utility</span>
+
+<span class="c1"># 连接已有集合</span>
+<span class="n">collection</span> <span class="o">=</span> <span class="n">Collection</span><span class="p">(</span><span class="s2">&quot;product_embeddings&quot;</span><span class="p">)</span>  
+<span class="n">collection</span><span class="o">.</span><span class="n">load</span><span class="p">()</span>
+
+<span class="c1"># 向量搜索示例</span>
+<span class="n">results</span> <span class="o">=</span> <span class="n">collection</span><span class="o">.</span><span class="n">search</span><span class="p">(</span>
+    <span class="n">data</span><span class="o">=</span><span class="p">[</span><span class="n">query_vector</span><span class="p">],</span>
+    <span class="n">anns_field</span><span class="o">=</span><span class="s2">&quot;embedding&quot;</span><span class="p">,</span>
+    <span class="n">param</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;metric_type&quot;</span><span class="p">:</span> <span class="s2">&quot;L2&quot;</span><span class="p">,</span> <span class="s2">&quot;params&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;nprobe&quot;</span><span class="p">:</span> <span class="mi">10</span><span class="p">}},</span>
+    <span class="n">limit</span><span class="o">=</span><span class="mi">5</span>
+<span class="p">)</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>诚实说明没有深入对比，但展示对生态的了解</li>
+<li>强调Milvus的选用理由（如开源可控、社区活跃等）</li>
+<li>可以反问面试官公司的具体使用场景',
+'simple_answer': '"我们目前主要使用Milvus作为向量数据库，暂时没有系统性地横向对比过其他方案。选择Milvus是因为它开源可控，社区活跃度高，且能满足我们的性能需求。不过我知道像Pinecone适合云服务场景，Weaviate支持混合搜索，不同方案各有特点。如果有具体场景需求，我们可以针对性地进行评估选型。"'
+}</li>
+</ul>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

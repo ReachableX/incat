@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">3.数据量有多大？
+4.二分类、多分类、目标识别（CV）
+5.你的优势是什么呢？</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '3.数据量有多大？\n4.二分类、多分类、目标识别（CV）\n5.你的优势是什么呢？',
+'response': '## 1. 问题拆解与考察核心
+这三个问题分别考察：
+- <strong>数据量</strong>：评估你对不同规模数据的处理经验，以及是否理解数据量对模型选择、训练策略的影响。
+- <strong>分类任务类型</strong>：考察你对机器学习基础任务的理解，特别是CV领域的应用差异。
+- <strong>个人优势</strong>：通过自我认知和岗位匹配度评估你的竞争力。</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>问题3：数据量有多大？</h3>
+
+<h4>基础概念</h4>
+
+<p>数据量指训练/推理时处理的数据规模，通常以样本数量（如100万张图片）或存储大小（如1TB）衡量。不同规模需要不同技术方案：
+- 小数据（&lt;1万样本）：依赖数据增强、迁移学习。
+- 中数据（1万-100万）：经典深度学习模型（如ResNet）。
+- 大数据（&gt;100万）：分布式训练（如PyTorch DDP）、数据流水线优化。</p>
+
+<h4>底层原理</h4>
+
+<ul>
+<li><strong>小数据挑战</strong>：易过拟合，需正则化（Dropout/L2）或预训练模型（ImageNet权重）。</li>
+<li><strong>大数据挑战</strong>：计算效率要求高，需梯度累积、混合精度训练。</li>
+<li>案例：ImageNet约140万图片，而工业缺陷检测可能仅几千样本。</li>
+</ul>
+
+<h4>延伸知识点</h4>
+
+<ul>
+<li>数据量与模型复杂度关系（偏差-方差权衡）。</li>
+<li>数据标注成本（半监督/自监督学习应用场景）。</li>
+</ul>
+
+<hr />
+
+<h3>问题4：二分类、多分类、目标识别（CV）</h3>
+
+<h4>基础概念</h4>
+
+<ul>
+<li><strong>二分类</strong>：输出两个类别（如猫/狗），使用Sigmoid激活+二元交叉熵损失。</li>
+<li><strong>多分类</strong>：输出多个互斥类别（如CIFAR-10），用Softmax+交叉熵损失。</li>
+<li><strong>目标识别</strong>：定位（Bounding Box）与分类结合（如YOLO、Faster R-CNN）。</li>
+</ul>
+
+<h4>底层原理</h4>
+
+<ul>
+<li><strong>二分类 vs 多分类</strong>：损失函数设计不同，多分类需处理类别不平衡（Focal Loss）。</li>
+<li><strong>目标识别特殊性</strong>：需同时回归坐标和分类，常用IoU（交并比）评估检测质量。</li>
+<li>案例：人脸识别（多分类） vs 自动驾驶障碍物检测（目标识别）。</li>
+</ul>
+
+<h4>延伸知识点</h4>
+
+<ul>
+<li>目标识别的评估指标（mAP、Recall）。</li>
+<li>多标签分类（一个样本属于多个类别）。</li>
+</ul>
+
+<hr />
+
+<h3>问题5：你的优势是什么呢？</h3>
+
+<h4>回答策略</h4>
+
+<ul>
+<li><strong>技术深度</strong>：如“精通Transformer在CV的改进（如Swin Transformer）”。</li>
+<li><strong>工程经验</strong>：如“有千万级数据分布式训练经验”。</li>
+<li><strong>领域结合</strong>：如“在医疗影像分类中实现过99%准确率”。</li>
+</ul>
+
+<h4>避坑指南</h4>
+
+<ul>
+<li>避免空泛（如“学习能力强”），需具体案例支撑。</li>
+<li>匹配岗位JD（如应聘CV岗则强调OpenCV/PyTorch经验）。</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 二分类代码示例（PyTorch）</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch.nn</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nn</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Sequential</span><span class="p">(</span>
+    <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="mi">1024</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span>  <span class="c1"># 输入特征1024维</span>
+    <span class="n">nn</span><span class="o">.</span><span class="n">Sigmoid</span><span class="p">()</span>         <span class="c1"># 输出概率</span>
+<span class="p">)</span>
+<span class="n">loss_fn</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">BCELoss</span><span class="p">()</span>   <span class="c1"># 二元交叉熵</span>
+
+<span class="c1"># 多分类代码差异</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Sequential</span><span class="p">(</span>
+    <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="mi">1024</span><span class="p">,</span> <span class="mi">10</span><span class="p">),</span> <span class="c1"># 10个类别</span>
+    <span class="n">nn</span><span class="o">.</span><span class="n">Softmax</span><span class="p">(</span><span class="n">dim</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>    <span class="c1"># 输出概率分布</span>
+<span class="p">)</span>
+<span class="n">loss_fn</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">CrossEntropyLoss</span><span class="p">()</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li><strong>数据量</strong>：分规模说明处理经验+技术选型理由。</li>
+<li><strong>分类任务</strong>：对比损失函数、评估指标差异。</li>
+<li><strong>个人优势</strong>：用STAR法则（情境-任务-行动-结果）描述。</li>
+</ul>
+
+<h2>5. 口语化总结（simple_answer）</h2>
+
+<ul>
+<li><p><strong>数据量</strong>：<br />
+"我处理过从几千到百万级的数据。比如在小数据场景用迁移学习提升效果，大数据时用PyTorch分布式训练加速。数据量直接影响模型设计，比如小数据更适合轻量级网络。"  </p></li>
+<li><p><strong>分类任务</strong>：<br />
+"二分类和多分类的核心区别是输出层和损失函数。比如二分类用Sigmoid输出0/1概率，而多分类用Softmax确保各类概率和为1。目标识别更复杂，像YOLO要同时预测框的位置和类别。"  </p></li>
+<li><p><strong>个人优势</strong>：<br />
+"我的优势有三点：一是扎实的CV基础，熟悉CNN/Transformer等模型；二是有工业级项目经验，比如用Faster R-CNN完成过零件缺陷检测；三是快速学习能力，曾1周内复现最新论文算法并落地改进效果。"
+}</p></li>
+</ul>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

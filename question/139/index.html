@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">5.知识图谱的模型是你训练的吗？
+6.知识图谱的模型用了哪一个？</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '5.知识图谱的模型是你训练的吗？6.知识图谱的模型用了哪一个？',
+'response': '## 1. 问题拆解与考察核心
+这两个问题主要考察候选人在知识图谱项目中的实际参与深度和技术选型能力。面试官想评估：
+- 候选人是否具备从零构建知识图谱的经验，还是仅使用现成工具
+- 对主流知识图谱技术栈的熟悉程度（如RDF、图数据库、嵌入模型等）
+- 是否理解不同技术方案的适用场景和优劣</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>知识图谱模型通常分为两个层面：
+1. <strong>存储/表示模型</strong>：定义知识如何结构化存储（如RDF三元组、属性图）
+2. <strong>计算模型</strong>：用于知识推理或嵌入的算法（如TransE、图神经网络）</p>
+
+<h3>底层原理</h3>
+
+<h4>问题5：是否自训练模型</h4>
+
+<ul>
+<li>工业界常见情况：
+<ul>
+<li>中小型企业：多基于开源框架（如OpenKE、DGL-KE）微调</li>
+<li>大厂：可能自研框架（如阿里藏经阁、华为云知识图谱）</li>
+</ul></li>
+<li>关键考量因素：
+<ul>
+<li>数据敏感性（是否需要从头训练）</li>
+<li>业务需求（通用知识图谱 vs 垂直领域）</li>
+</ul></li>
+</ul>
+
+<h4>问题6：模型选型</h4>
+
+<ul>
+<li>存储模型：
+<ul>
+<li>RDF/OWL：适合需要逻辑推理的场景（如医疗）</li>
+<li>属性图（Neo4j）：适合高动态查询场景（如社交网络）</li>
+</ul></li>
+<li>计算模型：
+<ul>
+<li>传统：TransE/RotatE（适合简单关系推理）</li>
+<li>前沿：图神经网络（GNN）如R-GCN（适合复杂关系）</li>
+</ul></li>
+</ul>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>知识图谱构建全流程：
+数据采集 → 信息抽取 → 知识融合 → 存储 → 应用</li>
+<li>2023年趋势：
+<ul>
+<li>大语言模型（LLM）辅助知识抽取</li>
+<li>多模态知识图谱兴起</li>
+</ul></li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 示例：使用PyKEEN训练TransE模型</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pykeen.pipeline</span><span class="w"> </span><span class="kn">import</span> <span class="n">pipeline</span>
+
+<span class="c1"># 典型知识图谱训练流程</span>
+<span class="n">result</span> <span class="o">=</span> <span class="n">pipeline</span><span class="p">(</span>
+    <span class="n">dataset</span><span class="o">=</span><span class="s2">&quot;Freebase15k&quot;</span><span class="p">,</span>  <span class="c1"># 常用基准数据集</span>
+    <span class="n">model</span><span class="o">=</span><span class="s2">&quot;TransE&quot;</span><span class="p">,</span>         <span class="c1"># 选择知识嵌入模型</span>
+    <span class="n">training_kwargs</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;num_epochs&quot;</span><span class="p">:</span> <span class="mi">100</span><span class="p">},</span>
+    <span class="n">random_seed</span><span class="o">=</span><span class="mi">42</span>
+<span class="p">)</span>
+<span class="n">result</span><span class="o">.</span><span class="n">save_to_directory</span><span class="p">(</span><span class="s2">&quot;./fb15k_transe&quot;</span><span class="p">)</span>  <span class="c1"># 保存模型</span>
+
+<span class="c1"># 工业场景中更多使用：</span>
+<span class="c1"># - 阿里GraphScope</span>
+<span class="c1"># - 腾讯Plato</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>区分场景回答：
+<ul>
+<li>若参与全流程：强调数据准备、模型选型和调优</li>
+<li>若使用现成方案：说明选型依据（如性能、社区支持）</li>
+</ul></li>
+<li>准备案例：
+<ul>
+<li>准备一个具体项目的技术选型过程</li>
+<li>对比不同方案的权衡（如精度 vs 计算成本）</li>
+</ul></li>
+</ul>
+
+<h2>5. 口语化总结</h2>
+
+<p>"在实际项目中，知识图谱模型是否自训练取决于具体需求。如果是通用领域，我们通常会基于开源框架（如PyKEEN）进行二次开发；如果是金融/医疗等专业领域，则需要从业务数据开始训练。存储层面我们常用Neo4j处理动态关系，计算层会根据任务复杂度选择TransE或图神经网络。比如在XX项目中，我们因为需要处理药品相互作用这种复杂关系，最终选用了R-GCN模型。"'
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

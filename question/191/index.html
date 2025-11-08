@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">情感分析项目难点
+"
+"RAG项目中用的是什么向量库？</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '情感分析项目难点',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察候选人在实际项目中处理情感分析任务的能力，尤其是对技术挑战和解决方案的理解。面试官想评估：
+- 你对情感分析任务复杂性的认识（如数据、模型、场景等维度）
+- 你解决实际问题的思路是否系统化
+- 你对NLP领域前沿技术（如预训练模型、领域适应）的应用经验</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>情感分析（Sentiment Analysis）是NLP中通过文本判断情感倾向的任务（如正面/负面/中性）。看似简单，但实际落地时会遇到多维度挑战。</p>
+
+<h3>难点详解</h3>
+
+<ol>
+<li><p><strong>数据层面</strong></p>
+
+<ul>
+<li>标注质量：人工标注存在主观性（同一句话可能被不同人标为不同情感）</li>
+<li>数据不平衡：真实场景中中性样本往往占多数，导致模型偏向多数类</li>
+<li>领域迁移：电商评论和社交媒体文本的语言风格差异大，通用模型效果下降</li>
+</ul></li>
+<li><p><strong>语义理解</strong></p>
+
+<ul>
+<li>反讽/隐喻："这手机续航真是‘优秀’到一天充三次"（表面正向实际负面）</li>
+<li>上下文依赖："服务不错，但价格太高"（需捕捉转折关系）</li>
+<li>多语言/方言：混合语言文本（如粤语+普通话）增加处理难度</li>
+</ul></li>
+<li><p><strong>工程落地</strong></p>
+
+<ul>
+<li>实时性要求：社交媒体场景需毫秒级响应</li>
+<li>模型轻量化：移动端部署需平衡效果与计算资源</li>
+<li>概念漂移：网络流行语导致模型需要持续更新（如"绝绝子"从褒义到贬义）</li>
+</ul></li>
+</ol>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>解决方案方向：
+<ul>
+<li>数据增强：回译（Back Translation）、对抗样本生成</li>
+<li>模型选择：基于BERT的领域适配（Domain Adaptation）</li>
+<li>后处理：规则引擎修正明显错误（如"不"+正面词强制转负面）</li>
+</ul></li>
+<li>前沿进展：
+<ul>
+<li>情感知识增强（如SenticNet）</li>
+<li>多模态情感分析（结合文本+表情符号）</li>
+</ul></li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 示例：处理数据不平衡的Focal Loss实现（PyTorch）</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch.nn</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nn</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch.nn.functional</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">F</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">FocalLoss</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.25</span><span class="p">,</span> <span class="n">gamma</span><span class="o">=</span><span class="mi">2</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">alpha</span> <span class="o">=</span> <span class="n">alpha</span>  <span class="c1"># 类别权重</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">gamma</span> <span class="o">=</span> <span class="n">gamma</span>  <span class="c1"># 难样本聚焦参数</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">inputs</span><span class="p">,</span> <span class="n">targets</span><span class="p">):</span>
+        <span class="n">BCE_loss</span> <span class="o">=</span> <span class="n">F</span><span class="o">.</span><span class="n">cross_entropy</span><span class="p">(</span><span class="n">inputs</span><span class="p">,</span> <span class="n">targets</span><span class="p">,</span> <span class="n">reduction</span><span class="o">=</span><span class="s1">&#39;none&#39;</span><span class="p">)</span>
+        <span class="n">pt</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">BCE_loss</span><span class="p">)</span>  <span class="c1"># 模型预测概率</span>
+        <span class="n">focal_loss</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">alpha</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span><span class="o">-</span><span class="n">pt</span><span class="p">)</span><span class="o">**</span><span class="bp">self</span><span class="o">.</span><span class="n">gamma</span> <span class="o">*</span> <span class="n">BCE_loss</span>
+        <span class="k">return</span> <span class="n">focal_loss</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+
+<span class="c1"># 实际应用案例：</span>
+<span class="c1"># 1. 使用BERT+领域预训练：在电商评论上继续预训练MLM任务</span>
+<span class="c1"># 2. 集成模型：BERT输出拼接TF-IDF特征输入XGBoost</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>答题框架：按"数据-模型-工程"分层阐述，每个难点需配套解决方案</li>
+<li>加分项：结合具体业务场景（如金融客服需更高准确率，社交媒体需处理网络用语）</li>
+<li>避坑：避免泛泛而谈，应举例说明（如"我们在XX项目中遇到XX问题，通过XX方法解决"）</li>
+</ul>
+
+<h2>5. 口语化总结</h2>
+
+<p>"面试官好，情感分析的难点主要在三个方面：第一是数据问题，比如标注不一致和领域差异，我们通过主动学习和领域预训练来解决；第二是语义复杂性，像反讽这种需要结合上下文理解，我们会用BERT等预训练模型捕捉深层特征；最后是工程落地时要考虑实时性和资源消耗，比如用知识蒸馏压缩模型。在XX项目中，我们就遇到过..."'
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

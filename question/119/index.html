@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">"第一个面试官（应该是技术）：
+1.说一下你项目中的文本分类
+2.如果输入样本不均衡怎么办</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '1.说一下你项目中的文本分类 2.如果输入样本不均衡怎么办',
+'response': '## 1. 问题拆解与考察核心
+这两个问题分别考察：
+1. <strong>项目经验与技术落地能力</strong>：面试官想了解你在实际项目中如何应用文本分类技术，包括模型选择、数据处理和评估指标。
+2. <strong>数据不平衡问题的解决方案</strong>：重点考察你对机器学习实际问题的处理能力，特别是对最新技术动态的掌握。</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>问题1：项目中的文本分类</h3>
+
+<h4>基础概念</h4>
+
+<p>文本分类是将文本文档自动归类到预定义类别的任务，如情感分析（正面/负面）、新闻分类（体育/政治）等。</p>
+
+<h4>项目要点</h4>
+
+<ul>
+<li><strong>数据准备</strong>：说明数据来源、清洗过程（如去除停用词、标点符号）、标注方法。</li>
+<li><strong>特征工程</strong>：是否使用TF-IDF、Word2Vec、BERT等嵌入方法。</li>
+<li><strong>模型选择</strong>：传统方法（如SVM、朴素贝叶斯）或深度学习方法（如CNN、LSTM、Transformer）。</li>
+<li><strong>评估指标</strong>：准确率、F1分数（尤其在不平衡数据时更重要）、AUC-ROC等。</li>
+</ul>
+
+<h4>延伸知识点</h4>
+
+<ul>
+<li>预训练模型的应用（如BERT、RoBERTa）和微调技巧。</li>
+<li>模型解释性：如何分析模型的决策（如LIME、SHAP）。</li>
+<li>部署优化：模型压缩（如蒸馏、量化）以提升推理速度。</li>
+</ul>
+
+<h3>问题2：输入样本不均衡怎么办</h3>
+
+<h4>基础概念</h4>
+
+<p>样本不均衡指不同类别的样本数量差异显著，可能导致模型偏向多数类。</p>
+
+<h4>最新解决方案（2023年）</h4>
+
+<ol>
+<li><p><strong>数据层面</strong>：</p>
+
+<ul>
+<li><strong>重采样</strong>：
+<ul>
+<li>过采样少数类：SMOTE（合成少数类过采样技术）及其变种（如Borderline-SMOTE、ADASYN）。</li>
+<li>欠采样多数类：Tomek Links、NearMiss。</li>
+</ul></li>
+<li><strong>混合采样</strong>：结合过采样和欠采样，如SMOTE + ENN（编辑最近邻）。</li>
+</ul></li>
+<li><p><strong>算法层面</strong>：</p>
+
+<ul>
+<li><strong>代价敏感学习</strong>：为不同类别分配不同的误分类代价，如<code>class_weight</code>参数（Scikit-learn中常用<code>balanced</code>模式）。</li>
+<li><strong>集成方法</strong>：
+<ul>
+<li>EasyEnsemble：多次欠采样多数类并训练多个模型。</li>
+<li>BalancedRandomForest：在随机森林中强制平衡每棵树的样本。</li>
+</ul></li>
+</ul></li>
+<li><p><strong>模型层面</strong>：</p>
+
+<ul>
+<li><strong>使用对不平衡数据鲁棒的模型</strong>：如LightGBM（支持<code>is_unbalance</code>参数）、XGBoost（<code>scale_pos_weight</code>参数）。</li>
+<li><strong>深度学习中的改进</strong>：
+<ul>
+<li>损失函数：Focal Loss（降低易分类样本的权重）、Class-Balanced Loss。</li>
+<li>两阶段训练：先在平衡数据上预训练，再在全数据上微调。</li>
+</ul></li>
+</ul></li>
+<li><p><strong>评估指标优化</strong>：</p>
+
+<ul>
+<li>避免仅依赖准确率，优先选择F1分数、AUC-PR（精确率-召回率曲线下面积）、G-Mean（几何平均）。</li>
+</ul></li>
+</ol>
+
+<h4>延伸知识点</h4>
+
+<ul>
+<li>最新研究：如2022年提出的<strong>DeepSMOTE</strong>（结合深度生成模型的过采样）、<strong>Graph-Based Oversampling</strong>（利用图结构生成样本）。</li>
+<li>工业实践：在推荐系统、金融风控等场景中的实际应用案例。</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<h3>代码示例：处理不平衡数据</h3>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 示例：使用Imbalanced-Learn库实现SMOTE过采样</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">imblearn.over_sampling</span><span class="w"> </span><span class="kn">import</span> <span class="n">SMOTE</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.ensemble</span><span class="w"> </span><span class="kn">import</span> <span class="n">RandomForestClassifier</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.metrics</span><span class="w"> </span><span class="kn">import</span> <span class="n">classification_report</span>
+
+<span class="c1"># 假设X_train, y_train是原始数据（少数类样本极少）</span>
+<span class="n">smote</span> <span class="o">=</span> <span class="n">SMOTE</span><span class="p">(</span><span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
+<span class="n">X_resampled</span><span class="p">,</span> <span class="n">y_resampled</span> <span class="o">=</span> <span class="n">smote</span><span class="o">.</span><span class="n">fit_resample</span><span class="p">(</span><span class="n">X_train</span><span class="p">,</span> <span class="n">y_train</span><span class="p">)</span>
+
+<span class="c1"># 训练模型</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">RandomForestClassifier</span><span class="p">(</span><span class="n">class_weight</span><span class="o">=</span><span class="s2">&quot;balanced&quot;</span><span class="p">)</span>
+<span class="n">model</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_resampled</span><span class="p">,</span> <span class="n">y_resampled</span><span class="p">)</span>
+
+<span class="c1"># 评估（注意测试集不应重采样！）</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">classification_report</span><span class="p">(</span><span class="n">y_test</span><span class="p">,</span> <span class="n">model</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">X_test</span><span class="p">)))</span>
+</code></pre>
+</div>
+
+<h3>工程场景</h3>
+
+<ul>
+<li>在金融欺诈检测中，正样本（欺诈）可能仅占1%，需结合SMOTE和Focal Loss。</li>
+<li>在医疗诊断中，可能采用两阶段训练：先在平衡数据上预训练模型，再微调。</li>
+</ul>
+
+<h2>4. 应试技巧总结</h2>
+
+<ol>
+<li><p><strong>项目描述框架</strong>：</p>
+
+<ul>
+<li>背景 → 数据 → 方法 → 结果 → 优化。</li>
+<li>强调技术选型的理由（如为什么选BERT而不是LSTM）。</li>
+</ul></li>
+<li><p><strong>不平衡问题回答框架</strong>：</p>
+
+<ul>
+<li>数据 → 算法 → 模型 → 评估。</li>
+<li>提及最新技术（如DeepSMOTE）和工业界常用方法（如LightGBM的<code>is_unbalance</code>）。</li>
+</ul></li>
+</ol>
+
+<h2>5. 口语化总结（simple_answer）</h2>
+
+<ol>
+<li><p><strong>项目回答</strong>：
+"在我的文本分类项目中，任务是对新闻标题进行分类。我用了BERT预训练模型，因为它的上下文理解能力比传统模型更强。数据清洗时去除了特殊符号，并对长文本做了截断。最终微调后F1达到了92%，比之前用的LSTM高了5%。"</p></li>
+<li><p><strong>不平衡问题回答</strong>：
+"对于样本不均衡，我会分情况处理：如果数据量足够，用SMOTE过采样少数类；如果数据稀缺，改用Focal Loss让模型更关注难样本。最近我还看到一些论文用图神经网络生成样本，但工业界还是LightGBM的<code>scale_pos_weight</code>更常用，因为简单有效。"
+}</p></li>
+</ol>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

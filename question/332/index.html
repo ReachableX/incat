@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">5.微调的基本流程是什么
+6.微调的数据类型大概有哪几种？
+7.GPT的微调数据集格式是什么样的？</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '5.微调的基本流程是什么\n6.微调的数据类型大概有哪几种？\n7.GPT的微调数据集格式是什么样的？',
+'response': '## 1. 问题拆解与考察核心\n这三个问题围绕大语言模型（LLM）微调展开，考察候选人对以下方面的理解：\n- 微调（Fine-tuning）的具体操作流程（问题5）\n- 微调数据的常见类型及其适用场景（问题6）\n- 实际工程中GPT模型微调的数据规范（问题7）\n\n## 2. 分层讲解\n### 问题5：微调的基本流程\n#### 基础概念\n微调是指在预训练好的大模型（如GPT-3.5/4）基础上，用特定领域或任务的数据继续训练，使模型适应新需求。\n\n#### 底层流程（以OpenAI官方流程为例）\n1. <strong>数据准备</strong>：清洗、格式化任务相关数据（如问答对、指令数据）\n2. <strong>模型选择</strong>：选择基础模型（如GPT-3.5-turbo）\n3. <strong>训练配置</strong>：设置超参数（学习率、batch size等）\n4. <strong>微调训练</strong>：在基础模型上继续训练，通常使用LoRA等参数高效方法\n5. <strong>评估验证</strong>：用验证集测试模型性能\n6. <strong>部署应用</strong>：将微调后的模型部署到生产环境\n\n#### 延伸知识点\n- 全参数微调 vs 参数高效微调（PEFT）\n- 灾难性遗忘问题及缓解方法\n\n### 问题6：微调的数据类型\n#### 主要类型\n1. <strong>指令数据（Instruction Data）</strong>：\n   - 格式：{"instruction": "写一首诗", "input": "", "output": "春眠不觉晓..."}\n   - 用途：提升模型遵循指令的能力\n\n2. <strong>对话数据（Conversation Data）</strong>：\n   - 格式：多轮对话，包含用户和AI角色标记\n   - 用途：优化聊天机器人交互\n\n3. <strong>标注数据（Labeled Data）</strong>：\n   - 格式：输入-输出对，用于特定任务（如情感分类）\n   - 用途：任务专项优化\n\n4. <strong>领域文本（Domain Text）</strong>：\n   - 纯文本数据（如法律文书、医学文献）\n   - 用途：增强领域知识\n\n#### 延伸知识点\n- 数据质量对微调效果的关键影响\n- 数据增强技术\n\n### 问题7：GPT微调数据集格式\n#### 最新规范（OpenAI格式）\n<code>json\n{\n  "messages": [\n    {"role": "system", "content": "你是一个法律助手"}, \n    {"role": "user", "content": "如何起草租房合同？"},\n    {"role": "assistant", "content": "1. 明确双方身份信息..."}\n  ]\n}\n</code>\n\n#### 关键要求\n1. 必须包含<code>role</code>（system/user/assistant）和<code>content</code>字段\n2. 对话需保持合理轮次\n3. 支持JSONL文件格式（每行一个JSON对象）\n\n#### 延伸知识点\n- 数据量建议（通常需要数百到数千条高质量样本）\n- 数据平衡性要求\n\n## 3. 实践应用\n<code>python\n# 示例：将普通文本转换为GPT微调格式\nimport json\n\ndef convert_to_finetuning_format(input_text, output_text):\n    data = {\n        "messages": [\n            {"role": "user", "content": input_text},\n            {"role": "assistant", "content": output_text}\n        ]\n    }\n    return json.dumps(data, ensure_ascii=False)\n\n# 实际应用案例：\n# 1. 使用OpenAI CLI创建微调任务\n# !openai api fine_tunes.create -t train.jsonl -m gpt-3.5-turbo\n# 2. 监控训练进度\n# !openai api fine_tunes.follow -i ft-xxxxxx\n</code>\n\n## 4. 应试技巧总结\n- 回答流程题按步骤说明，突出数据准备和评估环节\n- 数据类型回答要结合具体应用场景\n- 格式问题需准确描述字段要求\n- 可提及实际微调经验（如使用Hugging Face或OpenAI工具）\n\n## 5. 口语化总结（simple_answer）\n"微调流程主要是：选模型、备数据、调参数、训练验证、部署应用。数据类型常见的有指令数据、对话数据这些，比如教AI写诗就用指令数据。GPT微调要用特定JSON格式，必须包含角色字段，像user问assistant答这种。我自己用过OpenAI的微调API，需要把数据转成JSONL格式再上传训练。"'
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">"1.项目里回溯问题和子问题的实现方式</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '项目里回溯问题和子问题的实现方式',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察候选人对算法设计中回溯问题的理解以及实际工程实现能力。面试官想评估：
+- 你是否理解回溯算法的核心思想及其适用场景
+- 你能否清晰描述回溯与子问题的递归关系
+- 你在实际项目中如何优化回溯性能（如剪枝、记忆化等）
+- 对现代技术栈（如并行计算、GPU加速）的应用意识</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>回溯是一种通过递归尝试所有可能解并撤销无效选择的算法策略，常用于组合优化问题（如N皇后、数独、排列组合）。其核心特点是"试错+回退"：
+1. 逐步构建候选解
+2.发现当前路径不可能得到解时立即回退
+3.通过递归形成子问题树</p>
+
+<h3>底层原理</h3>
+
+<h4>实现方式</h4>
+
+<ol>
+<li><p><strong>递归框架</strong>：</p>
+
+<ul>
+<li>基线条件（Base Case）：当解满足条件或问题不可再分解时返回</li>
+<li>递归步骤：对当前问题的每个子问题调用自身</li>
+<li>状态管理：通过参数传递当前解状态，回溯时需要撤销选择</li>
+</ul></li>
+<li><p><strong>关键优化技术</strong>：</p>
+
+<ul>
+<li>剪枝（Pruning）：提前终止不可能产生解的路径（如约束传播）</li>
+<li>记忆化（Memoization）：缓存子问题结果避免重复计算</li>
+<li>并行化：对独立子问题使用多线程/GPU加速（如CUDA实现）</li>
+</ul></li>
+</ol>
+
+<h4>现代实践</h4>
+
+<ul>
+<li><strong>框架集成</strong>：在Python中常用<code>functools.lru_cache</code>实现记忆化</li>
+<li><strong>混合算法</strong>：结合贪心算法或动态规划减少搜索空间</li>
+<li><strong>硬件加速</strong>：使用Numba或PyTorch将热点代码编译为GPU指令</li>
+</ul>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li>时间复杂度分析（通常是指数级，如O(2^n)）</li>
+<li>与动态规划的区别（DP有重叠子问题，回溯是穷举）</li>
+<li>实际工程中的取舍（当n>20时可能需要启发式算法替代）</li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 经典回溯案例：全排列（LeetCode 46）</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">permute</span><span class="p">(</span><span class="n">nums</span><span class="p">):</span>
+    <span class="n">res</span> <span class="o">=</span> <span class="p">[]</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">backtrack</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">remaining</span><span class="p">):</span>
+        <span class="c1"># 基线条件：所有数字都已使用</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">remaining</span><span class="p">:</span>
+            <span class="n">res</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">path</span><span class="o">.</span><span class="n">copy</span><span class="p">())</span>
+            <span class="k">return</span>
+
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">remaining</span><span class="p">)):</span>
+            <span class="c1"># 做选择</span>
+            <span class="n">path</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">remaining</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+            <span class="c1"># 递归子问题（排除已选元素）</span>
+            <span class="n">backtrack</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">remaining</span><span class="p">[:</span><span class="n">i</span><span class="p">]</span> <span class="o">+</span> <span class="n">remaining</span><span class="p">[</span><span class="n">i</span><span class="o">+</span><span class="mi">1</span><span class="p">:])</span>
+            <span class="c1"># 撤销选择（回溯核心）</span>
+            <span class="n">path</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
+
+    <span class="n">backtrack</span><span class="p">([],</span> <span class="n">nums</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">res</span>
+
+<span class="c1"># 现代优化版（使用生成器节省内存）</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">permute_optimized</span><span class="p">(</span><span class="n">nums</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">backtrack</span><span class="p">(</span><span class="n">start</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">start</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">nums</span><span class="p">):</span>
+            <span class="k">yield</span> <span class="n">nums</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">nums</span><span class="p">)):</span>
+            <span class="n">nums</span><span class="p">[</span><span class="n">start</span><span class="p">],</span> <span class="n">nums</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">nums</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">nums</span><span class="p">[</span><span class="n">start</span><span class="p">]</span>  <span class="c1"># 交换</span>
+            <span class="k">yield from</span> <span class="n">backtrack</span><span class="p">(</span><span class="n">start</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+            <span class="n">nums</span><span class="p">[</span><span class="n">start</span><span class="p">],</span> <span class="n">nums</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">nums</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">nums</span><span class="p">[</span><span class="n">start</span><span class="p">]</span>  <span class="c1"># 还原</span>
+
+    <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="n">backtrack</span><span class="p">(</span><span class="mi">0</span><span class="p">))</span>
+
+<span class="c1"># 工业级实践：结合记忆化解决重复子问题</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">functools</span><span class="w"> </span><span class="kn">import</span> <span class="n">lru_cache</span>
+
+<span class="nd">@lru_cache</span><span class="p">(</span><span class="n">maxsize</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">dp_backtrack</span><span class="p">(</span><span class="n">mask</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;解决带权重的任务分配问题&quot;&quot;&quot;</span>
+    <span class="c1"># ...实现细节省略...</span>
+</code></pre>
+</div>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>回答框架：先说明回溯定义 → 举例应用场景 → 解释递归实现 → 强调优化手段</li>
+<li>重点突出：必须明确区分"选择列表"、"当前路径"、"终止条件"三个核心要素</li>
+<li>进阶技巧：主动讨论时间/空间复杂度，并对比其他算法策略</li>
+</ul>
+
+<h2>5. 口语化总结</h2>
+
+<p>"在项目中实现回溯时，我们通常用递归来拆解子问题。比如解决排列问题时，会逐个固定元素位置，然后递归处理剩余元素，同时用path变量记录当前选择。关键点在于每次递归后要撤销选择（比如pop()操作），这样才能正确回溯。现代项目中我们会用剪枝减少计算量，比如数独求解时提前排除非法数字。对于复杂问题，还可能用lru_cache缓存子问题结果，或者用并行计算加速独立分支的搜索。"'
+}</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - AI面试小猫屋</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="cat-icon">🐱</span>AI面试小猫屋
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/random">随机抽题</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📝 问题详情</h2>
+            <a href="/" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎯 问题</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title question-text">二十、有没有评估过最后召回的chunk，是不是能够回答query</h5>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">💡 简洁回答</h4>
+            </div>
+            <div class="card-body">
+                
+                <p class="card-text">解析答案时出错</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 详细解析</h4>
+            </div>
+            <div class="card-body">
+                <div class="answer-content">
+                    <p>{
+'question': '有没有评估过最后召回的chunk，是不是能够回答query',
+'response': '## 1. 问题拆解与考察核心
+这道题主要考察候选人对检索增强生成（RAG）系统或信息检索系统的评估能力。面试官想评估：
+- 你是否理解召回内容（chunk）与查询（query）的相关性对系统效果的影响。
+- 你是否有实际经验评估召回质量，并了解相关评估方法。
+- 你是否能结合最新技术（如大语言模型）优化评估流程。</p>
+
+<h2>2. 分层讲解</h2>
+
+<h3>基础概念</h3>
+
+<p>在RAG或搜索引擎中，"召回chunk"指系统从海量数据中检索出的与查询相关的文本片段。评估这些chunk是否能回答query是确保系统效果的关键步骤。通俗来说，就是检查找回来的答案是否"答非所问"。</p>
+
+<h3>底层原理</h3>
+
+<p>评估方法主要分为两类：
+1. <strong>人工评估</strong>：
+   - 相关性评分：人工标注chunk与query的相关程度（如1-5分）
+   - 答案覆盖度：检查chunk是否包含query所需的完整信息
+   - 最新实践：可借助大语言模型（如GPT-4）辅助标注，提升效率</p>
+
+<ol start="2">
+<li><strong>自动评估</strong>：
+<ul>
+<li>嵌入相似度：计算query与chunk的向量相似度（如cosine相似度）</li>
+<li>交叉编码器：使用BERT等模型计算query-chunk对的匹配分数</li>
+<li>最新进展：ColBERT等稀疏-稠密混合检索模型可提供更精准的评估</li>
+</ul></li>
+</ol>
+
+<h3>延伸知识点</h3>
+
+<ul>
+<li><p><strong>评估指标</strong>：</p>
+
+<ul>
+<li>精确率（Precision@K）：前K个召回结果中相关的比例</li>
+<li>NDCG：考虑排序位置的加权评分</li>
+<li>MRR：第一个相关结果排名的倒数均值</li>
+</ul></li>
+<li><p><strong>常见问题</strong>：</p>
+
+<ul>
+<li>长尾query效果差</li>
+<li>chunk边界切割不合理（如截断关键信息）</li>
+<li>多模态场景下的评估（如图文混合chunk）</li>
+</ul></li>
+</ul>
+
+<h2>3. 实践应用</h2>
+
+<p>python</p>
+
+<h1>使用sentence-transformers计算query与chunk的相似度</h1>
+
+<p>from sentence_transformers import CrossEncoder</p>
+
+<h1>初始化交叉编码器（比bi-encoder更准确）</h1>
+
+<p>model = CrossEncoder('cross-encoder/ms-marco-MiniLM-L-6-v2')</p>
+
+<h1>待评估的query和chunks</h1>
+
+<p>query = "如何评估召回结果的质量"
+chunks = [
+    "评估召回质量的方法包括人工标注和自动评分",
+    "深度学习模型在图像分类中的应用",
+    "2023年最新检索技术综述"
+]</p>
+
+<h1>计算相关性分数</h1>
+
+<p>scores = model.predict([(query, chunk) for chunk in chunks])</p>
+
+<h1>输出排序结果</h1>
+
+<p>for chunk, score in sorted(zip(chunks, scores), key=lambda x: -x[1]):
+    print(f"Score: {score:.4f} | Chunk: {chunk[:60]}...")</p>
+
+<p>工程建议：
+1. 线上系统可采用"分级评估"：先用快速embedding粗筛，再用交叉编码器精排
+2. 定期抽样人工审核，构建高质量测试集
+3. 监控bad case，持续优化chunk分割策略</p>
+
+<h2>4. 应试技巧总结</h2>
+
+<ul>
+<li>回答框架：先说明评估必要性，再介绍具体方法（人工+自动），最后补充优化方向</li>
+<li>加分项：提及LLM在评估中的应用（如GPT-4生成参考答案）</li>
+<li>避坑：避免只说理论，要结合具体技术栈（如ElasticSearch、FAISS等）',
+'simple_answer': '"在实际项目中，我们会从人工和自动两个维度评估召回chunk的质量。人工方面，会让标注员判断相关性，或者用GPT-4辅助打分；自动评估则常用嵌入模型计算相似度，比如sentence-transformers的交叉编码器。我们还会监控NDCG等指标，特别关注那些低分case来优化chunk分割策略。最近我们尝试用ColBERT这类混合检索模型，发现对复杂query的评估效果提升明显。"'
+}</li>
+</ul>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">返回列表</a>
+            <a href="/random" class="btn btn-warning">随机抽题 🎲</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <span>🐱 AI面试小猫屋 - 让面试准备变得轻松有趣!</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>
